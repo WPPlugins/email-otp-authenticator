@@ -2,8 +2,8 @@
 Contributors: ilvchandan
 Tags: Email OTP Authenticator, Email OTP Authentication, OTP Login, Email Login, Verify Email, Email Verification, OTP, Register, One Time Password, Login, Verify, WooCommerce Login
 Requires at least: 5.6
-Tested up to: 6.2
-Stable tag: 2.4
+Tested up to: 6.4
+Stable tag: 2.6.8
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -89,8 +89,30 @@ Installing the plugin:
 
 == Changelog ==
 
- Initial release
+= 2.6.8 =
+* Fixed: Extra whitespace problem with UPDRAFT backup.
+
+= 2.6.4 =
+* Fixed: Plugin inbuilt js script to display the popups.
+* Fixed: Login/verify popups title.
+
+= 2.4.6 =
+* Fixed: WP email and SMTP setup.
+* Changed: Improve wording of some insturctions in plugin setup.
+
+= 2.4.2 =
+* Initial release.
 
 == Upgrade Notice ==
 
- Initial release
+= 2.6.8 =
+This version fixes a whitespace related bug. Upgrade if required.
+
+= 2.6.4 =
+This version fixes popup and title bugs. Upgrade immediately.
+
+= 2.4.6 =
+This version fixes some email SMTP issues. Upgrade if required.
+
+= 2.4.2 =
+Initial release.

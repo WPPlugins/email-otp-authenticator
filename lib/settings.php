@@ -87,7 +87,7 @@
 				<tr>
 				<td style="vertical-align:top;"><table width="100%">
 					<tr valign="top">
-						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator</label></th>
+						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator</label><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="text-decoration:none;color:#990000;">( If you have already setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress email SMTP</a> to send emails. )</span></th>
 					</tr>
 					<tr valign="top">
 						<td><table style="margin-left:20px;margin-tops:-20px;" id="emailotpauthn_table" width="100%">

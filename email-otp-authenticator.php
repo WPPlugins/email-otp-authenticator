@@ -3,12 +3,12 @@
  * Plugin Name: Email OTP Authenticator
  * Plugin URI: https://www.codester.com/items/42073/email-otp-authenticator-wordpress
  * Description: Use this plugin to Register, Login, Verify and Authenticate users without any password. This is very fast, user friendly and more secure technique.
- * Version: 2.4
+ * Version: 2.6.8
  * Author: Chandan Shrivastava
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
  * WC requires at least: 5.6.0
- * WC tested up to: 6.1.1
+ * WC tested up to: 6.4
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
