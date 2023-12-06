@@ -17,13 +17,20 @@
 		?>
 		<form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 		<input type="hidden" name="cmd" value="_s-xclick">
-		<input type="hidden" name="hosted_button_id" value="RZFSP2TW9DFR2">
+		<input type="hidden" name="hosted_button_id" value="MESNTWEQ3JK5G">
 		<table>
 		<tr><td><input type="hidden" name="on1" value="Your Email"><span style="font-weight:bold;color:#000066;">Your Email</span></td></tr><tr><td><input type="text" name="os1" maxlength="200" value="<?php echo esc_html( $logged_in_email ); ?>"><br/>&nbsp;</td></tr>
-		<tr><td><input type="hidden" name="on0" value="Select Pro/Prime"><span style="font-weight:bold;color:#000066;"><?php if($isProCopy) echo esc_html( 'Extend Pro / Upgrage to Prime' ); else echo esc_html( 'Upgrage to Pro / Prime' );  ?></span></td></tr><tr><td><select name="os0">
+		<tr><td><input type="hidden" name="on0" value="Select Pro/Perk/Prime"><span style="font-weight:bold;color:#000066;"><?php
+		if($isPerkCopy)
+			echo esc_html( 'Upgrage to Prime' );
+		elseif($isProCopy)
+			echo esc_html( 'Extend to Perk / Upgrage to Prime' );
+		else
+			echo esc_html( 'Upgrage to Pro / Perk / Prime' );
+		?></span></td></tr><tr><td><select name="os0">
 			<option value="Pro (1 website License)">Pro (1 website License) $7.00 USD</option>
-			<option value="Pro (10 website License)">Pro (10 website License) $25.00 USD</option>
-			<option value="Prime (unlimited website License)">Prime (unlimited website License) $50.00 USD</option>
+			<option value="Perk (10 website License)">Perk (10 website License) $35.00 USD</option>
+			<option value="Prime (30 website License)">Prime (30 website License) $50.00 USD</option>
 		</select> </td></tr>
 		</table><br/><br/>
 		<input type="hidden" name="currency_code" value="USD">

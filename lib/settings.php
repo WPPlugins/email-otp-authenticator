@@ -1,11 +1,32 @@
-<div class="wrap">
+<div class="wrap email-otp-authn-wrap">
+<?php
+	include(sprintf("%s/copytype.php", dirname(__FILE__)));
+	$PluginMode = '';
+	$UpgradeStr = '';
+	if($isPrimeCopy) {
+		$PluginMode = '<span style="color:#990000;"> Prime</span>';
+		$UpgradeStr = '';
+	} elseif($isPerkCopy) {
+		$PluginMode = '<span style="color:#CC0000;"> Perk</span>';
+		$UpgradeStr = 'Upgrage to PRIME';
+	} elseif($isProCopy) {
+		$PluginMode = '<span style="color:#FF0000;"> Pro</span>';
+		$UpgradeStr = 'Upgrage to PERK / PRIME';
+	} else {
+		$PluginMode = '';
+		$UpgradeStr = 'Upgrage to PRO / PRIME';
+	}
+	if(! $isProCopy) {
+		$this->load_custom_assets(); //Rating-Request
+		$this->load_help_desk(); //Rating-Request
+	}
+?>
     <h2>Email OTP Authn Settings</h2>
     <form method="post" action="options.php" id="emailotpauthn-option-form"> 
       <?php settings_fields('emailotpauthn'); ?>
         <div class="emailotpauthn-setting">
 			<!-- General Setting -->
 			<?php
-				include(sprintf("%s/copytype.php", dirname(__FILE__)));
 				$firelimit = get_option('emailotpauthn_firelimit') ? get_option('emailotpauthn_firelimit') : 0;
 				$duralimit = get_option('emailotpauthn_duralimit') ? get_option('emailotpauthn_duralimit') : 0;
 				$validfor = get_option('emailotpauthn_validfor') ? get_option('emailotpauthn_validfor') : 0;
@@ -17,7 +38,7 @@
 				$atmptlimit = get_option('emailotpauthn_atmptlimit') ? get_option('emailotpauthn_atmptlimit') : 0;
 				$emailsubject = get_option('emailotpauthn_email_subject') ? get_option('emailotpauthn_email_subject') : "";
 				$emailbody = get_option('emailotpauthn_email_body') ? get_option('emailotpauthn_email_body') : "";
-				if( ! $isPrimeCopy && ! $isProCopy) {
+				if(! $isProCopy) {
 					$firelimit = 0;
 					$duralimit = 0;
 					$validfor = 0;
@@ -87,7 +108,7 @@
 				<tr>
 				<td style="vertical-align:top;"><table width="100%">
 					<tr valign="top">
-						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator</label><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="text-decoration:none;color:#990000;">( If you have already setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress email SMTP</a> to send emails. )</span></th>
+						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="text-decoration:none;color:#5C5C5C;">( If you have already setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress email SMTP</a> to send emails. )</span></th>
 					</tr>
 					<tr valign="top">
 						<td><table style="margin-left:20px;margin-tops:-20px;" id="emailotpauthn_table" width="100%">
@@ -95,13 +116,13 @@
 								<th width="100%" colspan="2" style="padding:0px 0px 0px 0;"><h1 style="margin-left:10px;margin-bottom:5px;">General</h1></th>
 							</tr>
 							<tr valign="top">
-								<th width="40%"><label for="emailotpauthn_firelimit">OTP Send </label><input type="number" value="<?php echo esc_js( $firelimit ); ?>" name="emailotpauthn_firelimit" id="emailotpauthn_firelimit" min="0" max="99"/>Times<?php if(! $isProCopy && ! $isPrimeCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">Maximum number of attempts to send email with OTP within the period described in minutes below. 0 for unlimited, max 99 times.</td>
+								<th width="40%"><label for="emailotpauthn_firelimit">OTP Send </label><input type="number" value="<?php echo esc_js( $firelimit ); ?>" name="emailotpauthn_firelimit" id="emailotpauthn_firelimit" min="0" max="99"/>Times<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">Maximum number of attempts to send email with OTP within the period described in minutes below. 0 for unlimited, max 99 times.</td>
 							</tr>
 							<tr valign="top">
-								<th width="40%"><label for="emailotpauthn_duralimit">Reset in </label><input type="number" value="<?php echo esc_js( $duralimit ); ?>" name="emailotpauthn_duralimit" id="emailotpauthn_duralimit" min="0" max="1440"/>Minutes<?php if(! $isProCopy && ! $isPrimeCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this time the above OTP sending limit will be reset at 0 to restart the counting. 0 for lifetime, max 1440 minutes.</td>
+								<th width="40%"><label for="emailotpauthn_duralimit">Reset in </label><input type="number" value="<?php echo esc_js( $duralimit ); ?>" name="emailotpauthn_duralimit" id="emailotpauthn_duralimit" min="0" max="1440"/>Minutes<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this time the above OTP sending limit will be reset at 0 to restart the counting. 0 for lifetime, max 1440 minutes.</td>
 							</tr>
 							<tr valign="top">
-								<th width="40%"><label for="emailotpauthn_validfor">Valid for </label><input type="number" value="<?php echo esc_js( $validfor ); ?>" name="emailotpauthn_validfor" id="emailotpauthn_validfor" min="0" max="1440"/>Minutes<?php if(! $isProCopy && ! $isPrimeCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this period, the OTP will be expired. 0 for lifetime, max 1440 minutes.</td>
+								<th width="40%"><label for="emailotpauthn_validfor">Valid for </label><input type="number" value="<?php echo esc_js( $validfor ); ?>" name="emailotpauthn_validfor" id="emailotpauthn_validfor" min="0" max="1440"/>Minutes<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this period, the OTP will be expired. 0 for lifetime, max 1440 minutes.</td>
 							</tr>
 							<tr valign="top">
 								<th width="40%"><label>Title Bar </label><input type="color" value="<?php echo esc_js( $headercolor ); ?>" name="emailotpauthn_headercolor" id="emailotpauthn_headercolor" /><label for="emailotpauthn_headercolor">Color</label></th><td width="60%">Set the title bar color of authentication dialog box.</td>
@@ -134,12 +155,12 @@
 								<th width="100%" colspan="2" style="padding:0px 0px 0px 0;"><h1 style="margin-left:10px;margin-bottom:5px;">Other Events</h1></th>
 							</tr>
 							<tr valign="top">
-								<th width="50%" ><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_authentication" id="emailotpauthn_authentication" <?php checked(( ! $isPrimeCopy && ! $isProCopy ) ? 0 : get_option('emailotpauthn_authentication'),1); ?> /> <label for="emailotpauthn_authentication">Authenticate for Other events</label><?php if(! $isProCopy && ! $isPrimeCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="50%">For Logged-in Users Only.<br/>Activate to verify users to access or update sensitive data.</td>
+								<th width="50%" ><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_authentication" id="emailotpauthn_authentication" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_authentication'),1); ?> /> <label for="emailotpauthn_authentication">Authenticate for Other events</label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="50%">For Logged-in Users Only.<br/>Activate to verify users to access or update sensitive data.</td>
 							</tr>
 							<tr valign="top">
 								<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="authentication_table" width="100%">
 									<tr valign="top">
-										<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_wrongotplogout" id="emailotpauthn_wrongotplogout" <?php checked(( ! $isPrimeCopy && ! $isProCopy ) ? 0 : get_option('emailotpauthn_wrongotplogout'),1); ?> /> <label for="emailotpauthn_wrongotplogout">Logged out users with wrong OTP.</label></th><td width="60%">Enable this option to redirect users to the URL defined below after the number of incorrect OTP attempts is exceeded.</td>
+										<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_wrongotplogout" id="emailotpauthn_wrongotplogout" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_wrongotplogout'),1); ?> /> <label for="emailotpauthn_wrongotplogout">Logged out users with wrong OTP.</label></th><td width="60%">Enable this option to redirect users to the URL defined below after the number of incorrect OTP attempts is exceeded.</td>
 									</tr>
 									<tr valign="top">
 										<th width="40%"><label for="emailotpauthn_redirect_out">Redirect URL <small>After Logout</small></label><br/><input type="text" value="<?php echo esc_url( $redirectout ); ?>" name="emailotpauthn_redirect_out" id="emailotpauthn_redirect_out"  size="40"/></th><td width="60%">Define url to redirect after logged out when wrong OTP attempts exceeded.</td>
@@ -154,7 +175,7 @@
 								<th width="100%" colspan="2" style="padding:0px 0px 0px 0;"><h1 style="margin-left:10px;margin-bottom:5px;">Custom Email</h1></th>
 							</tr>
 							<tr valign="top">
-								<th colspan="2"><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_customization" id="emailotpauthn_customization" <?php checked(( ! $isPrimeCopy && ! $isProCopy ) ? 0 : get_option('emailotpauthn_customization'),1); ?> /> <label for="emailotpauthn_customization">Custom Authentication Email</label><?php if(! $isProCopy && ! $isPrimeCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th>
+								<th colspan="2"><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_customization" id="emailotpauthn_customization" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_customization'),1); ?> /> <label for="emailotpauthn_customization">Custom Authentication Email</label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th>
 							</tr>
 							<tr valign="top">
 								<td colspan="2"><table style="margin-left:20px;margin-tops:-20px;" id="customization_table" width="100%">
@@ -221,9 +242,9 @@
 					</tr>
 				</table>
 				<hr>
-				<?php if(! $isPrimeCopy && $isProCopy) {  ?>
-				<h4 style="color:#000066;">After using the licensed number of copies, you can use this Pro version on any website for six months only.</h4>
-				<?php  } ?>
+				<?php if($isProCopy) {  ?>
+				<h4 style="color:#000066;">After using the licensed number of copies, you can use this paid version on any website for six months only.</h4>
+				<?php } ?>
 				<h4 style="color:red;">Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.</h4>
 				<hr>
 				<br/><br/>
@@ -235,7 +256,7 @@
 				<h3>Shortcode</h3>
 				<p><strong>[email_otp_authn title="Authenticate with OTP"]</strong></p>
 				
-				<br/><h3>External Functions<?php if(! $isProCopy && ! $isPrimeCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></h3>
+				<br/><h3>External Functions<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></h3>
 				<p>/*<br/>
 				// Beware; these external functions will not be running on a different thread.<br/>
 				// OTP authentication attempt will be finished after the completion of these functions.<br/><br/>
@@ -251,14 +272,8 @@
 				}<br/>
 				*/</p><br/><br/>
 				<a href="https://youtu.be/VTjyVxFpZDw" target="_blank" style="text-decoration:none;">See the plugin intro video</a>.
-				<?php if(!($isPrimeCopy && $isProCopy)) { 
-					$upgradestr = '';
-					if(! $isPrimeCopy && $isProCopy) {
-						$upgradestr = 'Upgrage to PRIME';
-					} elseif(! $isPrimeCopy && ! $isProCopy) {
-						$upgradestr = 'Upgrage to PRO / PRIME';
-					} ?>
-					<h4><a href="admin.php?page=upgrade-email-otp-authenticator" target="_blank" style="text-decoration:none;color:#990000;"><?php echo esc_html( $upgradestr ); ?></a></h4>
+				<?php if(! empty($UpgradeStr) ) { ?>
+					<h4><a href="admin.php?page=upgrade-email-otp-authenticator" target="_blank" style="text-decoration:none;color:#990000;"><?php echo esc_html( $UpgradeStr ); ?></a></h4>
 				<?php } ?>
 				<h4><a href="mailto:ilvchandan@gmail.com" target="_blank" style="text-decoration:none;color:#000066;">Thanks, Email OTP Authenticator</a></h4>
 				<br/>
