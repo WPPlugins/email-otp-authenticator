@@ -3,7 +3,7 @@ Contributors: ilvchandan
 Tags: Email OTP Authenticator, Email OTP Authentication, OTP Login, Email Login, Verify Email, Email Verification, OTP, Register, One Time Password, Login, Verify, WooCommerce Login
 Requires at least: 5.6
 Tested up to: 6.4
-Stable tag:: 2.7.8
+Stable tag: 2.8.6
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -44,7 +44,7 @@ Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy un
 
  * [email_otp_authn title="Authenticate with OTP"]
  
-Please don't forget to leave your valuable feedback and suggestions to make our plugin much better compare to other plugin. **Share your feedback to plugin [author](mailto:ilvchandan@gmail.com)**
+Please don't forget to leave your valuable feedback and suggestions to make our plugin much better compare to other plugin. **Share your feedback to plugin [author](mailto:Mr.Chandan.Shrivastava@gmail.com)**
 
 == Frequently Asked Questions ==
 
@@ -89,10 +89,20 @@ Installing the plugin:
 
 == Changelog ==
 
+= 2.8.6 =
+* Improved: Plugin auto upgradation system is improved.
+
+= 2.8.4 =
+* Included: Self hosted plugin server included.
+
+= 2.8.2 =
+* Fixed: Damaged css is re-rectified.
+* Fixed: Jquery file is included.
+
 = 2.7.8 =
-* Fixed: Damaged css rectified.
+* Fixed: Damaged css is rectified.
 * Fixed: Pop-up code is rectified.
-* Fixed: Pop-up timing is modified.
+* Modified: Pop-up timing is modified.
 
 = 2.7.6 =
 * Added: Help desk for rating request is added.
@@ -102,23 +112,32 @@ Installing the plugin:
 * Fixed: The verification title issue in a pop up is rectified.
 
 = 2.7.3 =
-* Changed: Plugin extensions are modified.
+* Modified: Plugin extensions are modified.
 
 = 2.6.8 =
 * Fixed: Extra whitespace problem with UPDRAFT backup.
 
 = 2.6.4 =
-* Fixed: Plugin inbuilt js script to display the popups.
-* Fixed: Login/verify popups title.
+* Fixed: Inbuilt js script to display the popups.
+* Fixed: Login/verify popups title rectified.
 
 = 2.4.6 =
 * Fixed: WP email and SMTP setup.
-* Changed: Improve wording of some insturctions in plugin setup.
+* Improved: Wording of some insturctions in plugin setup is improved.
 
 = 2.4.2 =
-* Initial release.
+* Initial Release.
 
 == Upgrade Notice ==
+
+= 2.8.6 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 2.8.4 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 2.8.2 =
+Major fixes and upgrades made in this version. Upgrade immediately.
 
 = 2.7.8 =
 Major fixes and upgrades made in this version. Upgrade immediately.

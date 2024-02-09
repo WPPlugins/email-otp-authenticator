@@ -1,9 +1,10 @@
 <?php
  /*
  * Plugin Name: Email OTP Authenticator
- * Plugin URI: https://www.codester.com/items/42073/email-otp-authenticator-wordpress
+ * Plugin URI: https://wordpress.org/plugins/email-otp-authenticator/
+ *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Use this plugin to Register, Login, Verify and Authenticate users without any password. This is very fast, user friendly and more secure technique.
- *Version: 2.7.8
+ * Version: 2.8.6
  * Author: Chandan Shrivastava
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -29,16 +30,8 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			add_filter("plugin_action_links_".plugin_basename(__FILE__), array(&$this,'emailotpauthn_settings_link'));
 			add_action('admin_init', array(&$this, 'emailotpauthn_admin_init'));
 			add_action('admin_menu', array(&$this, 'emailotpauthn_add_menu'));
-			add_action( 'admin_bar_menu', array(&$this,'toolbar_link_to_emailotpauthn'), 999 );
+			add_action('admin_bar_menu', array(&$this,'toolbar_link_to_emailotpauthn'), 999 );
 			add_action('wp_ajax_mk_eotpa_close_eotpa_help', array($this, 'mk_eotpa_close_eotpa_help')); //Rating-Request
-			add_action('admin_init', 'hide_all_admin_notices');
-            function hide_all_admin_notices() {
-				global $wp_filter;
-				if (isset($wp_filter['admin_notices'])) {
-					unset($wp_filter['admin_notices']);
-				}
-			}
-            
         } // END public function __construct
 		/**
 		 * hook to add link under adminmenu bar
@@ -78,6 +71,26 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			// Set up the settings for this plugin
 			$this->emailotpauthn_init_settings();
 			// Possibly do additional admin_init tasks
+			global $wp_filter;
+			if (isset($wp_filter['admin_notices'])) {
+				unset($wp_filter['admin_notices']);
+			}
+			$plugin_data = get_plugin_data( __FILE__ );
+			define('EMAILOTPAUTHN_PLUGIN_NAME', $plugin_data['Name']);
+			define('EMAILOTPAUTHN_PLUGIN_VERSION', $plugin_data['Version']);
+			define('EMAILOTPAUTHN_PLUGIN_SLUG', $plugin_data['TextDomain']);
+			define('EMAILOTPAUTHN_PLUGIN_UPDATEURI', $plugin_data['UpdateURI']);
+			define('EMAILOTPAUTHN_PLUGIN_BASENAME', plugin_basename( __FILE__ ));
+			require(sprintf("%s/lib/copytype.php", dirname(__FILE__)));
+			if($isProCopy) {
+				require_once(sprintf("%s/lib/wp_autoupdate.php", dirname(__FILE__)));
+				$license_user = get_bloginfo("admin_email");
+				$license_key = 'NotRequired';
+				$plugin_remote_path = EMAILOTPAUTHN_PLUGIN_UPDATEURI;
+				if(substr($plugin_remote_path,-1) !== '/') $plugin_remote_path.= '/';
+				$plugin_remote_path = $plugin_remote_path . 'update.php';
+				new WP_AutoUpdate ( EMAILOTPAUTHN_PLUGIN_VERSION, $plugin_remote_path, EMAILOTPAUTHN_PLUGIN_BASENAME, $license_user, $license_key );
+			}
 		} // END public static function activate
 		/**
 		 * Initialize some custom settings

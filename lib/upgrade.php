@@ -38,6 +38,7 @@
 		<img alt="" border="0" src="https://www.paypalobjects.com/en_GB/i/scr/pixel.gif" width="1" height="1">
 		</form><br/>
 	<?php } ?>
+	<h4>You will receive your upgraded plugin Link through email within 24 hours.</h4>
 	<h5><a href="options-general.php?page=email-otp-authenticator" style="text-decoration:none;color:#000066;">Back to Settings</a></h5>
 	
 </div>

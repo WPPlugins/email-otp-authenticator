@@ -116,13 +116,13 @@
 								<th width="100%" colspan="2" style="padding:0px 0px 0px 0;"><h1 style="margin-left:10px;margin-bottom:5px;">General</h1></th>
 							</tr>
 							<tr valign="top">
-								<th width="40%"><label for="emailotpauthn_firelimit">OTP Send </label><input type="number" value="<?php echo esc_js( $firelimit ); ?>" name="emailotpauthn_firelimit" id="emailotpauthn_firelimit" min="0" max="99"/>Times<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">Maximum number of attempts to send email with OTP within the period described in minutes below. 0 for unlimited, max 99 times.</td>
+								<th width="40%"><label for="emailotpauthn_firelimit">Send Max </label><input type="number" value="<?php echo esc_js( $firelimit ); ?>" name="emailotpauthn_firelimit" id="emailotpauthn_firelimit" min="0" max="99"/>Times<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">Maximum number of attempts to send email with OTP within the period described in minutes below. Put 0 for unlimited, max 99 times.</td>
 							</tr>
 							<tr valign="top">
-								<th width="40%"><label for="emailotpauthn_duralimit">Reset in </label><input type="number" value="<?php echo esc_js( $duralimit ); ?>" name="emailotpauthn_duralimit" id="emailotpauthn_duralimit" min="0" max="1440"/>Minutes<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this time the above OTP sending limit will be reset at 0 to restart the counting. 0 for lifetime, max 1440 minutes.</td>
+								<th width="40%"><label for="emailotpauthn_duralimit">Within </label><input type="number" value="<?php echo esc_js( $duralimit ); ?>" name="emailotpauthn_duralimit" id="emailotpauthn_duralimit" min="0" max="1440"/>Minutes<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this time the above OTP sending limit will be reset at 0 to restart the counting. Put 0 for lifetime, max 1440 minutes.</td>
 							</tr>
 							<tr valign="top">
-								<th width="40%"><label for="emailotpauthn_validfor">Valid for </label><input type="number" value="<?php echo esc_js( $validfor ); ?>" name="emailotpauthn_validfor" id="emailotpauthn_validfor" min="0" max="1440"/>Minutes<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this period, the OTP will be expired. 0 for lifetime, max 1440 minutes.</td>
+								<th width="40%"><label for="emailotpauthn_validfor">Valid for </label><input type="number" value="<?php echo esc_js( $validfor ); ?>" name="emailotpauthn_validfor" id="emailotpauthn_validfor" min="0" max="1440"/>Minutes<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">The amount of time, in minutes. After this period, the OTP will be expired. Put 0 for lifetime, max 1440 minutes.</td>
 							</tr>
 							<tr valign="top">
 								<th width="40%"><label>Title Bar </label><input type="color" value="<?php echo esc_js( $headercolor ); ?>" name="emailotpauthn_headercolor" id="emailotpauthn_headercolor" /><label for="emailotpauthn_headercolor">Color</label></th><td width="60%">Set the title bar color of authentication dialog box.</td>
@@ -146,7 +146,7 @@
 										<th width="40%"><label for="emailotpauthn_redirect_url">Redirect URL <small>After Login</small></label><br/><input type="text" value="<?php echo esc_url( $redirecturl ); ?>" name="emailotpauthn_redirect_url" id="emailotpauthn_redirect_url"  size="40"/></th><td width="60%">Define url to redirect after logged in with OTP verification.</td>
 									</tr>
 									<tr valign="top">
-										<th width="40%"><label for="emailotpauthn_login_atmptlimit">Wrong OTP Limit</label> <input type="number" value="<?php echo esc_js( $loginatmptlimit ); ?>" name="emailotpauthn_login_atmptlimit" id="emailotpauthn_login_atmptlimit" min="0" max="99"/>Times</th><td width="60%">Maximum number of attempts to enter wrong code for one received OTP. 0 for unlimited, max 99 times.</td>
+										<th width="40%"><label for="emailotpauthn_login_atmptlimit">Wrong OTP Limit</label> <input type="number" value="<?php echo esc_js( $loginatmptlimit ); ?>" name="emailotpauthn_login_atmptlimit" id="emailotpauthn_login_atmptlimit" min="0" max="99"/>Times</th><td width="60%">Maximum number of attempts to enter wrong code for one received OTP. Put 0 for unlimited, max 99 times.</td>
 									</tr>
 								</table></td>
 							</tr>
@@ -166,7 +166,7 @@
 										<th width="40%"><label for="emailotpauthn_redirect_out">Redirect URL <small>After Logout</small></label><br/><input type="text" value="<?php echo esc_url( $redirectout ); ?>" name="emailotpauthn_redirect_out" id="emailotpauthn_redirect_out"  size="40"/></th><td width="60%">Define url to redirect after logged out when wrong OTP attempts exceeded.</td>
 									</tr>
 									<tr valign="top">
-										<th width="40%"><label for="emailotpauthn_atmptlimit">Wrong OTP Limit</label> <input type="number" value="<?php echo esc_js( $atmptlimit ); ?>" name="emailotpauthn_atmptlimit" id="emailotpauthn_atmptlimit" min="0" max="99"/>Times</th><td width="60%">Maximum number of attempts to enter wrong code for one received OTP. 0 for unlimited, max 99 times.</td>
+										<th width="40%"><label for="emailotpauthn_atmptlimit">Wrong OTP Limit</label> <input type="number" value="<?php echo esc_js( $atmptlimit ); ?>" name="emailotpauthn_atmptlimit" id="emailotpauthn_atmptlimit" min="0" max="99"/>Times</th><td width="60%">Maximum number of attempts to enter wrong code for one received OTP. Put 0 for unlimited, max 99 times.</td>
 									</tr>
 								</table></td>
 							</tr>
@@ -275,7 +275,7 @@
 				<?php if(! empty($UpgradeStr) ) { ?>
 					<h4><a href="admin.php?page=upgrade-email-otp-authenticator" target="_blank" style="text-decoration:none;color:#990000;"><?php echo esc_html( $UpgradeStr ); ?></a></h4>
 				<?php } ?>
-				<h4><a href="mailto:ilvchandan@gmail.com" target="_blank" style="text-decoration:none;color:#000066;">Thanks, Email OTP Authenticator</a></h4>
+				<h4><a href="mailto:Mr.Chandan.Shrivastava@gmail.com" target="_blank" style="text-decoration:none;color:#000066;">Thanks, Email OTP Authenticator</a></h4>
 				<br/>
 			</div>
 		</div>
