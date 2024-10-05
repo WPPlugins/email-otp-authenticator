@@ -3,48 +3,82 @@ Contributors: ilvchandan
 Tags: Email OTP Authenticator, OTP Login, OTP Registration, OTP Verification, Login Register Verify via Email, Email Verification, OTP, Register, One Time Password, Login, Verify, WooCommerce Login
 Requires at least: 5.6
 Tested up to: 6.6
-Stable tag: 4.5.2
+Stable tag: 4.6.6
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Use this plugin to Register, Login and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
+Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
 
 == Description ==
 
-Use this plugin to Register, Login and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
+Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
 
-**FEATURES:**
+**F E A T U R E S :**
 
-* Register users with their email and OTP only.
-* Login registered users with OTP only.
-* Verify guest users without registration to access any specific content.
-* Verify registered users without login to access any specific content.
-* Verify logged in users to access any sensitive data.
-* Set the OTP email limits to send in a specific period.
+**Features For Registered Users :**
+* Login with OTP.
+* Verify email to grant anything. (even without Login)
+* Verify and redirect users. (even without Login)
+* Lock any page/URL for verified users. (even without Login)
+* Re-verify the Logged-in users to grant anything.
+* Auto Log-out after wrong OTP attempts.
+
+**Features For Visitors :**
+* Register with email only.
+* Verify email to grant anything. (even without registration)
+* Verify and redirect visitors. (even without registration)
+* Lock any page/URL for verified visitors. (even without registration)
+
+**Features For All :**
 * Set the OTP expiry time.
-* Set wrong OTP attempt limits for different features.
-* Block domains of disposable email providers.
-* Allow only domains of some specific email providers.
-* Manage OTP popup box template and design.
-* Create Menus, Links or Buttons for popup using the menu editor, Shortcode or HTMLcode.
-* Drive further operations with our external functions.
-* Zero dependency on Google/Facebook etc APIs to provide EASY Login/Register/Verification features.
+* Set the OTP sending Limit.
+* Set wrong attempts Limit.
+* Block unwanted email addresses.
+* Block unwanted email providers.
+* Allow specific email providers.
 
+**Operational Features :**
+* Manage popup template.
+* Customize email to send OTP.
+* Create Menus, Links or Buttons for popup.
+* Operate through Menu editor, Shortcode or HTMLcode.
+* Customize with our external functions and support code.
+* Zero dependency on other APIs as Google/Facebook etc.
+* Provide EASY and SECURE Login/Register/Verification features.
 
-**ADDITIONAL FEATURES:**
-
-* Provide subscriber facilities to guest visitors even without an account on your website with our OTP verification and redirect to a link with the token.
-* Provide subscriber facilities to your users even without login in your website with our OTP verification and redirect to a link with the token.
+**Additional Features :**
+* Provide subscriber/member's facilities to your visitors even without an account on your website.
+* Provide subscriber/member's facilities to your registered users even without login into your website.
 * Lock account anywhere with our OTP verification feature without session expiration or auto logout.
-* Protect sensitive/important records with re-verify email and OTP verification features and logout after limited wrong OTP attempts.
-* Provide two layers of security, password reset with OTP and more features to your users with additional protection, verification and approval.
+* Protect sensitive/important records even for your Logged-in users with re-verification feature.
+* Provide two layers of security to your users with additional protection, verification and/or approval.
 
-Send OTP through email to Login/Register/Verify the users without any password. This is very fast, user friendly and more secure technique. Optimize your WordPress website with this new and advance feature.
+**Compatible With :**
+* WooCommerce
+* Ultimate Member
+* Paid Memberships Pro
+* MemberPress
+* WP User Manager
+* Buddypress
+* ARMember
+* Youzify
+* Forminator
+* Login/Signup Popup
+* N-Media WP Member Registration
+* Paid Member Subscriptions
+* Pie Register – Basic
+* Profile Builder
+* ProfileGrid
+* ProfilePress
+* RegistrationMagic
+* User Meta Lite
+* User Registration
+* And Many More . . .
 
-This plugin provides the FACILITIES as Register, Login, Verify, Authenticate users without any PASSWORD. The PROCESS is very Fast, Direct, User Friendly and More Secure. The INTEGRATION of this plugin is very Easy, Simple and Without Coding. Supporting WooCommerce and many other advance plugins/systems.
+Send OTP through email to Login/Register/Verify the users and visitors without any password. This is very fast, user friendly and more secure technique. Optimize your WordPress website with this new and advance feature.
 
-Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.
+**Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.**
 
 [See the plugin intro video v:2.6.8](https://youtu.be/VTjyVxFpZDw)
 
@@ -56,18 +90,22 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 
 == Frequently Asked Questions ==
 
+#Can I use inline form instead of popup?
+
+ * Not yet, but I am working on this feature to avail in the nearest version.
+
 #Can I login into WordPress admin using OTP?
 
  * Yes, you can login into WordPress admin by OTP(One Time Password).
- 
+
 #Can I add login popup window on my website menu?
 
  * Yes, you can add login popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login link.
- 
+
 #Can I add verification popup window on my website menu or anywhere?
 
  * Yes, you can add login/verification popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login/verification link.
- 
+
 #Can I process the authenticator response after failed/success verification?
 
  * Yes, you can process login/verification popup response through jquery/javascript/php code at any where in your website.
@@ -99,6 +137,25 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 4.6.6 =
+* Published on: 05-October-2024
+* Added: Help notes in Settings page.
+* Added: Warning message on wrong installation.
+* Improved: Notification about extra use of the plugin.
+
+= 4.6.3 =
+* Published on: 24-September-2024
+* Fixed: User verification without login.
+* Fixed: Guest verification without registration.
+* Added: Redirection after verification.
+* Added: Redirected URL Lock with token key.
+* Added: Token key validation and validity period.
+* Added: Divert URL with invalid/expired token key.
+* Improved: Multiple popup with different actions on a page.
+* Improved: Panel activation/deactivation features.
+* Improved: Token key security and features.
+* Upgraded: Update feature with hosting server.
 
 = 4.5.2 =
 * Published on: 19-August-2024
@@ -178,6 +235,15 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 4.6.6 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 4.6.3 =
+Major modification made in this version. Upgrade immediately.
+
+= 4.5.2 =
+Nominal modifications made in this version. Upgrade if required.
 
 = 4.2.5 =
 Nominal modifications made in this version. Upgrade if required.

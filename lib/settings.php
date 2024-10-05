@@ -70,7 +70,12 @@
 		}
 		return $transient;
 	}
-?>
+	function emailotpauthn_force_update(){
+		delete_site_transient( 'update_plugins' );
+		wp_cache_delete( 'plugins', 'plugins' );
+		wpfc_clear_all_cache(true);
+	}
+	?>
 	<h2></h2>
     <h2 style="display:inline-block;float:left;font-size:23px;font-weight:400;">Email OTP Authn Settings</h2><p style="display:inline-block;float:right;margin-top:25px;">If you have any technical issues with this plugin, <a href="admin.php?page=switch-email-otp-authenticator" style="text-decoration:none;color:blue;">switch to another version</a>.</p>
     <form method="post" action="options.php" id="emailotpauthn-option-form"> 
@@ -78,6 +83,12 @@
         <div class="emailotpauthn-setting">
 			<!-- General Setting -->
 			<?php
+				if ( ! function_exists( 'get_plugins' ) ) {
+					require_once ABSPATH . 'wp-admin/includes/plugin.php';
+				}
+				$installed_plugins = json_encode(get_plugins());
+				$total_installed_eotpa = substr_count($installed_plugins, '"'.EMAILOTPAUTHN_PLUGIN_SLUG.'"');
+				
 				$helphtml = plugins_url('bnaed.html', dirname(__FILE__));
 				$firelimit = get_option('emailotpauthn_firelimit') ? get_option('emailotpauthn_firelimit') : 0;
 				$duralimit = get_option('emailotpauthn_duralimit') ? get_option('emailotpauthn_duralimit') : 0;
@@ -93,16 +104,61 @@
 				$regredirecturl = get_option('emailotpauthn_rgstrredrcturl') ? get_option('emailotpauthn_rgstrredrcturl') : "";
 				$regatmptlimit = get_option('emailotpauthn_rgstratmptlmit') ? get_option('emailotpauthn_rgstratmptlmit') : 0;
 				$mmbrvrfrdcturl = get_option('emailotpauthn_mmbrvrfrdcturl') ? get_option('emailotpauthn_mmbrvrfrdcturl') : "";
+				$useratmptlimit = get_option('emailotpauthn_useratmptlimit') ? get_option('emailotpauthn_useratmptlimit') : 0;
+				$mmbrrjtrdcturl = get_option("emailotpauthn_mmbrrjtrdcturl") ? get_option("emailotpauthn_mmbrrjtrdcturl") : "";
+				$tokenvlidfrmbr = get_option('emailotpauthn_tokenvlidfrmbr') ? get_option('emailotpauthn_tokenvlidfrmbr') : 0;
 				$gustvrfrdcturl = get_option('emailotpauthn_gustvrfrdcturl') ? get_option('emailotpauthn_gustvrfrdcturl') : "";
 				$guestatmptlmit = get_option('emailotpauthn_guestatmptlmit') ? get_option('emailotpauthn_guestatmptlmit') : 0;
+				$gustrjtrdcturl = get_option("emailotpauthn_gustrjtrdcturl") ? get_option("emailotpauthn_gustrjtrdcturl") : "";
+				$tokenvlidfrgst = get_option('emailotpauthn_tokenvlidfrgst') ? get_option('emailotpauthn_tokenvlidfrgst') : 0;
 				$blockedemails = get_option('emailotpauthn_blockedemails') ? get_option('emailotpauthn_blockedemails') : "";
 				$allowedemails = get_option('emailotpauthn_allowedemails') ? get_option('emailotpauthn_allowedemails') : "";
 				$blockedmailid = get_option('emailotpauthn_blockedmailid') ? get_option('emailotpauthn_blockedmailid') : "";
 				$redirectout = get_option('emailotpauthn_redirect_out') ? get_option('emailotpauthn_redirect_out') : "";
-				$atmptlimit = get_option('emailotpauthn_useratmptlimit') ? get_option('emailotpauthn_useratmptlimit') : 0;
 				$emailsubject = get_option('emailotpauthn_email_subject') ? get_option('emailotpauthn_email_subject') : "";
 				$emailbody = get_option('emailotpauthn_email_body') ? get_option('emailotpauthn_email_body') : "";
 				
+				if($firelimit > 99){
+					$firelimit = 99;
+					update_option("emailotpauthn_firelimit", $firelimit);
+				}
+				if($duralimit > 1440){
+					$duralimit = 1440;
+					update_option("emailotpauthn_duralimit", $duralimit);
+				}
+				if($validfor > 1440){
+					$validfor = 1440;
+					update_option("emailotpauthn_validfor", $validfor);
+				}
+				if($cleanaftrdays > 99){
+					$cleanaftrdays = 99;
+					update_option("emailotpauthn_cleanaftrdays", $cleanaftrdays);
+				}
+				if($loginatmptlimit > 99){
+					$loginatmptlimit = 99;
+					update_option("emailotpauthn_lognatmptlimit", $loginatmptlimit);
+				}
+				if($regatmptlimit > 99){
+					$regatmptlimit = 99;
+					update_option("emailotpauthn_rgstratmptlmit", $regatmptlimit);
+				}
+				if($useratmptlimit > 99){
+					$useratmptlimit = 99;
+					update_option("emailotpauthn_useratmptlimit", $useratmptlimit);
+				}
+				if($tokenvlidfrmbr > 1440){
+					$tokenvlidfrmbr = 1440;
+					update_option("emailotpauthn_tokenvlidfrmbr", $tokenvlidfrmbr);
+				}
+				if($guestatmptlmit > 99){
+					$guestatmptlmit = 99;
+					update_option("emailotpauthn_guestatmptlmit", $guestatmptlmit);
+				}
+				if($tokenvlidfrgst > 1440){
+					$tokenvlidfrgst = 1440;
+					update_option("emailotpauthn_tokenvlidfrgst", $tokenvlidfrgst);
+				}
+
 				$isontokenaddon = "";
 				$licensekey = EMAILOTPAUTHN_PLUGIN_LICENSE;
 				$lkeycolor = "#C0C0C0";
@@ -116,25 +172,26 @@
 				// However you cannot make this plugin PRO or PRIME by modifying these codes or by generated License Key.
 				if($isLiteCopy){
 					$lkeycolor = "#009999";
-					$lkeycopy = "Lite";
+					$lkeycopy = "";
 				} elseif(false !== stripos($licensekey,"S")){
 					$lkeycolor = "#FF0000";
-					$lkeycopy = "Pro";
+					$lkeycopy = "";
 					$isProCopy = true;
 					$isPrimeCopy = false;
 				} elseif(false !== stripos($licensekey,"M")){
 					$lkeycolor = "#990000";
-					$lkeycopy = "Prime";
+					$lkeycopy = "";
 					$isProCopy = true;
 					$isPrimeCopy = true;
-				} elseif(false !== stripos($licensekey,"T")){
+				} elseif(false !== stripos($licensekey,"X")){
 					$lkeycolor = "#550000";
-					$lkeycopy = "Extreme";
+					$lkeycopy = "";
 					$isProCopy = true;
 					$isPrimeCopy = true;
 					$isontokenaddon = "checked";
 				}
-				//*/// One Liner Start Commnet Here.
+				if(empty($lkeycopy)) $lkeycopy = License_Allowed();
+				/*/// One Liner Start Commnet Here. | CSPS: Chandan Shrivastava Portion Switch
 				if(str_contains(strtolower(EMAILOTPAUTHN_PLUGIN_UPDATEURI),'wordpress.org') != $isLiteCopy){
 					$wpupdturi = "Update URI: https://wordpress.org/plugins/email-otp-authenticator/";
 					$paidupuri = "Update URI: https://eotpa.cs7.in/orderdir/paid-fgrsde834761yt/";
@@ -154,7 +211,8 @@
 					else
 						$eotpastr=str_replace($wpupdturi, $paidupuri, $eotpastr);
 					file_put_contents($copytype, $eotpastr);
-					add_filter( 'site_transient_update_plugins', 'emailotpauthn_push_update' );
+					emailotpauthn_force_update();
+					//add_filter( 'site_transient_update_plugins', 'emailotpauthn_push_update' );
 				}
 				//*/// One Liner End Comment Here.
 				$PluginMode = '';
@@ -179,7 +237,7 @@
 					$duralimit = 0;
 					$validfor = 0;
 					$redirectout = "";
-					$atmptlimit = 0;
+					$useratmptlimit = 0;
 					$mmbrvrfrdcturl = "";
 					$emailsubject = "";
 					$emailbody = "";
@@ -196,6 +254,54 @@
 					$allowedemails = "";
 					$blockedmailid = "";
 					$isontokenaddon = "";
+					$mmbrrjtrdcturl = "";
+					$gustrjtrdcturl = "";
+					$tokenvlidfrmbr = 0;
+					$tokenvlidfrgst = 0;
+				}
+				if(strcasecmp($lkeycopy, "Extreme") == 0 ) {
+					$parsedMVURL = "";
+					if(filter_var($mmbrvrfrdcturl, FILTER_VALIDATE_URL)){ 
+						$parsed = parse_url($mmbrvrfrdcturl);
+						$parsedMVURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					}
+					$parsedMRURL = "";
+					if(filter_var($mmbrrjtrdcturl, FILTER_VALIDATE_URL)){ 
+						$parsed = parse_url($mmbrrjtrdcturl);
+						$parsedMRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					}
+					$parsedGVURL = "";
+					if(filter_var($gustvrfrdcturl, FILTER_VALIDATE_URL)){ 
+						$parsed = parse_url($gustvrfrdcturl);
+						$parsedGVURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					}
+					$parsedGRURL = "";
+					if(filter_var($gustrjtrdcturl, FILTER_VALIDATE_URL)){ 
+						$parsed = parse_url($gustrjtrdcturl);
+						$parsedGRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					}
+					if(!empty($parsedMVURL) && !empty($parsedMRURL) && strcasecmp($parsedMVURL, $parsedMRURL) == 0 ){
+						$mmbrrjtrdcturl = "";
+						update_option("emailotpauthn_mmbrrjtrdcturl", $mmbrrjtrdcturl);
+					}
+					if(!empty($parsedGVURL) && !empty($parsedGRURL) && (strcasecmp($parsedGVURL, $parsedGRURL) == 0 || strcasecmp($parsedMVURL, $parsedGRURL) == 0)){
+						$gustrjtrdcturl = "";
+						update_option("emailotpauthn_gustrjtrdcturl", $gustrjtrdcturl);
+					}
+					$parsedMRURL = "";
+					$parsed = parse_url(home_url());
+					$parsedMRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					$parsedGRURL = "";
+					$parsed = parse_url(home_url());
+					$parsedGRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					if(!empty($parsedMVURL) && !empty($parsedMRURL) && strcasecmp($parsedMVURL, $parsedMRURL) == 0 ){
+						$mmbrvrfrdcturl = "";
+						update_option("emailotpauthn_mmbrvrfrdcturl", $mmbrvrfrdcturl);
+					}
+					if(!empty($parsedGVURL) && !empty($parsedGRURL) && (strcasecmp($parsedGVURL, $parsedGRURL) == 0 || strcasecmp($parsedMVURL, $parsedGRURL) == 0)){
+						$gustvrfrdcturl = "";
+						update_option("emailotpauthn_gustvrfrdcturl", $gustvrfrdcturl);
+					}
 				}
 				$rgstrdefltrole = get_roles_list($rgstrdefltrole);
 				if($emailsubject == "") $emailsubject = 'Hi {{first_name}}, check your OTP here.';
@@ -209,8 +315,29 @@
 		<p>This secure OTP is generated by : <span style="font-weight:bold;color:#000066;">Email OTP Authenticator</span></p>
 	</td></tr></table>
 </td></tr></table>';
-			?>
+			if($total_installed_eotpa > 1){ ?>
+				<div align="center" style="position:absolute;Width:100%;height:100%;color:white;background-color:rgba(0,0,0,0.6);display:block;z-index:99;top:0%;left:-0.7%;"><div style="position:sticky;top:200px;display:inline-block;"><h1 style="color:white;">More than ONE plugin is installed.</h1><br><big>Deactivate and Delete Extra Email OTP Authenticator Plugins.</big></div></div>
+			<?php } ?>
 			<script>
+				function hidethis(mesgdiv){
+					mesgdiv.style.display = "none";
+				}
+				function disablednote(){
+					var maintbl = document.getElementById('emailotpauthn_enable').checked;
+					var mesgdiv = document.getElementById('warnmsgdiv');
+					var warnmsgttl = document.getElementById('warnmsgttl');
+					var warnmsgtxt = document.getElementById('warnmsgtxt');
+					if(maintbl){
+						warnmsgttl.innerText = "PANEL IS INACTIVE";
+						warnmsgtxt.innerText = "Activate the panel to proceed.";
+					} else {
+						warnmsgttl.innerText = "SETTING IS INACTIVE";
+						warnmsgtxt.innerText = "Activate the Email OTP Authenticator to proceed.";
+					}
+					mesgdiv.style.display = "Block";
+					warnmsgttl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+					return false;
+				}
 				function selectanyone(chkbox){
 					var blockchk = document.getElementById('emailotpauthn_isblockemails');
 					var allowchk = document.getElementById('emailotpauthn_isallowemails');
@@ -260,6 +387,23 @@
 				}
 				function disableElems( elems, state ){
 					for(var i=0; i<elems.length; i++){
+						//*/
+						if(!(elems[i].type == "checkbox")){
+							if(elems[i].type == "select-one"){
+								elems[i].disabled = state;
+							} else if(elems[i].type == "textarea" || elems[i].type == "color" || elems[i].type == "text" || elems[i].type == "number") {
+								elems[i].readOnly = state;
+							}
+						}
+						if(elems[i].type == "checkbox" || elems[i].type == "textarea" || elems[i].type == "color" || elems[i].type == "text" || elems[i].type == "number") {
+							if(state){
+								elems[i].setAttribute("onclick", "return disablednote();");
+							} else {
+								elems[i].setAttribute("onclick", "");
+							}
+						}
+						//*/
+						/*/
 						if(elems[i].type == "checkbox"){
 							if(state)
 								elems[i].setAttribute("onclick", "return false;");
@@ -270,7 +414,7 @@
 						} else {
 							elems[i].readOnly = state;
 						}
-						
+						//*/
 					}
 				}
 				function tokenaddonchanged(){
@@ -312,7 +456,9 @@
 						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="text-decoration:none;color:#5C5C5C;">( If you have already setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress email SMTP</a> to send emails. )</span></th>
 					</tr>
 					<tr valign="top">
-						<td><table id="emailotpauthn_table" width="100%">
+						<td style="position:relative;">
+						<div id="warnmsgdiv" align="center" style="position:absolute;width:100%;height:100%;color:white;background-color:rgba(0,0,0,0.6);display:none;z-index:99;left:0%;top:0%;" onclick="hidethis(this)"><h1 id="warnmsgttl" style="color:white;margin-top:100px;"></h1><br><big id="warnmsgtxt"></big></div>
+						<table id="emailotpauthn_table" width="100%">
 							<tr valign="top" style="background-color:#FF9988;">
 								<td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table width="100%"><tr><td class="tab <?php if($isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'general')"><h1>General</h1></td><td class="tab <?php if(! $isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'login')"><h1>Login</h1></td><td class="tab" onclick="opensetting(this, 'verify')"><h1>Verify User</h1></td><td class="tab" onclick="opensetting(this, 'register')"><h1>Register</h1></td><td class="tab" onclick="opensetting(this, 'vguest')"><h1>Verify Guest</h1></td><td class="tab" onclick="opensetting(this, 'email')"><h1>Email</h1></td><td class="tab" onclick="opensetting(this, 'integration')"><h1>Integration</h1></td></tr></table></td>
 							</tr>
@@ -341,7 +487,7 @@
 							</table></td></tr>
 							<tr class="tabcontent login"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%" ><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_logination','logination_table')" name="emailotpauthn_logination" id="emailotpauthn_logination" <?php checked(get_option('emailotpauthn_logination'),1); ?> /> <label for="emailotpauthn_logination">Authenticate for Login event</label></th><td width="60%">For Registered Users Only. Activate to allow users to login only with OTP.</td>
+									<th width="40%" ><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_logination','logination_table')" name="emailotpauthn_logination" id="emailotpauthn_logination" <?php checked(get_option('emailotpauthn_logination'),1); ?> /> <label for="emailotpauthn_logination">Activate Login Panel</label></th><td width="60%">For Registered Users Only. Activate to allow users to login only with OTP.</td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="logination_table" width="100%">
@@ -359,7 +505,7 @@
 							</table></td></tr>
 							<tr class="tabcontent verify"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%"><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_authentication','authentication_table')" name="emailotpauthn_authentication" id="emailotpauthn_authentication" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_authentication'),1); ?> /> <label for="emailotpauthn_authentication">Authenticate the user verification</label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">For Registered Users Only. Activate to verify registered users to access any permissible data with or without login. Use the <b>External Functions</b> described in integration tab for further operations.</td>
+									<th width="40%"><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_authentication','authentication_table')" name="emailotpauthn_authentication" id="emailotpauthn_authentication" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_authentication'),1); ?> /> <label for="emailotpauthn_authentication">Activate User Verification Panel</label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%">For Registered Users Only. Activate to verify users to access any permissible data even without login.</td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="authentication_table" width="100%">
@@ -376,20 +522,29 @@
 											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_mmbrvrfynrdrct" id="emailotpauthn_mmbrvrfynrdrct" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_mmbrvrfynrdrct'),1); ?> /> <label for="emailotpauthn_mmbrvrfynrdrct">Redirect users after verification</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to redirect the users to the URL defined below after successful OTP verification.</td>
 										</tr>
 										<tr valign="top">
-											<th width="40%"><label for="emailotpauthn_mmbrvrfrdcturl">Redirect URL <small>After Verification</small></label><sup style="color:#770044;"> P. A.*</sup><br/><input type="text" value="<?php echo esc_url( $mmbrvrfrdcturl ); ?>" name="emailotpauthn_mmbrvrfrdcturl" id="emailotpauthn_mmbrvrfrdcturl"  size="40"/></th><td width="60%">Define url to redirect the users after successful OTP verification.<strong style="color:#770044;"> *Powered by Addon</strong></td>
+											<th width="40%"><label for="emailotpauthn_mmbrvrfrdcturl">Redirect URL <small>After Verification</small></label><sup style="color:#770044;"> P. A.*</sup><br/><input type="text" value="<?php echo esc_url( $mmbrvrfrdcturl ); ?>" name="emailotpauthn_mmbrvrfrdcturl" id="emailotpauthn_mmbrvrfrdcturl"  size="40"/></th><td width="60%">Define url to redirect the users after successful OTP verification. Don't put the HOME URL here.</td>
 										</tr>
 										<tr valign="top">
-											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_mmbristokenkey" id="emailotpauthn_mmbristokenkey" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_mmbristokenkey'),1); ?> /> <label for="emailotpauthn_mmbristokenkey">Use token key to redirect URL</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to add a token key to the redirect URL to identify logged-out registered users on your page. Details will be described in the <b>External Functions</b> for further operations.</td>
+											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_mmbristokenkey" id="emailotpauthn_mmbristokenkey" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_mmbristokenkey'),1); ?> /> <label for="emailotpauthn_mmbristokenkey">Lock the redirected URL with token key</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to add a token key to the above redirected URL to identify the members on your page and Lock the page for non-registered or non-verified users.<strong style="color:#770044;"> *Powered by Addon</strong></td>
 										</tr>
 										<tr valign="top">
-											<th width="40%"><label for="emailotpauthn_useratmptlimit">Wrong OTP Limit</label> <input type="number" value="<?php echo esc_js( $atmptlimit ); ?>" name="emailotpauthn_useratmptlimit" id="emailotpauthn_useratmptlimit" min="0" max="99"/>Times</th><td width="60%">Maximum number of attempts to enter wrong code for one received OTP. Put 0 for unlimited, max 99 times.</td>
+											<th width="40%"><label for="emailotpauthn_tokenvlidfrmbr">Valid for </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $tokenvlidfrmbr ); ?>" name="emailotpauthn_tokenvlidfrmbr" id="emailotpauthn_tokenvlidfrmbr" min="0" max="1440"/> Minutes<sup style="color:#770044;"> P. A.*</sup></th><td width="60%">The amount of time, in minutes. After this period, the token key will be expired and the URL/page can not be re-visited or reload with the same token key. Put 0 for lifetime, max 1440 minutes.</td>
+										</tr>
+										<tr valign="top">
+											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_excldlogdinmbr" id="emailotpauthn_excldlogdinmbr" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_excldlogdinmbr'),1); ?> /> <label for="emailotpauthn_excldlogdinmbr">Exclude the Logged in users.</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to unlock the above redirected URL/page for Logged in users.</td>
+										</tr>
+										<tr valign="top">
+											<th width="40%"><label for="emailotpauthn_mmbrrjtrdcturl">URL to divert <small>members with invalid token key</small></label><sup style="color:#770044;"> P. A.*</sup><br/><input type="text" value="<?php echo esc_url( $mmbrrjtrdcturl ); ?>" name="emailotpauthn_mmbrrjtrdcturl" id="emailotpauthn_mmbrrjtrdcturl"  size="40"/></th><td width="60%">Define the url to divert the users visited the above redirected URL with invalid token key.<br>Leave blank to divert to the home page. Don't put the above verification redirect URL here.</td>
+										</tr>
+										<tr valign="top">
+											<th width="40%"><label for="emailotpauthn_useratmptlimit">Wrong OTP Limit</label> <input type="number" value="<?php echo esc_js( $useratmptlimit ); ?>" name="emailotpauthn_useratmptlimit" id="emailotpauthn_useratmptlimit" min="0" max="99"/>Times</th><td width="60%">Maximum number of attempts to enter wrong code for one received OTP. Put 0 for unlimited, max 99 times.</td>
 										</tr>
 									</table></td>
 								</tr>
 							</table></td></tr>
 							<tr class="tabcontent register"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%" ><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_rgstrauthnticn','rgstrauthnticn_table')" name="emailotpauthn_rgstrauthnticn" id="emailotpauthn_rgstrauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_rgstrauthnticn'),1); ?> /> <label for="emailotpauthn_rgstrauthnticn">Authenticate for Registration event</label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></th><td width="60%">For Guest Users Only. Activate to allow guests to register, only with the email and OTP.</td>
+									<th width="40%" ><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_rgstrauthnticn','rgstrauthnticn_table')" name="emailotpauthn_rgstrauthnticn" id="emailotpauthn_rgstrauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_rgstrauthnticn'),1); ?> /> <label for="emailotpauthn_rgstrauthnticn">Activate Registration Panel</label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></th><td width="60%">For Guest Users Only. Activate to allow guests to register, only with the email and OTP.</td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="rgstrauthnticn_table" width="100%">
@@ -419,7 +574,7 @@
 							</table></td></tr>
 							<tr class="tabcontent vguest"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%" ><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_guestauthnticn','guestauthnticn_table')" name="emailotpauthn_guestauthnticn" id="emailotpauthn_guestauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_guestauthnticn'),1); ?> /> <label for="emailotpauthn_guestauthnticn">Authenticate the guest verification</label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></th><td width="60%">For Guest Users Only. Activate to verify guest users to access any permissible data without login or registration. Use the <b>External Functions</b> described in integration tab for further operations.</td>
+									<th width="40%" ><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_guestauthnticn','guestauthnticn_table')" name="emailotpauthn_guestauthnticn" id="emailotpauthn_guestauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_guestauthnticn'),1); ?> /> <label for="emailotpauthn_guestauthnticn">Activate Guest Verification Panel</label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></th><td width="60%">For Guest Users Only. Activate to verify users to access any permissible data without registration.</td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="guestauthnticn_table" width="100%">
@@ -427,10 +582,19 @@
 											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_gustvrfynrdrct" id="emailotpauthn_gustvrfynrdrct" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_gustvrfynrdrct'),1); ?> /> <label for="emailotpauthn_gustvrfynrdrct">Redirect guests after verification</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to redirect the guest users to the URL defined below after successful OTP verification.</td>
 										</tr>
 										<tr valign="top">
-											<th width="40%"><label for="emailotpauthn_gustvrfrdcturl">Redirect URL <small>After Verification</small></label><sup style="color:#770044;"> P. A.*</sup><br/><input type="text" value="<?php echo esc_url( $gustvrfrdcturl ); ?>" name="emailotpauthn_gustvrfrdcturl" id="emailotpauthn_gustvrfrdcturl"  size="40"/></th><td width="60%">Define url to redirect the guest users after successful OTP verification.<strong style="color:#770044;"> *Powered by Addon</strong></td>
+											<th width="40%"><label for="emailotpauthn_gustvrfrdcturl">Redirect URL <small>After Verification</small></label><sup style="color:#770044;"> P. A.*</sup><br/><input type="text" value="<?php echo esc_url( $gustvrfrdcturl ); ?>" name="emailotpauthn_gustvrfrdcturl" id="emailotpauthn_gustvrfrdcturl"  size="40"/></th><td width="60%">Define url to redirect the guests after successful OTP verification. Don't put the HOME URL here.</td>
 										</tr>
 										<tr valign="top">
-											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_gustistokenkey" id="emailotpauthn_gustistokenkey" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_gustistokenkey'),1); ?> /> <label for="emailotpauthn_gustistokenkey">Use token key to redirect URL</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to add a token key to the redirect URL to identify guest users on your page. Details will be described in the <b>External Functions</b> for further operations.</td>
+											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_gustistokenkey" id="emailotpauthn_gustistokenkey" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_gustistokenkey'),1); ?> /> <label for="emailotpauthn_gustistokenkey">Lock the redirected URL with token key</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to add a token key to the above redirected URL to identify the guest users on your page and Lock the page for registered or non-verified users.<strong style="color:#770044;"> *Powered by Addon</strong></td>
+										</tr>
+										<tr valign="top">
+											<th width="40%"><label for="emailotpauthn_tokenvlidfrgst">Valid for </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $tokenvlidfrgst ); ?>" name="emailotpauthn_tokenvlidfrgst" id="emailotpauthn_tokenvlidfrgst" min="0" max="1440"/> Minutes<sup style="color:#770044;"> P. A.*</sup></th><td width="60%">The amount of time, in minutes. After this period, the token key will be expired and the URL/page can not be re-visited or reload with the same token key. Put 0 for lifetime, max 1440 minutes.</td>
+										</tr>
+										<tr valign="top">
+											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_excldlogdinusr" id="emailotpauthn_excldlogdinusr" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_excldlogdinusr'),1); ?> /> <label for="emailotpauthn_excldlogdinusr">Exclude the Logged in users.</label><sup style="color:#770044;"> P. A.*</sup></th><td width="60%">Enable this option to unlock the above redirected URL/page for Logged in users.</td>
+										</tr>
+										<tr valign="top">
+											<th width="40%"><label for="emailotpauthn_gustrjtrdcturl">URL to divert <small>visitors with invalid token key</small></label><sup style="color:#770044;"> P. A.*</sup><br/><input type="text" value="<?php echo esc_url( $gustrjtrdcturl ); ?>" name="emailotpauthn_gustrjtrdcturl" id="emailotpauthn_gustrjtrdcturl"  size="40"/></th><td width="60%">Define the url to divert the users visited the above redirected URL with invalid token key.<br>Leave blank to divert to the home page. Don't put the above redirected URL here.</td>
 										</tr>
 										<tr valign="top">
 											<th width="40%"><label for="emailotpauthn_guestatmptlmit">Wrong OTP Limit</label> <input type="number" value="<?php echo esc_js( $guestatmptlmit ); ?>" name="emailotpauthn_guestatmptlmit" id="emailotpauthn_guestatmptlmit" min="0" max="99"/>Times</th><td width="60%">Maximum number of attempts to enter wrong code for one received OTP. Put 0 for unlimited, max 99 times.</td>
@@ -446,9 +610,9 @@
 							</table></td></tr>
 							<tr class="tabcontent email"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th colspan="2"><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_emailsettings','emailsettings_table')" name="emailotpauthn_emailsettings" id="emailotpauthn_emailsettings" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_emailsettings'),1); ?> /> <label for="emailotpauthn_emailsettings">Email Authentication</label></th>
+									<th width="40%"><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_emailsettings','emailsettings_table')" name="emailotpauthn_emailsettings" id="emailotpauthn_emailsettings" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_emailsettings'),1); ?> /> <label for="emailotpauthn_emailsettings">Activate Email Panel</label></th><td width="60%">Activate this panel to edit and implement these email settings.</td>
 								</tr>
-								<tr valign="top"><td><table id="emailsettings_table" width="100%">
+								<tr valign="top"><td colspan="2"><table id="emailsettings_table" width="100%">
 								<tr valign="top">
 									<td><table style="margin-left:20px;margin-tops:-20px;" width="100%">
 										<tr valign="top">
@@ -541,7 +705,7 @@
 								</tr>
 								</table></td></tr>
 							</table></td></tr>
-								<tr class="tabcontent integration"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
+								<tr class="tabcontent integration"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;color:black;"><table class="paneltable">
 								<tr valign="top">
 									<td colspan="2"><h3>Create Menu</h3><ol><li>Go to <b>Appearance -> Menus</b></li><li>Click on <b>Custom Links</b></li><li>Put # in <b>URL</b> and any title in <b>Link Text</b></li><li>Click on <b>Add to Menu</b></li><li>Open the <b>Screen Option</b> available at the top</li><li>Tickout the <b>CSS Classes</b> option</li><li>Put the <b>emailotpauthn-popup</b> in your menu <b>CSS Classes</b> textbox</li><li>Click on <b>Save Menu</b> button, and DONE.</li></ol></td>
 								</tr>
@@ -553,11 +717,16 @@
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-bottom:25px;">
-									<label for="emailotpauthn_licensekey"><strong>License Key : </strong></label><input type="text" value="<?php echo esc_html( $licensekey ); ?>" name="emailotpauthn_licensekey" id="emailotpauthn_licensekey"  size="40"/> <?php echo '<strong style="color:'.  esc_html( $lkeycolor ) . ';"> &#10004; &nbsp;&nbsp;'.  esc_html( $lkeycopy ) . ' Version: ' . esc_html(EMAILOTPAUTHN_PLUGIN_VERSION) . '</strong>'; ?><strong> &nbsp;Active</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" onclick="document.getElementById('submit').click();">Save Changes</button><p>Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your entire website.</p>
+									<label for="emailotpauthn_licensekey"><strong>License Key : </strong></label><input type="text" value="<?php echo esc_html( $licensekey ); ?>" name="emailotpauthn_licensekey" id="emailotpauthn_licensekey"  size="40"/> <?php echo '<strong style="color:'.  esc_html( $lkeycolor ) . ';" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;'.  esc_html( $lkeycopy ) . ' Version: ' . esc_html(EMAILOTPAUTHN_PLUGIN_VERSION) . '</strong>'; ?><strong> &nbsp;Active</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" onclick="document.getElementById('submit').click();">Save Changes</button><p>Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your entire website.</p>
 									</td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson;margin-bottom:25px;"><?php if(! $isPrimeCopy) echo '<strong style="color:crimson;">Prime Features :</strong>'; ?></td>
+									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson;margin-bottom:0px;"></td>
+								</tr>
+								<tr valign="top">
+									<td colspan="2" style="padding-top:0px;">
+									<h1><strong>Advance Options : <?php if(! $isPrimeCopy) echo '<sup style="font-size:small;color:crimson;">Prime</sup>'; ?></strong></h1> 
+									</td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;"><h3>Create Menu</h3><ol><li>Follow the above steps to create menu</li><li>Open the <b>Screen Option</b> available at the top</li><li>Tickout the <b>Data Attributes</b> option</li><li>Put the required attributes in your menu <b>Data Attributes</b> textbox <small>( with <b>data-</b> prefix and format as described there )</small></li><li>Click on <b>Save Menu</b> button, and DONE.</li></ol></td>
@@ -600,7 +769,8 @@
 									<strong>&#8667;&nbsp;For Logged Out Users:</strong>
 									<ul style="list-style-type: disc !important;margin-left:30px;">
 									<li>All six actions are allowed here.</li>
-									<li>If the action is not found or found incorrect, the default action 'Login' will be activated.</li>
+									<li>If the action is written incorrectly then the process will be aborted.</li>
+									<li>If the action is not found then default action 'Login' will be activated.</li>
 									</ul>
 									</td>
 								</tr>
@@ -608,12 +778,12 @@
 									<td colspan="2"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2"><h3>External Functions<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></h3><p>/*<br/>
-									// Beware; these external functions will not be running on a different thread.<br/>
+									<td colspan="2"><h3>External Functions<?php if(! $isProCopy) echo '<sup style="font-size:small;color:red;"> Pro</sup>'; ?></h3><p>/*<br/>
+									// <b>Beware:</b> these external functions will not be running on a different thread.<br/>
 									// OTP authentication attempt will be finished after the completion of these functions.<br/><br/>
 									// Use this function in client side javascript to operate the process after successful/failure OTP authentication attempt.<br/>
 									function <strong>emailotpauthn_external_js_function</strong> ( response_status, user_email ){<br/>
-									&nbsp;&nbsp;&nbsp;&nbsp;// alert ( "Status-" + response_status + ": Email-" + user_email + ";" ); // <- Just to Test<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;alert ( "Status-" + response_status + ": Email-" + user_email + ";" ); // <- Just to Test<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// Where the values of these variables are described as :<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 0 for failure attempt.<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 1 for email sent.<br/>
@@ -625,7 +795,7 @@
 									// Use this <strong>add_action</strong> in your theme function.php file to hook any function with successful/failure OTP authentication attempt.<br/>
 									add_action( <strong>'emailotpauthn_external_php_function'</strong>, 'emailotpauthn_external_function', 10, 2 );<br/>
 									function emailotpauthn_external_function ( $respstatus, $useremail ) {<br/>
-									&nbsp;&nbsp;&nbsp;&nbsp;// update_post_meta ( 2, "testinging_external_function", "Status-" . $respstatus . ": Email-" . $useremail . ";" ); // <- Just to Test<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;update_post_meta ( 2, "testinging_external_function", "Status-" . $respstatus . ": Email-" . $useremail . ";" ); // <- Just to Test<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// Where the values of these variables are described as :<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 0 for failure attempt.<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 1 for email sent.<br/>
@@ -634,6 +804,20 @@
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 4 for guest registered.<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $useremail = In case of failure the email will remain blank and in other case it will contain the email ID of the user.<br/>
 									}<br/>
+									*/</p></td>
+								</tr>
+								<tr valign="top">
+									<td colspan="2"><h3>Addon Support Code <sup style="font-size:small;color:#770044;"> P. A.*</sup></h3><p>/*<br/>
+									// Use this <strong>php code</strong> in your related page or theme function.php file to operate any further operation.
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">$eotpaTokenId = isset( $_GET[ 'eotpatid' ] ) ? $_GET[ 'eotpatid' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Get the 'eotpatid' parameter from URL.</span></div>
+									<span style="display:inline-block;float:left;">$eotpaTokenUser = isset( $_GET[ 'eotpatuser' ] ) ? $_GET[ 'eotpatuser' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Get the 'eotpatuser' parameter from URL.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">if ( ! empty( $eotpaTokenId ) && ! empty( $eotpaTokenUser ) ){</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Validate both received parameters.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;if ( strcmp( $eotpaTokenUser, '1' ) == 0 ) {</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// If this value is 1 then visitor is a registered user.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ExistingTokenUser = get_user_by( 'id', hex2bin( $eotpaTokenId ) );</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Retrive the user details from the user id available in 'eotpatid'.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;} else {</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Else the value is simply encrypted email id of the guest user.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ExistingTokenUser = hex2bin( $eotpaTokenUser );</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Retrive the guest email id available in 'eotpatuser'.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									*/</p></td>
 								</tr>
 							</table></td></tr>
@@ -647,7 +831,7 @@
 				</table>
 				<hr>
 				<?php if($isProCopy) {  ?>
-				<h4 style="color:#000066;">After using the licensed number of copies, you can use this paid version on any website for six months only.</h4>
+				<h4 style="color:#000066;">This plugin and license key is valid for lifetime for one domain at a time only.<br>However you can use this plugin and license key in another domain for three months at no cost.</h4>
 				<?php } ?>
 				<h4 style="color:red;">Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.</h4>
 				<hr>

@@ -3,8 +3,8 @@
  * Plugin Name: Email OTP Authenticator
  *Plugin URI: https://wordpress.org/plugins/email-otp-authenticator/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
- * Description: Use this plugin to Register, Login and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
- * Version: 4.5.2
+ * Description: Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
+ * Version: 4.6.6
  * Author: Chandan Shrivastava
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -195,6 +195,12 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				register_setting('emailotpauthn', 'emailotpauthn_blockedmailid'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_cleanaftrdays'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_isontokenaddon'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_gustrjtrdcturl'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_excldlogdinusr'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_mmbrrjtrdcturl'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_excldlogdinmbr'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrgst'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrmbr'); //Prime
 			}
 
 			register_setting('emailotpauthn', 'emailotpauthn_message');

@@ -1,4 +1,13 @@
 <?php
+/*
+	If you want to display the 'update now' link just below the plugin when required,
+	Then these both lines of code are useful to do the job.
+	Just put them in any correct place to run properly.
+	Refresh the suitable page to run them once to clear the plugins update history and cache.
+	Then make them comment again to allow to run the update check again. And DONE.
+	//delete_site_transient( 'update_plugins' );
+	//wp_cache_delete( 'plugins', 'plugins' );
+*/
 
 class WP_AutoUpdate 
 {
@@ -132,48 +141,54 @@ class WP_AutoUpdate
 	public function wpdocs_plugin_update_message( $plugin_data, $new_data ) {
 		//echo '<br><strong>Version 2.3.4 is a recommended update 3 </strong><br>' . $new_data->update_notification;
 		if ( isset( $plugin_data['update'] ) && $plugin_data['update'] && isset( $new_data->update_notification ) ) {
-			$nodes_parts = explode("~",$new_data->update_notification);
-			$all_nodes = array();
-			$raw_nodes = array();
-			for($parts = 0; $parts < count($nodes_parts) ; $parts++){
-				$raw_nodes = explode("`",$nodes_parts[$parts]);
-				if(count($raw_nodes)>1) $all_nodes[$raw_nodes[0]] = $raw_nodes[1];
-			}
-			if ( strtolower($all_nodes['show_highlighted_notice']) == 'yes' ) {
-				ob_start(); ?>
-
-				<style type="text/css">
-					.um_plugin_upgrade_notice {
-						font-weight: 400;
-						color: <?php echo $all_nodes['fontcolor']; ?>;
-						background: <?php echo $all_nodes['background']; ?>;
-						padding: 1em;
-						margin: 9px 0;
-						display: block;
-						box-sizing: border-box;
-						-webkit-box-sizing: border-box;
-						-moz-box-sizing: border-box;
-					}
-
-					.um_plugin_upgrade_notice:before {
-						content: "<?php echo $all_nodes['iconbefore']; ?>";
-						display: inline-block;
-						font: 400 18px/1 dashicons;
-						speak: none;
-						margin: 0 8px 0 -2px;
-						-webkit-font-smoothing: antialiased;
-						-moz-osx-font-smoothing: grayscale;
-						vertical-align: top;
-					}
-				</style>
-
-				<span class="um_plugin_upgrade_notice">
-					<?php echo $all_nodes['notice_message']; ?>
-				</span>
-
-				<?php ob_get_flush();
+			$iserror = substr($new_data->update_notification,0,6);
+			if(strcasecmp($iserror, "Error:")==0){
+				echo '<br><b><big style="color:#990000;">' . $new_data->update_notification . '; Please report this error number to the developer immediately.</big> Send an email to <a href="mailto:Mr.Chandan.Shrivastava@gmail.com">Mr.Chandan.Shrivastava@gmail.com</a><b>';
+				ob_get_flush();
 			} else {
-				echo '<br>' . $all_nodes['notice_message'];
+				$nodes_parts = explode("~",$new_data->update_notification);
+				$all_nodes = array();
+				$raw_nodes = array();
+				for($parts = 0; $parts < count($nodes_parts) ; $parts++){
+					$raw_nodes = explode("`",$nodes_parts[$parts]);
+					if(count($raw_nodes)>1) $all_nodes[$raw_nodes[0]] = $raw_nodes[1];
+				}
+				if ( strtolower($all_nodes['show_highlighted_notice']) == 'yes' ) {
+					ob_start(); ?>
+
+					<style type="text/css">
+						.um_plugin_upgrade_notice {
+							font-weight: 400;
+							color: <?php echo $all_nodes['fontcolor']; ?>;
+							background: <?php echo $all_nodes['background']; ?>;
+							padding: 1em;
+							margin: 9px 0;
+							display: block;
+							box-sizing: border-box;
+							-webkit-box-sizing: border-box;
+							-moz-box-sizing: border-box;
+						}
+
+						.um_plugin_upgrade_notice:before {
+							content: "<?php echo $all_nodes['iconbefore']; ?>";
+							display: inline-block;
+							font: 400 18px/1 dashicons;
+							speak: none;
+							margin: 0 8px 0 -2px;
+							-webkit-font-smoothing: antialiased;
+							-moz-osx-font-smoothing: grayscale;
+							vertical-align: top;
+						}
+					</style>
+
+					<span class="um_plugin_upgrade_notice">
+						<?php echo $all_nodes['notice_message']; ?>
+					</span>
+
+					<?php ob_get_flush();
+				} else {
+					echo '<br>' . $all_nodes['notice_message'];
+				}
 			}
 		}
 	}
