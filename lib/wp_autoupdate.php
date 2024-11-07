@@ -143,7 +143,16 @@ class WP_AutoUpdate
 		if ( isset( $plugin_data['update'] ) && $plugin_data['update'] && isset( $new_data->update_notification ) ) {
 			$iserror = substr($new_data->update_notification,0,6);
 			if(strcasecmp($iserror, "Error:")==0){
-				echo '<br><b><big style="color:#990000;">' . $new_data->update_notification . '; Please report this error number to the developer immediately.</big> Send an email to <a href="mailto:Mr.Chandan.Shrivastava@gmail.com">Mr.Chandan.Shrivastava@gmail.com</a><b>';
+				$errmsg = false;
+				$iserror = substr($new_data->update_notification,6);
+				if(is_numeric($iserror)){
+					if($iserror==9) $errmsg = true;
+				}
+				if($errmsg){
+					echo '<br><b><big style="color:#990000;">Error: 09; Please enter the SERIAL KEY and ACTIVATE the plugin.</big><b>';
+				}else{
+					echo '<br><b><big style="color:#990000;">' . $new_data->update_notification . '; Please report this error number to the developer immediately.</big> Send an email to <a href="mailto:Mr.Chandan.Shrivastava@gmail.com">Mr.Chandan.Shrivastava@gmail.com</a><b>';
+				}
 				ob_get_flush();
 			} else {
 				$nodes_parts = explode("~",$new_data->update_notification);

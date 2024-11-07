@@ -93,6 +93,7 @@
 				$firelimit = get_option('emailotpauthn_firelimit') ? get_option('emailotpauthn_firelimit') : 0;
 				$duralimit = get_option('emailotpauthn_duralimit') ? get_option('emailotpauthn_duralimit') : 0;
 				$validfor = get_option('emailotpauthn_validfor') ? get_option('emailotpauthn_validfor') : 0;
+				$maineotpachkd = get_option('emailotpauthn_enable') ? get_option('emailotpauthn_enable') : 0;
 				$cleanaftrdays = get_option('emailotpauthn_cleanaftrdays') ? get_option('emailotpauthn_cleanaftrdays') : 0;
 				$headercolor = get_option('emailotpauthn_headercolor') ? get_option('emailotpauthn_headercolor') : '#00EEFF';
 				$buttoncolor = get_option('emailotpauthn_buttoncolor') ? get_option('emailotpauthn_buttoncolor') : '#6688FF';
@@ -115,6 +116,9 @@
 				$allowedemails = get_option('emailotpauthn_allowedemails') ? get_option('emailotpauthn_allowedemails') : "";
 				$blockedmailid = get_option('emailotpauthn_blockedmailid') ? get_option('emailotpauthn_blockedmailid') : "";
 				$redirectout = get_option('emailotpauthn_redirect_out') ? get_option('emailotpauthn_redirect_out') : "";
+				$isactvfrmmail = get_option('emailotpauthn_isactvfrmmail') ? get_option('emailotpauthn_isactvfrmmail') : 0;
+				$sendfromemail = get_option('emailotpauthn_sendfromemail') ? get_option('emailotpauthn_sendfromemail') : "";
+				$sendfromcmail = get_option('emailotpauthn_sendfromcmail') ? get_option('emailotpauthn_sendfromcmail') : "";
 				$emailsubject = get_option('emailotpauthn_email_subject') ? get_option('emailotpauthn_email_subject') : "";
 				$emailbody = get_option('emailotpauthn_email_body') ? get_option('emailotpauthn_email_body') : "";
 				
@@ -158,8 +162,65 @@
 					$tokenvlidfrgst = 1440;
 					update_option("emailotpauthn_tokenvlidfrgst", $tokenvlidfrgst);
 				}
+				
+				if($firelimit < 0){
+					$firelimit = 0;
+					update_option("emailotpauthn_firelimit", $firelimit);
+				}
+				if($duralimit < 0){
+					$duralimit = 0;
+					update_option("emailotpauthn_duralimit", $duralimit);
+				}
+				if($validfor < 0){
+					$validfor = 0;
+					update_option("emailotpauthn_validfor", $validfor);
+				}
+				if($cleanaftrdays < 0){
+					$cleanaftrdays = 0;
+					update_option("emailotpauthn_cleanaftrdays", $cleanaftrdays);
+				}
+				if($loginatmptlimit < 0){
+					$loginatmptlimit = 0;
+					update_option("emailotpauthn_lognatmptlimit", $loginatmptlimit);
+				}
+				if($regatmptlimit < 0){
+					$regatmptlimit = 0;
+					update_option("emailotpauthn_rgstratmptlmit", $regatmptlimit);
+				}
+				if($useratmptlimit < 0){
+					$useratmptlimit = 0;
+					update_option("emailotpauthn_useratmptlimit", $useratmptlimit);
+				}
+				if($tokenvlidfrmbr < 0){
+					$tokenvlidfrmbr = 0;
+					update_option("emailotpauthn_tokenvlidfrmbr", $tokenvlidfrmbr);
+				}
+				if($guestatmptlmit < 0){
+					$guestatmptlmit = 0;
+					update_option("emailotpauthn_guestatmptlmit", $guestatmptlmit);
+				}
+				if($tokenvlidfrgst < 0){
+					$tokenvlidfrgst = 0;
+					update_option("emailotpauthn_tokenvlidfrgst", $tokenvlidfrgst);
+				}
 
 				$isontokenaddon = "";
+				
+				if(empty(trim($sendfromemail))) {
+					$isactvfrmmail = 0;
+					$sendfromemail = get_bloginfo("admin_email");
+				} else{
+					$validfromemail = is_email( $sendfromemail );
+					if($validfromemail){
+						if(strcasecmp($sendfromemail,$sendfromcmail)==0) $isactvfrmmail = 1; else $isactvfrmmail = 0;
+					} else {
+						$isactvfrmmail = 0;
+					}
+				}
+				if($isactvfrmmail == 0){
+					update_option("emailotpauthn_isactvfrmmail", $isactvfrmmail);
+				}
+				
 				$licensekey = EMAILOTPAUTHN_PLUGIN_LICENSE;
 				$lkeycolor = "#C0C0C0";
 				$lkeycopy = "CRASH";
@@ -316,20 +377,31 @@
 	</td></tr></table>
 </td></tr></table>';
 			if($total_installed_eotpa > 1){ ?>
-				<div align="center" style="position:absolute;Width:100%;height:100%;color:white;background-color:rgba(0,0,0,0.6);display:block;z-index:99;top:0%;left:-0.7%;"><div style="position:sticky;top:200px;display:inline-block;"><h1 style="color:white;">More than ONE plugin is installed.</h1><br><big>Deactivate and Delete Extra Email OTP Authenticator Plugins.</big></div></div>
+				<div align="center" style="position:absolute;Width:100%;height:100%;color:white;background-color:rgba(0,0,0,0.6);display:block;z-index:99;top:0%;left:-0.7%;text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000, 1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;"><div style="position:sticky;top:200px;display:inline-block;"><h1 style="color:white;">More than ONE plugin is installed.</h1><br><big>Deactivate and Delete Extra Email OTP Authenticator Plugins.</big></div></div>
 			<?php } ?>
 			<script>
 				function hidethis(mesgdiv){
 					mesgdiv.style.display = "none";
 				}
-				function disablednote(){
+				function disablednote(msgflagnum = 0){
 					var maintbl = document.getElementById('emailotpauthn_enable').checked;
 					var mesgdiv = document.getElementById('warnmsgdiv');
 					var warnmsgttl = document.getElementById('warnmsgttl');
 					var warnmsgtxt = document.getElementById('warnmsgtxt');
 					if(maintbl){
-						warnmsgttl.innerText = "PANEL IS INACTIVE";
-						warnmsgtxt.innerText = "Activate the panel to proceed.";
+						if(msgflagnum == 1){
+							warnmsgttl.innerText = "EMAIL ID IS INACTIVE";
+							warnmsgtxt.innerText = "Open EMAIL tab here, and validate the SEND FROM email id.";
+						} else if(msgflagnum == 2){
+							warnmsgttl.innerText = "SAVE SETTING BEFORE ACTIVATION";
+							warnmsgtxt.innerText = "Save the active settings, then validate the SEND FROM email id.";
+						} else if(msgflagnum == 3){
+							warnmsgttl.innerText = "EMAIL ID IS INVALID";
+							warnmsgtxt.innerText = "Put the correct email id, then validate the SEND FROM email id.";
+						} else {
+							warnmsgttl.innerText = "PANEL IS INACTIVE";
+							warnmsgtxt.innerText = "Activate the panel to proceed.";
+						}
 					} else {
 						warnmsgttl.innerText = "SETTING IS INACTIVE";
 						warnmsgtxt.innerText = "Activate the Email OTP Authenticator to proceed.";
@@ -338,6 +410,31 @@
 					warnmsgttl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 					return false;
 				}
+				function actvtfromemail(){
+					var maineotpachkd = <?php echo esc_js($maineotpachkd); ?>;
+					if(maineotpachkd == 0){
+						disablednote(2);
+					} else {
+						// process the send from email activation here.
+						var sendfromemail = document.getElementById("emailotpauthn_sendfromemail").value;
+						var isvalidmail = (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(sendfromemail));
+						if(isvalidmail){
+							isvalidmail = document.getElementById("activatefromemail");
+							isvalidmail = isvalidmail.textContent || isvalidmail.innerText;
+							if(isvalidmail.toLowerCase() == "validate"){
+								document.getElementById("emailotpauthn_isactvfrmmail").value = 1;
+								document.getElementById("emailotpauthn_sendfromcmail").value = sendfromemail;
+							} else {
+								document.getElementById("emailotpauthn_isactvfrmmail").value = 0;
+								document.getElementById("emailotpauthn_sendfromcmail").value = "";
+							}
+							document.getElementById('submit').click();
+						} else {
+							document.getElementById("emailotpauthn_isactvfrmmail").value = 0;
+							disablednote(3);
+						}
+					}
+				}
 				function selectanyone(chkbox){
 					var blockchk = document.getElementById('emailotpauthn_isblockemails');
 					var allowchk = document.getElementById('emailotpauthn_isallowemails');
@@ -345,6 +442,20 @@
 						allowchk.checked = ! blockchk.checked;
 					} else if(chkbox==1 && allowchk.checked) {
 						blockchk.checked = ! allowchk.checked;
+					}
+				}
+				function readytovalidate(){
+					var isactvfrmmail = document.getElementById("emailotpauthn_isactvfrmmail").value;
+					if(isactvfrmmail == 1){
+						var validatebtn = document.getElementById("activatefromemail");
+						var validatetxt = validatebtn.textContent || validatebtn.innerText;
+						var sendfromemail = document.getElementById("emailotpauthn_sendfromemail").value;
+						var sendfromcmail = document.getElementById("emailotpauthn_sendfromcmail").value;
+						if(sendfromemail.toLowerCase() == sendfromcmail.toLowerCase()){
+							if(validatetxt.toLowerCase() == "validate") validatebtn.innerText = "inValidate";
+						} else {
+							if(validatetxt.toLowerCase() == "invalidate") validatebtn.innerText = "Validate";
+						}
 					}
 				}
 				function showhidewildcards(){
@@ -391,15 +502,20 @@
 						if(!(elems[i].type == "checkbox")){
 							if(elems[i].type == "select-one"){
 								elems[i].disabled = state;
-							} else if(elems[i].type == "textarea" || elems[i].type == "color" || elems[i].type == "text" || elems[i].type == "number") {
+							} else if(elems[i].type == "button" || elems[i].type == "textarea" || elems[i].type == "color" || elems[i].type == "text" || elems[i].type == "number") {
 								elems[i].readOnly = state;
 							}
 						}
-						if(elems[i].type == "checkbox" || elems[i].type == "textarea" || elems[i].type == "color" || elems[i].type == "text" || elems[i].type == "number") {
+						if(elems[i].type == "button" || elems[i].type == "checkbox" || elems[i].type == "textarea" || elems[i].type == "color" || elems[i].type == "text" || elems[i].type == "number") {
 							if(state){
 								elems[i].setAttribute("onclick", "return disablednote();");
 							} else {
-								elems[i].setAttribute("onclick", "");
+								if(elems[i].id=="srlkeyactbtn")
+									elems[i].setAttribute("onclick", "document.getElementById('submit').click();");
+								else if(elems[i].id=="activatefromemail")
+									elems[i].setAttribute("onclick", "actvtfromemail();");
+								else
+									elems[i].setAttribute("onclick", "");
 							}
 						}
 						//*/
@@ -428,15 +544,18 @@
 
 				function setupelmns(elemid="",tblid=""){
 					if(elemid==""){
-						if(document.getElementById('emailotpauthn_enable').checked)
-							activedeactivesection('emailotpauthn_enable','emailotpauthn_table');
+						var maintbl = document.getElementById('emailotpauthn_enable').checked;
+						if(maintbl) activedeactivesection('emailotpauthn_enable','emailotpauthn_table');
 						activedeactivesection('emailotpauthn_authentication','authentication_table');
 						activedeactivesection('emailotpauthn_rgstrauthnticn','rgstrauthnticn_table');
 						activedeactivesection('emailotpauthn_guestauthnticn','guestauthnticn_table');
 						activedeactivesection('emailotpauthn_emailsettings','emailsettings_table');
 						activedeactivesection('emailotpauthn_logination','logination_table');
-						if(! document.getElementById('emailotpauthn_enable').checked)
+						if(maintbl) {
+							if(! <?php echo esc_js($isactvfrmmail ? 'true' : 'false'); ?>) disablednote(1);
+						} else {
 							activedeactivesection('emailotpauthn_enable','emailotpauthn_table');
+						}
 					} else {
 						activedeactivesection(elemid,tblid);
 					}
@@ -453,11 +572,11 @@
 				<tr>
 				<td style="vertical-align:top;"><table width="100%">
 					<tr valign="top">
-						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label><br/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span style="text-decoration:none;color:#5C5C5C;">( If you have already setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress email SMTP</a> to send emails. )</span></th>
+						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label></th><th style="text-align:right;"><?php if(! $isPrimeCopy) echo '<span style="color:#990000;font-size:100%">Demo features are marked with their<sup style="color:red;"> License Name</sup></span>'; ?></th>
 					</tr>
 					<tr valign="top">
-						<td style="position:relative;">
-						<div id="warnmsgdiv" align="center" style="position:absolute;width:100%;height:100%;color:white;background-color:rgba(0,0,0,0.6);display:none;z-index:99;left:0%;top:0%;" onclick="hidethis(this)"><h1 id="warnmsgttl" style="color:white;margin-top:100px;"></h1><br><big id="warnmsgtxt"></big></div>
+						<td style="position:relative;" colspan="2">
+						<div id="warnmsgdiv" align="center" style="position:absolute;width:100%;height:100%;color:white;background-color:rgba(0,0,0,0.6);display:none;z-index:99;left:0%;top:0%;text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000, 1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;" onclick="hidethis(this)"><h1 id="warnmsgttl" style="color:white;margin-top:100px;"></h1><br><big id="warnmsgtxt"></big></div>
 						<table id="emailotpauthn_table" width="100%">
 							<tr valign="top" style="background-color:#FF9988;">
 								<td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table width="100%"><tr><td class="tab <?php if($isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'general')"><h1>General</h1></td><td class="tab <?php if(! $isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'login')"><h1>Login</h1></td><td class="tab" onclick="opensetting(this, 'verify')"><h1>Verify User</h1></td><td class="tab" onclick="opensetting(this, 'register')"><h1>Register</h1></td><td class="tab" onclick="opensetting(this, 'vguest')"><h1>Verify Guest</h1></td><td class="tab" onclick="opensetting(this, 'email')"><h1>Email</h1></td><td class="tab" onclick="opensetting(this, 'integration')"><h1>Integration</h1></td></tr></table></td>
@@ -610,7 +729,7 @@
 							</table></td></tr>
 							<tr class="tabcontent email"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%"><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_emailsettings','emailsettings_table')" name="emailotpauthn_emailsettings" id="emailotpauthn_emailsettings" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_emailsettings'),1); ?> /> <label for="emailotpauthn_emailsettings">Activate Email Panel</label></th><td width="60%">Activate this panel to edit and implement these email settings.</td>
+									<th width="40%"><input type="checkbox" value="1" onchange="setupelmns('emailotpauthn_emailsettings','emailsettings_table')" name="emailotpauthn_emailsettings" id="emailotpauthn_emailsettings" <?php checked(get_option('emailotpauthn_emailsettings'),1); ?> /> <label for="emailotpauthn_emailsettings">Activate Email Panel</label></th><td width="60%">Activate this panel to edit and implement these email settings.</td>
 								</tr>
 								<tr valign="top"><td colspan="2"><table id="emailsettings_table" width="100%">
 								<tr valign="top">
@@ -650,6 +769,11 @@
 									</td>
 								</tr>
 								<tr valign="top">
+									<td colspan="2"><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-bottom:20px;">
+									<div style="margin-left:20px;"><p style="margin-bottom:10px;"><b>Before validating it :</b> Setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress Email SMTP</a> to send emails from this email id.</p><label for="emailotpauthn_sendfromemail"><strong>Send From : </strong></label><input type="text" value="<?php echo esc_html( $sendfromemail ); ?>" name="emailotpauthn_sendfromemail" id="emailotpauthn_sendfromemail" onkeyup="readytovalidate();" onchange="readytovalidate();" size="40"/> <?php echo ($isactvfrmmail ? '<strong style="color:#22bb00;" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;Active</strong>' : '<strong style="color:#FF0000;" class="wp-exclude-emoji"> &#10008; &nbsp;&nbsp;Inactive</strong>'); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" id="activatefromemail" onclick="actvtfromemail();" style="background:#aa3300;border-color:#aa3300;letter-spacing:1px;font-weight:450;"><?php echo esc_html($isactvfrmmail ? 'inValidate' : 'Validate'); ?></button><input type="hidden" value="<?php echo esc_js( $isactvfrmmail ); ?>" name="emailotpauthn_isactvfrmmail" id="emailotpauthn_isactvfrmmail"/><input type="hidden" value="<?php echo esc_html( $sendfromcmail ); ?>" name="emailotpauthn_sendfromcmail" id="emailotpauthn_sendfromcmail"/></div><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-top:25px;">
+									</td>
+								</tr>
+								<tr valign="top">
 									<td><table style="margin-left:20px;" width="100%">
 										<tr valign="top"><th width="40%" style="padding-top:40px;padding-bottom:0px;"><input type="checkbox" value="1" name="emailotpauthn_customization" id="emailotpauthn_customization" <?php checked(( ! $isProCopy ) ? 0 : get_option('emailotpauthn_customization'),1); ?> /> <label for="emailotpauthn_customization">Customize Email to send OTP</label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></th><td width="60%" style="padding-top:40px;padding-bottom:0px;">Customize the email to send OTP to the users with these available email fields.<br><b>Copy and Paste</b> email fields in your custom email as required.</td></tr>
 										<tr valign="top">
@@ -669,8 +793,6 @@
 														<td style="padding:15px 0px;"><div class="block" style="margin-left:20px;margin-tops:-20px;" width="100%">
 															<div class="row" valign="top">
 																<div class="cell" style="font-style: italic;font-weight: bold;">Email Fields</div><div class="cell" style="font-weight: bold;">Field Value</div>
-															</div><div class="row" valign="top">
-																<div class="cell">Sent from</div><div class="cell">Wordpress Admin Email</div>
 															</div><div class="row" valign="top">
 																<div class="cell" style="cursor:text;">{{user_login}}</div><div class="cell">User's Username</div>
 															</div><div class="row" valign="top">
@@ -717,7 +839,7 @@
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-bottom:25px;">
-									<label for="emailotpauthn_licensekey"><strong>License Key : </strong></label><input type="text" value="<?php echo esc_html( $licensekey ); ?>" name="emailotpauthn_licensekey" id="emailotpauthn_licensekey"  size="40"/> <?php echo '<strong style="color:'.  esc_html( $lkeycolor ) . ';" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;'.  esc_html( $lkeycopy ) . ' Version: ' . esc_html(EMAILOTPAUTHN_PLUGIN_VERSION) . '</strong>'; ?><strong> &nbsp;Active</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" onclick="document.getElementById('submit').click();">Save Changes</button><p>Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your entire website.</p>
+									<label for="emailotpauthn_licensekey"><strong>License Key : </strong></label><input type="text" value="<?php echo esc_html( $licensekey ); ?>" name="emailotpauthn_licensekey" id="emailotpauthn_licensekey"  size="40"/> <?php echo '<strong style="color:'.  esc_html( $lkeycolor ) . ';" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;'.  esc_html( $lkeycopy ) . ' Version: ' . esc_html(EMAILOTPAUTHN_PLUGIN_VERSION) . '</strong>'; ?><strong> &nbsp;Active</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button id="srlkeyactbtn" type="button" class="button button-primary" style="background:#228822;border-color:#228822;letter-spacing:1px;font-weight:500;" onclick="document.getElementById('submit').click();">ACTIVATE</button><p>Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your entire website.</p>
 									</td>
 								</tr>
 								<tr valign="top">

@@ -193,7 +193,7 @@ if (!class_exists("emailotpauthnFront")) {
 
             // CSS
 			$bodybgcolor = get_option('emailotpauthn_bodybgcolor') ? get_option('emailotpauthn_bodybgcolor') : '#f9f9f9';
-            $emailotpauthncss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-radius:25px;padding:3rem}#submitotpsec{display:none}#emailotpauthn_lightbox #emailotpauthn_content form label{color:#000;display:block;font-size:16px}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;color:#e96125}#emailotpauthn_lightbox #emailotpauthn_content form .req{color:red;font-size:14px;display:inline-block}#emailotpauthn_lightbox #emailotpauthn_content form input,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:50px;border:1px solid #ccc;color:#666!important;display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields,.input_otp{text-align:center;}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]{border-radius:50px;background:#e73e34;color:#fff!important;font-size:100%!important;font-weight:700!important;width:100%!important;padding:0 0;margin-top:10px}#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:#e73e34!important;padding:0;outline:0}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox #emailotpauthn_content form input.cswbfs_submit_btn:hover{background:#000;cursor:pointer}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;left:0;z-index:9}@media (max-width:767px){#emailotpauthn-body{padding:1rem}#emailotpauthn_lightbox #emailotpauthn_content{width:90%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){#emailotpauthn_lightbox #emailotpauthn_content{width:70%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){#emailotpauthn_lightbox #emailotpauthn_content{width:60%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}#emailotpauthn_lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA9JREFUeNpiYGBg2AwQYAAAuAC01qHx9QAAAABJRU5ErkJggg==);text-align:center;z-index:999999!important;clear:both}#emailotpauthn_lightbox #emailotpauthn_content{border-radius:25px;background:' . esc_html( $bodybgcolor ) . ';color:#666;margin:10% auto 0;position:relative;z-index:999999;padding:0;font-size:15px!important;height:260px;overflow:initial;max-width:450px}#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAARJJREFUOE/F1D0vBVEQxvHfLRVo0Kh9GJTiRkNPQqJG46WUyE30PoDXSsRHUdLQeGl0uCc5m5w9ubu2OGLLyZz/7DzPzPQU/nqFeXLgHF7w3rHQJGbwUOWnwAA7xCe28PELdAIDjGG3gqbAUO0EK7jHGt4aoOM4wwLOsVnl5i2niVfD1rejBN8RHPKncIzlWHg1lWiUKQF6ikVc4gCPETiLHfRxh/Vc7yaXp7GPJdxEjb6S2DX2hsDnXJImYIinf3OL0PZ81OwITzFWY7bNYa5XeDhK1/8BFm85NaUyIDWlMqqTKenYXMTtaRqbjXz4Swx2baPaVq+2Adm85asXdv815PzpcQgFip6vjiewPa34xf4BiTRWFR/JK0oAAAAASUVORK5CYII=) right 0 no-repeat;display:block;float:right;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:25px;border-top-right-radius:25px;}#emailotpauthn_lightbox .heading h3{font-size:2rem;letter-spacing:0.05rem;margin-top:1px;margin-bottom:2px}span.emailotpauthn-shortcode.emailotpauthn-popup{border:1px solid #ccc;padding:8px 10px;border-radius:10px}';
+            $emailotpauthncss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-radius:25px;padding:30px}#submitotpsec{display:none}#emailotpauthn_lightbox #emailotpauthn_content form label{color:#000;display:block;font-size:16px}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;color:#e96125}#emailotpauthn_lightbox #emailotpauthn_content form .req{color:red;font-size:14px;display:inline-block}#emailotpauthn_lightbox #emailotpauthn_content form input,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:50px;border:1px solid #ccc;color:#666!important;display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields,.input_otp{text-align:center;}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]{border-radius:50px;background:#e73e34;color:#fff!important;font-size:100%!important;font-weight:700!important;width:100%!important;padding:0 0;margin-top:10px}#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:#e73e34!important;padding:0;outline:0}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox #emailotpauthn_content form input.cswbfs_submit_btn:hover{background:#000;cursor:pointer}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;left:0;z-index:9}@media (max-width:767px){#emailotpauthn-body{padding:10px}#emailotpauthn_lightbox #emailotpauthn_content{width:90%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){#emailotpauthn_lightbox #emailotpauthn_content{width:70%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){#emailotpauthn_lightbox #emailotpauthn_content{width:60%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}#emailotpauthn_lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA9JREFUeNpiYGBg2AwQYAAAuAC01qHx9QAAAABJRU5ErkJggg==);text-align:center;z-index:999999!important;clear:both}#emailotpauthn_lightbox #emailotpauthn_content{border-radius:25px;background:' . esc_html( $bodybgcolor ) . ';color:#666;margin:10% auto 0;position:relative;z-index:999999;padding:0;font-size:15px!important;height:260px;overflow:initial;max-width:450px}#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAARJJREFUOE/F1D0vBVEQxvHfLRVo0Kh9GJTiRkNPQqJG46WUyE30PoDXSsRHUdLQeGl0uCc5m5w9ubu2OGLLyZz/7DzPzPQU/nqFeXLgHF7w3rHQJGbwUOWnwAA7xCe28PELdAIDjGG3gqbAUO0EK7jHGt4aoOM4wwLOsVnl5i2niVfD1rejBN8RHPKncIzlWHg1lWiUKQF6ikVc4gCPETiLHfRxh/Vc7yaXp7GPJdxEjb6S2DX2hsDnXJImYIinf3OL0PZ81OwITzFWY7bNYa5XeDhK1/8BFm85NaUyIDWlMqqTKenYXMTtaRqbjXz4Swx2baPaVq+2Adm85asXdv815PzpcQgFip6vjiewPa34xf4BiTRWFR/JK0oAAAAASUVORK5CYII=) right 0 no-repeat;display:block;float:right;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:25px;border-top-right-radius:25px;}#emailotpauthn_lightbox .heading h3{font-size:20px;letter-spacing:0.05rem;margin-top:1px;margin-bottom:2px}span.emailotpauthn-shortcode.emailotpauthn-popup{border:1px solid #ccc;padding:8px 10px;border-radius:10px}';
 
             // register css
             wp_register_style("emailotpauthn-inlinecss", "");
@@ -247,12 +247,11 @@ if (!class_exists("emailotpauthnFront")) {
          * Send OTP Email on User Email
          *
          * */
-        public function emailotpauthn_send_otp($useremail, $otp)
+        public function emailotpauthn_send_otp($from_email, $useremail, $otp)
         {
             // send OTP over email
 			$otp_subject = "You have received new OTP to login at " . get_bloginfo("name");
-            $otp_message =
-                '<table width="100%" cellpadding="0" cellspacing="0" align="center" bgcolor="f5f5f5">
+            $otp_message = '<table width="100%" cellpadding="0" cellspacing="0" align="center" bgcolor="f5f5f5">
 								 <tr>
 									<td>
 										<table width="650" align="center">
@@ -276,7 +275,7 @@ if (!class_exists("emailotpauthnFront")) {
 									</tr>
 							</table>';
 
-            $from = get_bloginfo("admin_email");
+            $from = $from_email; //get_bloginfo("admin_email");
 
             $headers[] = "Content-Type: text/html; charset=UTF-8";
 
@@ -327,6 +326,16 @@ if (!class_exists("emailotpauthnFront")) {
                     echo json_encode([ "status" => 0, "message" => "Validation error", "response" => "Enter email", ]);
                     wp_die();
                 }
+
+				$isactvfrmmail = get_option('emailotpauthn_isactvfrmmail') ? get_option('emailotpauthn_isactvfrmmail') : 0;
+				$sendfromcmail = get_option('emailotpauthn_sendfromcmail') ? trim(get_option('emailotpauthn_sendfromcmail')) : "";
+				if($isactvfrmmail == 0 || empty($sendfromcmail)){
+                    $responsestr = json_encode([ "status" => 0, "rspnum" => 34, "message" => "SEND FROM email id is INACTIVE.", "response" => "SEND FROM email id is INACTIVE.", ]);
+					echo $responsestr;
+					call_emailotpauthn_external_function(0,$responsestr);
+                    wp_die();
+				}
+
                 //check user already registered or not
                 $user_id = email_exists($useremail);
                 if (!$user_id && false == email_exists($useremail)) {
@@ -336,7 +345,7 @@ if (!class_exists("emailotpauthnFront")) {
                     //check type of login request
                     // send otp on email address
 					$newotp = rand(100000, 999999);
-					$otpmail = $this->emailotpauthn_send_otp($useremail, $newotp);
+					$otpmail = $this->emailotpauthn_send_otp($sendfromcmail, $useremail, $newotp);
 					$encrypted_otp = md5($newotp);
 					update_user_meta($user_id, "emilotpauthn", $encrypted_otp);
 					update_user_meta($user_id, "emilotpatmpt", 0);

@@ -3,7 +3,7 @@ Contributors: ilvchandan
 Tags: Email OTP Authenticator, OTP Login, OTP Registration, OTP Verification, Login Register Verify via Email, Email Verification, OTP, Register, One Time Password, Login, Verify, WooCommerce Login
 Requires at least: 5.6
 Tested up to: 6.6
-Stable tag: 4.6.6
+Stable tag: 4.7.1
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -53,6 +53,8 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 * Lock account anywhere with our OTP verification feature without session expiration or auto logout.
 * Protect sensitive/important records even for your Logged-in users with re-verification feature.
 * Provide two layers of security to your users with additional protection, verification and/or approval.
+
+**NOTE :** Some demo features in the plugin are marked with their license name.
 
 **Compatible With :**
 * WooCommerce
@@ -137,6 +139,13 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 4.7.1 =
+* Published on: 11-October-2024
+* Added: Instructional messages for settings.
+* Added: From email id setup to send OTP mails.
+* Added: From email id validate/invalidate feature.
+* Fixed: Update and error notification from self hosted server.
 
 = 4.6.6 =
 * Published on: 05-October-2024
@@ -235,6 +244,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 4.7.1 =
+Major modification made in this version. Upgrade immediately.
 
 = 4.6.6 =
 Nominal modifications made in this version. Upgrade if required.

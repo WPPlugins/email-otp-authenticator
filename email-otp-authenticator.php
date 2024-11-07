@@ -4,7 +4,7 @@
  *Plugin URI: https://wordpress.org/plugins/email-otp-authenticator/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
- * Version: 4.6.6
+ * Version: 4.7.1
  * Author: Chandan Shrivastava
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -146,9 +146,6 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			include(sprintf("%s/lib/copytype.php", dirname(__FILE__)));
             // if($isProCopy) add_filter('site_transient_update_plugins', function ($value) { unset($value->response[ plugin_basename(__FILE__) ]);return $value; });
 			register_setting('emailotpauthn', 'emailotpauthn_enable');
-			if($isProCopy) register_setting('emailotpauthn', 'emailotpauthn_firelimit'); //Pro
-			if($isProCopy) register_setting('emailotpauthn', 'emailotpauthn_duralimit'); //Pro
-			if($isProCopy) register_setting('emailotpauthn', 'emailotpauthn_validfor'); //Pro
 			register_setting('emailotpauthn', 'emailotpauthn_headercolor');
 			register_setting('emailotpauthn', 'emailotpauthn_buttoncolor');
 			register_setting('emailotpauthn', 'emailotpauthn_bodybgcolor');
@@ -157,8 +154,15 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			register_setting('emailotpauthn', 'emailotpauthn_redirect_url');
 			register_setting('emailotpauthn', 'emailotpauthn_lognatmptlimit');
 			register_setting('emailotpauthn', 'emailotpauthn_licensekey');
+			register_setting('emailotpauthn', 'emailotpauthn_emailsettings');
+			register_setting('emailotpauthn', 'emailotpauthn_isactvfrmmail');
+			register_setting('emailotpauthn', 'emailotpauthn_sentfromemail');
+			register_setting('emailotpauthn', 'emailotpauthn_sentfromcmail');
 
 			if($isProCopy) {
+				register_setting('emailotpauthn', 'emailotpauthn_firelimit'); //Pro
+				register_setting('emailotpauthn', 'emailotpauthn_duralimit'); //Pro
+				register_setting('emailotpauthn', 'emailotpauthn_validfor'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_authentication'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_askuseremail'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_wrongotplogout'); //Pro
@@ -167,7 +171,6 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				register_setting('emailotpauthn', 'emailotpauthn_mmbrvrfrdcturl'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_mmbristokenkey'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_useratmptlimit'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_emailsettings'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_customization'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_email_subject'); //Pro
 				register_setting('emailotpauthn', 'emailotpauthn_email_body'); //Pro
