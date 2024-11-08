@@ -38,7 +38,8 @@ if (!class_exists("emailotpauthnFront")) {
 			if(is_user_logged_in())
 				return;
 			//*/
-            $emailotpauthnscript = ' jQuery(document).ready(function() {
+            $emailotpauthnscript = 'var $ = jQuery;
+				jQuery(document).ready(function() {
 				jQuery(document).on("click", "#emailotpauthn_lightbox .close span", function() { jQuery("#emailotpauthnlightbox").html("");jQuery("#emailotpauthn_lightbox").hide().fadeOut(1000);});
 			
 			
@@ -88,7 +89,10 @@ if (!class_exists("emailotpauthnFront")) {
 						underprocess = false;
 						if(data.sendotp){
 							divclass = "success text-success";
-							jQuery("#sendotp").hide();jQuery("#submitotpsec").show();
+							$("#emailotpauthn_header_submit").hide();
+							$("#emailotpauthn_header_verify").show();
+							jQuery("#sendotp").hide();
+							jQuery("#submitotpsec").show();
 							jQuery(formid+" #submitotpsec #email_otp").val("");
 							jQuery("#submitotpsec #sbmitedemail").text(emailp);
 							jQuery(formid+" .otpestatus").addClass(divclass).show("slow").html("").html(data.message);
@@ -184,9 +188,11 @@ if (!class_exists("emailotpauthnFront")) {
 				
 			});';
 
-			wp_deregister_script('jquery');
-			wp_register_script('jquery', 'https://code.jquery.com/jquery-3.6.3.min.js', false, '3.6.0');
-			wp_enqueue_script('jquery');
+			wp_deregister_script('emailotpauthnjquery');
+			if ( ! wp_script_is( 'jquery', 'enqueued' )) {
+				wp_register_script('emailotpauthnjquery', 'https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js', false, '3.7.1');
+				wp_enqueue_script('emailotpauthnjquery');
+			}
 			wp_register_script( "emailotpauthn-inlinescript", "" );
 			wp_enqueue_script( "emailotpauthn-inlinescript" );
             wp_add_inline_script("emailotpauthn-inlinescript", $emailotpauthnscript);
@@ -222,26 +228,7 @@ if (!class_exists("emailotpauthnFront")) {
 			$buttoncolor = get_option('emailotpauthn_buttoncolor') ? get_option('emailotpauthn_buttoncolor') : '#1abc9c';
 			$bodybgcolor = get_option('emailotpauthn_bodybgcolor') ? get_option('emailotpauthn_bodybgcolor') : '#f9f9f9';
 			
-            echo '<div id="emailotpauthnlightbox"></div><div id="emailotpauthnBox" style="display:none"><div id="emailotpauthn_contact"><div class="emailotpauthnmsg"></div><form name="clfrom" id="emailotpauthn-form" class="emailotpauthn-section" action="" method="post" novalidate autocomplete="off" role="form" ><div style="display:none;"><input type="hidden"  name="emailotpauthnsecurity" value="' . esc_html( wp_create_nonce("emailotpauthn_filed_once_val") ) . '"><input type="hidden"  name="emailotpauthnzplussecurity" value=""></div><div class="heading" style="background: ' . esc_html( $headercolor ) . ';"><h3>OTP Verification</h3></div><div id="emailotpauthn-body" style="background: ' . esc_html( $bodybgcolor ) . ';"><div id="sendotp"><label for="email">' . esc_html( $logged_in_title ) . '<span class="req">*</span><br/><span class="emailerror req"></span></label><input type="' . esc_html( $logged_in_boxtype ) . '" name="email" id="email" value="' . esc_html( $logged_in_email ) . '" class="emailotpauthn-req-fields" size="40" ' . esc_html( $logged_in_readonly ) . '><small>' . esc_html( $logged_in_message ) . '</small> <input type="submit" class="emailotpauthn_submit_btn generateOtp" style="background: ' . esc_html( $buttoncolor ) . ';" id="generateOtp" value="Send OTP"><br/><div id="rememberemaildiv" style="float:left;width:100%;position:relative;"><div style="float:left;width:15px;height:15px;display:inline-block;"><input type="checkbox" name="rememberemail" id="rememberemail" style="padding:0px;min-height:15px;margin-top:10px;"></div><label for="rememberemail" style="display:inline-block;margin-top:11px;margin-left:5px;font-size:small;float:left;">Remember my email</label></div></div>
-				<div id="submitotpsec"><span class="loginback" type="button">< Back</span>
-				<span class="email-otp">
-				<style>
-					input::-webkit-outer-spin-button,
-					input::-webkit-inner-spin-button {
-						display: none;
-						-webkit-appearance: none;
-						margin: 0;
-					}
-			  
-					input[type=number] {
-						-moz-appearance: textfield;
-					}
-				</style>
-				<label for="email_otp">Enter 6 digit code sent to your email<br><span id="sbmitedemail"></span><br/><span class="req"><span class="otperror"></span></span></label>
-				<input type="number" class="input_otp" name="email_otp" id="email_otp" value="" oninput="javascript: if (this.value.length > this.maxLength) this.value = Number(this.value.toString().slice(0, this.maxLength));" maxlength="6"></span>
-				<div class="emailotpauthn-submit-sec"><input type="submit" class="submitOtp"  style="background: ' . esc_html( $buttoncolor ) . ';" id="submitOtp" value="Verify OTP" /> <span class="otpestatus req d-inline-block"></span></div>
-				</div></div>
-				</form></div></div>';
+            echo '<div id="emailotpauthnlightbox"></div><div id="emailotpauthnBox" style="display:none"><div id="emailotpauthn_contact"><div class="emailotpauthnmsg"></div><form name="clfrom" id="emailotpauthn-form" class="emailotpauthn-section" action="" method="post" novalidate autocomplete="off" role="form" ><div style="display:none;"><input type="hidden" name="emailotpauthnsecurity" value="' . esc_html( wp_create_nonce("emailotpauthn_filed_once_val") ) . '"><input type="hidden" name="emailotpauthnzplussecurity" value=""></div><div class="heading" style="background: ' . esc_html( $headercolor ) . ';"><h3 id="emailotpauthn_header_submit">OTP Verification</h3><h3 style="display:none;" id="emailotpauthn_header_verify">OTP Verification</h3></div><div id="emailotpauthn-body" style="background: ' . esc_html( $bodybgcolor ) . ';"><div id="sendotp"><label for="email"><span id="email_message">' . esc_html( $logged_in_title ) . '</span><span class="req">*</span><br/><span class="emailerror req"></span></label><input type="' . esc_html( $logged_in_boxtype ) . '" name="email" id="email" value="' . esc_html( $logged_in_email ) . '" class="emailotpauthn-req-fields" size="40" ' . esc_html( $logged_in_readonly ) . '><small>' . esc_html( $logged_in_message ) . '</small> <input type="submit" class="emailotpauthn_submit_btn generateOtp" style="background: ' . esc_html( $buttoncolor ) . ';" id="generateOtp" value="Send OTP"><br/><div id="rememberemaildiv" style="float:left;width:100%;position:relative;"><div style="float:left;width:15px;height:15px;display:inline-block;"><input type="checkbox" name="rememberemail" id="rememberemail" style="padding:0px;min-height:15px;margin-top:10px;"></div><label id="remember_email" for="rememberemail" style="display:inline-block;margin-top:11px;margin-left:5px;font-size:small;float:left;">Remember my email</label></div></div> <div id="submitotpsec"><span id="back_buton" class="loginback" type="button">< Back</span> <span class="email-otp"> <style> input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; margin: 0; } input[type=number] { -moz-appearance: textfield; } </style> <label for="email_otp"><span id="otp_message">Enter 6 digit code sent to your email</span><br><span id="sbmitedemail"></span><br/><span class="req"><span class="otperror"></span></span></label> <input type="number" class="input_otp" name="email_otp" id="email_otp" value="" oninput="javascript: if (this.value.length > this.maxLength) this.value = Number(this.value.toString().slice(0, this.maxLength));" maxlength="6"></span> <div class="emailotpauthn-submit-sec"><input type="submit" class="submitOtp" style="background: ' . esc_html( $buttoncolor ) . ';" id="submitOtp" value="Verify OTP" /> <span class="otpestatus req d-inline-block"></span></div> </div></div> </form></div></div>';
         }
         /*
          * Send OTP Email on User Email
@@ -346,19 +333,19 @@ if (!class_exists("emailotpauthnFront")) {
                     // send otp on email address
 					$newotp = rand(100000, 999999);
 					$otpmail = $this->emailotpauthn_send_otp($sendfromcmail, $useremail, $newotp);
-					$encrypted_otp = md5($newotp);
-					update_user_meta($user_id, "emilotpauthn", $encrypted_otp);
-					update_user_meta($user_id, "emilotpatmpt", 0);
-					if (!$otpmail) {
-                        $json_arg["response"] = "OTP has generated for user but email failed!, please try again";
-                        $json_arg["message"] = '<input type="submit" class="generateOtp" value="Resend OTP" name="resendotp" />';
-                        $json_arg["status"] = 0;
-                        $json_arg["sendotp"] = 1;
-                    } else {
+					if ($otpmail) {
+						$encrypted_otp = md5($newotp);
+						update_user_meta($user_id, "emilotpauthn", $encrypted_otp);
+						update_user_meta($user_id, "emilotpatmpt", 0);
                         $json_arg["response"] = "Success";
                         $json_arg["message"] = "OTP has sent on your email.";
                         $json_arg["status"] = 1;
                         $json_arg["sendotp"] = 1;
+                    } else {
+                        $json_arg["response"] = "Unable to send email. Check SMTP or else.";
+                        $json_arg["message"] = "Unable to send email. Check SMTP or else.";
+                        $json_arg["status"] = 0;
+                        $json_arg["sendotp"] = 0;
                     }
                     echo json_encode($json_arg);
                     wp_die();

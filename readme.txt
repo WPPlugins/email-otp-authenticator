@@ -1,9 +1,9 @@
 === Email OTP Authenticator ===
 Contributors: ilvchandan
-Tags: Email OTP Authenticator, OTP Login, OTP Registration, OTP Verification, Login Register Verify via Email, Email Verification, OTP, Register, One Time Password, Login, Verify, WooCommerce Login
+Tags: OTP, Email, Login, Registration, Verification
 Requires at least: 5.6
-Tested up to: 6.6
-Stable tag: 4.7.1
+Tested up to: 6.7
+Stable tag: 4.7.5
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,7 +12,7 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 
 == Description ==
 
-Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
+Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique. (with multilingual support)
 
 **F E A T U R E S :**
 
@@ -41,6 +41,7 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 **Operational Features :**
 * Manage popup template.
 * Customize email to send OTP.
+* Supportcode to change the language.
 * Create Menus, Links or Buttons for popup.
 * Operate through Menu editor, Shortcode or HTMLcode.
 * Customize with our external functions and support code.
@@ -139,6 +140,21 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 4.7.5 =
+* Published on: 07-November-2024
+* Fixed: Activate/Deactivate sender email notification.
+* Added: Generate username while new user registration.
+* Added: Support code to change the UI content/language.
+* Improved: Instruction message to use the key to upgrade.
+
+= 4.7.3 =
+* Published on: 04-November-2024
+* Fixed: Bug fixed for sending the Registration email.
+
+= 4.7.2 =
+* Published on: 19-October-2024
+* Fixed: Sender email address validation error fixed.
 
 = 4.7.1 =
 * Published on: 11-October-2024
@@ -244,6 +260,15 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 4.7.5 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 4.7.3 =
+Important bug fixed in this version. Upgrade immediately.
+
+= 4.7.2 =
+Important bug fixed in this version. Upgrade immediately.
 
 = 4.7.1 =
 Major modification made in this version. Upgrade immediately.

@@ -73,12 +73,12 @@
 	function emailotpauthn_force_update(){
 		delete_site_transient( 'update_plugins' );
 		wp_cache_delete( 'plugins', 'plugins' );
-		wpfc_clear_all_cache(true);
+		//wpfc_clear_all_cache(true);
 	}
 	?>
 	<h2></h2>
     <h2 style="display:inline-block;float:left;font-size:23px;font-weight:400;">Email OTP Authn Settings</h2><p style="display:inline-block;float:right;margin-top:25px;">If you have any technical issues with this plugin, <a href="admin.php?page=switch-email-otp-authenticator" style="text-decoration:none;color:blue;">switch to another version</a>.</p>
-    <form method="post" action="options.php" id="emailotpauthn-option-form"> 
+    <form method="post" action="options.php" onsubmit="return detect_error();" id="emailotpauthn-option-form"> 
       <?php settings_fields('emailotpauthn'); ?>
         <div class="emailotpauthn-setting">
 			<!-- General Setting -->
@@ -224,9 +224,10 @@
 				$licensekey = EMAILOTPAUTHN_PLUGIN_LICENSE;
 				$lkeycolor = "#C0C0C0";
 				$lkeycopy = "CRASH";
+				$isLiteCopy = false;
 				$isProCopy = false;
 				$isPrimeCopy = false;
-				$isLiteCopy = false;
+				$isExtremeCopy = false;
 				if(strcasecmp($licensekey, "Not_Required")==0) $isLiteCopy = true;
 				// It is very easy to generate PRO and PRIME License Keys here.
 				// Because this keys is only used to identify our Legitimate clients, not to Lock this plugin.
@@ -249,6 +250,7 @@
 					$lkeycopy = "";
 					$isProCopy = true;
 					$isPrimeCopy = true;
+					$isExtremeCopy = true;
 					$isontokenaddon = "checked";
 				}
 				if(empty($lkeycopy)) $lkeycopy = License_Allowed();
@@ -383,6 +385,19 @@
 				function hidethis(mesgdiv){
 					mesgdiv.style.display = "none";
 				}
+				function detect_error(){
+					/*
+					alert('<?php echo $isactvfrmmail; ?>');
+					alert('<?php echo $sendfromemail; ?>');
+					alert('<?php echo $sendfromcmail; ?>');
+					*/
+					/*
+					alert(document.getElementById("emailotpauthn_isactvfrmmail").value);
+					alert(document.getElementById("emailotpauthn_sendfromemail").value);
+					alert(document.getElementById("emailotpauthn_sendfromcmail").value);
+                    */
+					return true;
+				}
 				function disablednote(msgflagnum = 0){
 					var maintbl = document.getElementById('emailotpauthn_enable').checked;
 					var mesgdiv = document.getElementById('warnmsgdiv');
@@ -398,6 +413,9 @@
 						} else if(msgflagnum == 3){
 							warnmsgttl.innerText = "EMAIL ID IS INVALID";
 							warnmsgtxt.innerText = "Put the correct email id, then validate the SEND FROM email id.";
+						} else if(msgflagnum == 4){
+							warnmsgttl.innerText = "ACTIVATE WITH LICENSE KEY";
+							warnmsgtxt.innerText = "Open INTEGRATION tab here, Put the License Key, and Activate this plugin.";
 						} else {
 							warnmsgttl.innerText = "PANEL IS INACTIVE";
 							warnmsgtxt.innerText = "Activate the panel to proceed.";
@@ -446,15 +464,24 @@
 				}
 				function readytovalidate(){
 					var isactvfrmmail = document.getElementById("emailotpauthn_isactvfrmmail").value;
+					var spanisactvfrmmail = document.getElementById("isactvfrmmail");
 					if(isactvfrmmail == 1){
 						var validatebtn = document.getElementById("activatefromemail");
 						var validatetxt = validatebtn.textContent || validatebtn.innerText;
 						var sendfromemail = document.getElementById("emailotpauthn_sendfromemail").value;
 						var sendfromcmail = document.getElementById("emailotpauthn_sendfromcmail").value;
 						if(sendfromemail.toLowerCase() == sendfromcmail.toLowerCase()){
-							if(validatetxt.toLowerCase() == "validate") validatebtn.innerText = "inValidate";
+							if(validatetxt.toLowerCase() == "validate") {
+								validatebtn.innerText = "inValidate";
+								spanisactvfrmmail.style.color = "#22bb00";
+								spanisactvfrmmail.innerHTML = " &#10004; &nbsp;&nbsp;Active";
+							}
 						} else {
-							if(validatetxt.toLowerCase() == "invalidate") validatebtn.innerText = "Validate";
+							if(validatetxt.toLowerCase() == "invalidate") {
+								validatebtn.innerText = "Validate";
+								spanisactvfrmmail.style.color = "#FF0000";
+								spanisactvfrmmail.innerHTML = " &#10008; &nbsp;&nbsp;Inactive";
+							}
 						}
 					}
 				}
@@ -551,7 +578,9 @@
 						activedeactivesection('emailotpauthn_guestauthnticn','guestauthnticn_table');
 						activedeactivesection('emailotpauthn_emailsettings','emailsettings_table');
 						activedeactivesection('emailotpauthn_logination','logination_table');
-						if(maintbl) {
+						if(<?php if(($isExtremeCopy == boolval(strcasecmp($lkeycopy, "Extreme"))) || (!$isExtremeCopy  && $isPrimeCopy == boolval(strcasecmp($lkeycopy, "Prime"))) || (!$isExtremeCopy  && !$isPrimeCopy && $isProCopy == boolval(strcasecmp($lkeycopy, "Pro")))) echo 1; else echo 0;?> == 1) {
+							disablednote(4);
+						} else if(maintbl) {
 							if(! <?php echo esc_js($isactvfrmmail ? 'true' : 'false'); ?>) disablednote(1);
 						} else {
 							activedeactivesection('emailotpauthn_enable','emailotpauthn_table');
@@ -668,6 +697,9 @@
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="rgstrauthnticn_table" width="100%">
 										<tr valign="top">
+											<th width="40%"><input type="checkbox" value="1" name="emailotpauthn_regtrdusername" id="emailotpauthn_regtrdusername" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_regtrdusername'),1); ?> /> <label for="emailotpauthn_regtrdusername">Generate username based on the user email.</label></th><td width="60%">Enable this option to generate username from the word available before '@' in user email.<br>Disable this option to use the full email address as the username.</td>
+										</tr>
+										<tr valign="top">
 											<th width="40%"><label for="emailotpauthn_rgstrdefltrole">Default Role</label> <select name="emailotpauthn_rgstrdefltrole" id="emailotpauthn_rgstrdefltrole"/><?php echo wp_kses( $rgstrdefltrole,array('option' => array('disabled' => array(),'selected' => array(),'value' => array()))); ?></select></th><td width="60%">Select the detault role when the user registered with this plugin. All existing roles are listed here except Administrator, Editor, Author, Contributor and Shop Manager.</td>
 										</tr>
 										<tr valign="top">
@@ -770,7 +802,7 @@
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-bottom:20px;">
-									<div style="margin-left:20px;"><p style="margin-bottom:10px;"><b>Before validating it :</b> Setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress Email SMTP</a> to send emails from this email id.</p><label for="emailotpauthn_sendfromemail"><strong>Send From : </strong></label><input type="text" value="<?php echo esc_html( $sendfromemail ); ?>" name="emailotpauthn_sendfromemail" id="emailotpauthn_sendfromemail" onkeyup="readytovalidate();" onchange="readytovalidate();" size="40"/> <?php echo ($isactvfrmmail ? '<strong style="color:#22bb00;" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;Active</strong>' : '<strong style="color:#FF0000;" class="wp-exclude-emoji"> &#10008; &nbsp;&nbsp;Inactive</strong>'); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" id="activatefromemail" onclick="actvtfromemail();" style="background:#aa3300;border-color:#aa3300;letter-spacing:1px;font-weight:450;"><?php echo esc_html($isactvfrmmail ? 'inValidate' : 'Validate'); ?></button><input type="hidden" value="<?php echo esc_js( $isactvfrmmail ); ?>" name="emailotpauthn_isactvfrmmail" id="emailotpauthn_isactvfrmmail"/><input type="hidden" value="<?php echo esc_html( $sendfromcmail ); ?>" name="emailotpauthn_sendfromcmail" id="emailotpauthn_sendfromcmail"/></div><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-top:25px;">
+									<div style="margin-left:20px;"><p style="margin-bottom:10px;"><b>Before validating it :</b> Setup your <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;">WordPress Email SMTP</a> to send emails from this email id.</p><label for="emailotpauthn_sendfromemail"><strong>Send From : </strong></label><input type="text" value="<?php echo esc_html( $sendfromemail ); ?>" name="emailotpauthn_sendfromemail" id="emailotpauthn_sendfromemail" onkeyup="readytovalidate();" onchange="readytovalidate();" size="40"/> <strong id="isactvfrmmail" style="font-weight:bold;color:<?php echo ($isactvfrmmail ? "#22bb00" : "#FF0000"); ?>;" class="wp-exclude-emoji"><?php echo ($isactvfrmmail ? " &#10004; &nbsp;&nbsp;Active" : " &#10008; &nbsp;&nbsp;Inactive"); ?></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" id="activatefromemail" onclick="actvtfromemail();" style="background:#aa3300;border-color:#aa3300;letter-spacing:1px;font-weight:450;"><?php echo esc_html($isactvfrmmail ? 'inValidate' : 'Validate'); ?></button><input type="hidden" value="<?php echo esc_js( $isactvfrmmail ); ?>" name="emailotpauthn_isactvfrmmail" id="emailotpauthn_isactvfrmmail"/><input type="hidden" value="<?php echo esc_html( $sendfromcmail ); ?>" name="emailotpauthn_sendfromcmail" id="emailotpauthn_sendfromcmail"/></div><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-top:25px;">
 									</td>
 								</tr>
 								<tr valign="top">
@@ -900,6 +932,53 @@
 									<td colspan="2"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
 								</tr>
 								<tr valign="top">
+									<td colspan="2"><h3>JS Support Code</h3><p>/*<br/>
+									// <b>For Multilanguage:</b> You can change the Text or Language of the popup elements with this support code.<br/>
+									// Modify all <b>innerHTML</b> values in this JavaScript as per your requirement,<br/>
+									// And insert it in the required page in header or elsewhere through function.php<br/>
+									​<div style="background-color:#FFEEAA;">window.onload = ModifyLabelsString ( );</div>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">function <strong>ModifyLabelsString</strong> ( ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;const email_otp_authn_box = document.getElementById ( "emailotpauthnBox" );</span>​<span style="display:inline-block;float:right;">// Element details are available in commnets here.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;if ( email_otp_authn_box != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const email_header = document.getElementById ( "emailotpauthn_header_submit" );</span>​<span style="display:inline-block;float:right;"> // Displayed title in the header of email popup.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const email_message = document.getElementById ( "email_message" );</span>​<span style="display:inline-block;float:right;"> // Displayed message above the email text box.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const button_submit = document.getElementById ( "generateOtp" );</span>​<span style="display:inline-block;float:right;"> // Displayed text in the button of email popup.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const terms_of_use = document.getElementById ( "terms_of_use" );</span>​<span style="display:inline-block;float:right;"> // Displayed text after I argee checkbox.</span></div>
+									​<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const remember_email = document.getElementById ( "remember_email" );</span>​<span style="display:inline-block;float:right;"> // Displayed text after remember email checkbox.</span>
+									<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const otp_header = document.getElementById ( "emailotpauthn_header_verify" );</span>​<span style="display:inline-block;float:right;"> // Displayed title in the header of OTP popup.</span></div>
+									​<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const button_back = document.getElementById ( "back_buton" );</span>​<span style="display:inline-block;float:right;"> // Displayed back button in the header of OTP popup.</span>
+									<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const otp_message = document.getElementById ( "otp_message" );</span>​<span style="display:inline-block;float:right;"> // Displayed message above the OTP text box.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const button_verify = document.getElementById ( "submitOtp" );</span>​<span style="display:inline-block;float:right;"> // Displayed text in the button of OTP popup.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var isUserLoggedin = 0;</span>​<span style="display:inline-block;float:right;"> // Set the flag value as current user is logged out.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( typeof srvrvls === "function" ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isUserLoggedin = srvrvls ( "is_logged_in" );</span>​<span style="display:inline-block;float:right;"> // Check if current user is logged in or out.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>​<span style="display:inline-block;float:right;">// Default innerHTML of these elements are as follows:</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( isUserLoggedin ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_message.innerHTML = 'Get verification OTP at your email';</span>​<span style="display:inline-block;float:right;"> // for logged-in users</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} else {</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_message.innerHTML = 'Enter your email to get the OTP';</span>​<span style="display:inline-block;float:right;"> // for logged-out users</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( terms_of_use != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var terms_of_use_URL = "https://myweb.site/terms+of+use";</span>​<span style="display:inline-block;float:right;"> // put the URL of your terms_of_use here.</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terms_of_use.innerHTML = 'Agree to the &lt;a href="' + terms_of_use_URL + '" target="_blank" style="text-decoration:none;"&gt;terms of use&lt;/a&gt;.';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( remember_email != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remember_email.innerHTML = 'Remember my email';</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span><br/></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otp_message.innerHTML = 'Enter 6 digit code sent to your email';</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_back.innerHTML = '< Back';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_header.className = 'this_code_is_important';</span>​<span style="display:inline-block;float:right;">// Use this line as it is, to prevent the JS code conflict for these four elements below.</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_header.innerHTML = 'OTP Verification';</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otp_header.innerHTML = 'OTP Verification';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_submit.Value = 'Send OTP';</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_verify.Value = 'Verify OTP';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;">​<span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									*/</p></td>
+								</tr>
+								<tr valign="top">
 									<td colspan="2"><h3>External Functions<?php if(! $isProCopy) echo '<sup style="font-size:small;color:red;"> Pro</sup>'; ?></h3><p>/*<br/>
 									// <b>Beware:</b> these external functions will not be running on a different thread.<br/>
 									// OTP authentication attempt will be finished after the completion of these functions.<br/><br/>
@@ -945,7 +1024,7 @@
 							</table></td></tr>
 						</table></td>
 					</tr>
-					<tr><td><?php @submit_button(); ?></td></tr>
+					<tr><td><?php /* echo '<p class="submit"><input type="submit" name="submit" id="submit" class="button button-primary" value="Save Changes"  /></p>'; */ @submit_button(); ?></td></tr>
 					</table>
 					</td>
 					

@@ -1,15 +1,15 @@
 <?php
  /*
  * Plugin Name: Email OTP Authenticator
- *Plugin URI: https://wordpress.org/plugins/email-otp-authenticator/
+ * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
- * Version: 4.7.1
- * Author: Chandan Shrivastava
+ * Version: 4.7.5
+ * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
  * WC requires at least: 5.6.0
- * WC tested up to: 6.6
+ * WC tested up to: 6.7
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -154,10 +154,10 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			register_setting('emailotpauthn', 'emailotpauthn_redirect_url');
 			register_setting('emailotpauthn', 'emailotpauthn_lognatmptlimit');
 			register_setting('emailotpauthn', 'emailotpauthn_licensekey');
-			register_setting('emailotpauthn', 'emailotpauthn_emailsettings');
 			register_setting('emailotpauthn', 'emailotpauthn_isactvfrmmail');
-			register_setting('emailotpauthn', 'emailotpauthn_sentfromemail');
-			register_setting('emailotpauthn', 'emailotpauthn_sentfromcmail');
+			register_setting('emailotpauthn', 'emailotpauthn_sendfromemail');
+			register_setting('emailotpauthn', 'emailotpauthn_sendfromcmail');
+			register_setting('emailotpauthn', 'emailotpauthn_emailsettings');
 
 			if($isProCopy) {
 				register_setting('emailotpauthn', 'emailotpauthn_firelimit'); //Pro
@@ -178,6 +178,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 
 			if($isPrimeCopy) {
 				register_setting('emailotpauthn', 'emailotpauthn_rgstrauthnticn'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_regtrdusername'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_rgstrdefltrole'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_rgstrshowterms'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_rgstrtermouurl'); //Prime
