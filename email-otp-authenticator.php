@@ -4,7 +4,7 @@
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
- * Version: 4.7.5
+ * Version: 4.8.2
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -45,9 +45,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 		public function toolbar_link_to_emailotpauthn( $wp_admin_bar ) {
 			
 			$user = wp_get_current_user();
-			if ( !current_user_can( 'administrator' ) && is_admin() ) {
-				return;
-			}
+			if ( !is_admin() ) return;
 			
 			$args = array(
 				'id'    => 'emailotpauthn_menu_bar',
@@ -189,6 +187,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				register_setting('emailotpauthn', 'emailotpauthn_guestauthnticn'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_gustvrfynrdrct'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_gustvrfrdcturl'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_gustofrdcturls'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_gustistokenkey'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_guestatmptlmit'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_isblockemails'); //Prime
@@ -202,6 +201,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				register_setting('emailotpauthn', 'emailotpauthn_gustrjtrdcturl'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_excldlogdinusr'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_mmbrrjtrdcturl'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_mmbrofrdcturls'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_excldlogdinmbr'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrgst'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrmbr'); //Prime

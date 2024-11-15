@@ -3,7 +3,7 @@ Contributors: ilvchandan
 Tags: OTP, Email, Login, Registration, Verification
 Requires at least: 5.6
 Tested up to: 6.7
-Stable tag: 4.7.5
+Stable tag: 4.8.2
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,7 +20,7 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 * Login with OTP.
 * Verify email to grant anything. (even without Login)
 * Verify and redirect users. (even without Login)
-* Lock any page/URL for verified users. (even without Login)
+* Lock your site URLs/Pages for verified users. (even without Login)
 * Re-verify the Logged-in users to grant anything.
 * Auto Log-out after wrong OTP attempts.
 
@@ -28,7 +28,7 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 * Register with email only.
 * Verify email to grant anything. (even without registration)
 * Verify and redirect visitors. (even without registration)
-* Lock any page/URL for verified visitors. (even without registration)
+* Lock your site URLs/Pages for verified visitors. (even without registration)
 
 **Features For All :**
 * Set the OTP expiry time.
@@ -140,6 +140,16 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+
+= 4.8.2 =
+* Published on: 15-November-2024
+* Fixed: Admin unlocked from token key lock.
+* Fixed: Guest and User verification panel activity check.
+* Added: Multi URLs/Pages token key lock with redirected URL.
+* Added: Wildcards multi URLs entry to lock by token key.
+* Added: Runtime Log and path of process to diagnose issues.
+* Modified : Back support system upgraded to the version 4.7.5
 
 = 4.7.5 =
 * Published on: 07-November-2024

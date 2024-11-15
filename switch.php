@@ -29,29 +29,13 @@
 						
 						$respns = false;
 						$respstr = '';
-						// Exchange lib directory
-						if(!file_exists(sprintf("%s/lib_" . $currentplugin . "/", $dir_file)))
-							$respns = rename(sprintf("%s/lib/", $dir_file),sprintf("%s/lib_" . $currentplugin . "/", $dir_file));
-						if($respns) { $respstr .= 'A'; $respns = false; }
-						if(file_exists(sprintf("%s/lib_" . $nextplugin . "/", $dir_file)))
-							$respns = rename(sprintf("%s/lib_" . $nextplugin . "/", $dir_file),sprintf("%s/lib/", $dir_file));
-						if($respns) { $respstr .= 'B'; $respns = false; }
-						
-						// Exchange readme.txt file
-						if(file_exists(sprintf("%s/readme.txt", $dir_file)) && !file_exists(sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file)))
-							$respns = rename(sprintf("%s/readme.txt", $dir_file),sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file));
-						if($respns) { $respstr .= 'C'; $respns = false; }
-						if(file_exists(sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file)))
-							$respns = rename(sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file),sprintf("%s/readme.txt", $dir_file));
-						if($respns) { $respstr .= 'D'; $respns = false; }
-						
-						// Exchange email-otp-authenticator.php file
-						if(file_exists(sprintf("%s/email-otp-authenticator.php", $dir_file)) && !file_exists(sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file)))
-							$respns = rename(sprintf("%s/email-otp-authenticator.php", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file));
-						if($respns) { $respstr .= 'E'; $respns = false; }
-						if(file_exists(sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file)))
-							$respns = rename(sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file),sprintf("%s/email-otp-authenticator.php", $dir_file));
-						if($respns) { $respstr .= 'F'; $respns = false; }
+						// Exchange emailotpauthn-class.php file
+						if(file_exists(sprintf("%s/lib/emailotpauthn-class.php", $dir_file)) && !file_exists(sprintf("%s/lib/emailotpauthn-class.php_" . $currentplugin . "", $dir_file)))
+							$respns = rename(sprintf("%s/lib/emailotpauthn-class.php", $dir_file),sprintf("%s/lib/emailotpauthn-class.php_" . $currentplugin . "", $dir_file));
+						if($respns) { $respstr .= 'G'; $respns = false; }
+						if(file_exists(sprintf("%s/lib/emailotpauthn-class.php_" . $nextplugin . "", $dir_file)))
+							$respns = rename(sprintf("%s/lib/emailotpauthn-class.php_" . $nextplugin . "", $dir_file),sprintf("%s/lib/emailotpauthn-class.php", $dir_file));
+						if($respns) { $respstr .= 'H'; $respns = false; }
 						
 						$url = 'https://eotpa.cs7.in/switchrecords/index.php';
 						$data = ['plugin' => EMAILOTPAUTHN_PLUGIN_NAME, 'version' => EMAILOTPAUTHN_PLUGIN_VERSION, 'adminemail' => $logged_in_email, 'activated' => $nextplugin, 'progress' => $respstr, 'message' => $msgtoswitch];
@@ -81,10 +65,10 @@
 		} else {
 			$activate = '';
 			$activated = '';
-			if (file_exists(sprintf("%s/lib_new/", $dir_file))) {
+			if (file_exists(sprintf("%s/lib/emailotpauthn-class.php_new", $dir_file))) {
 				$activate = 'NEW';
 				$activated = 'OLD';
-			} elseif (file_exists(sprintf("%s/lib_old/", $dir_file))) {
+			} elseif (file_exists(sprintf("%s/lib/emailotpauthn-class.php_old", $dir_file))) {
 				$activate = 'OLD';
 				$activated = 'NEW';
 			} else {
