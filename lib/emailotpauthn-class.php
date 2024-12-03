@@ -38,10 +38,100 @@ if (!class_exists("emailotpauthnFront")) {
 			if(is_user_logged_in())
 				return;
 			//*/
-            $emailotpauthnscript = 'var $ = jQuery;
+
+			$isoneinputbox = get_option("emailotpauthn_isoneinputbox") ? get_option("emailotpauthn_isoneinputbox") : 0;
+			$emailotpauthnscript = '';
+			if(!$isoneinputbox) {
+				$emailotpauthnscript = 'function emailotpauthn_separat_box(){
+					let eotpa_in1 = document.getElementById("eotpa_otc-1");
+					let eotpainptdiv = document.getElementById("eotpainputdiv");
+					if(eotpainptdiv != null){
+						let eotpa_ins = eotpainptdiv.querySelectorAll("input");
+						let splitNumber = function(e) {
+							let data = e.data || e.target.value;
+							if(isNaN(data)) return;
+							if ( ! data ) return;
+							if ( data.length === 1 ) return;
+							data = data.replace("-", "").replace(".", "");
+							
+							popuNext(e.target, data);
+							//for (i = 0; i < data.length; i++ ) { eotpa_ins[i].value = data[i]; }
+						};
+						let popuNext = function(el, data) {
+							el.value = data[0]; // Apply first item to first input
+							data = data.substring(1); // remove the first char.
+							if ( el.nextElementSibling && data.length ) {
+								// Do the same with the next element and next data
+								popuNext(el.nextElementSibling, data);
+							}
+						};
+
+						eotpa_ins.forEach(function(input) {
+							input.addEventListener("keyup", function(e){
+								// Break if Shift, Tab, CMD, Option, Control.
+								if (e.keyCode === 16 || e.keyCode == 9 || e.keyCode == 224 || e.keyCode == 18 || e.keyCode == 17) {
+									 return;
+								}
+								
+								// On Backspace or left arrow, go to the previous field.
+								if ( (e.keyCode === 8 || e.keyCode === 37) && this.previousElementSibling && this.previousElementSibling.tagName === "INPUT" ) {
+									this.previousElementSibling.select();
+								} else if (e.keyCode !== 8 && this.nextElementSibling) {
+									this.nextElementSibling.select();
+								}
+								
+								// If the target is populated to quickly, value length can be > 1
+								if ( e.target.value.length > 1 ) {
+									splitNumber(e);
+								}
+								
+								eotpa_updateInput(eotpa_ins);
+								if(e.target.id=="eotpa_otc-6" && e.keyCode == 13) {
+									$("#submitOtp").click();
+								}
+								
+							});
+							
+							input.addEventListener("input", function(e){
+								if ( e.target.value.length > 1 ) {
+									splitNumber(e);
+								}
+								eotpa_updateInput(eotpa_ins);
+							});
+							
+							input.addEventListener("focus", function(e) {
+								// If the focus element is the first one, do nothing
+								if ( this === eotpa_in1 ) return;
+								
+								// If value of input 1 is empty, focus it.
+								if ( eotpa_in1.value == "" ) {
+									eotpa_in1.focus();
+								}
+								
+								// If value of a previous input is empty, focus it.
+								// To remove if you don"t wanna force user respecting the fields order.
+								if ( this.previousElementSibling.value == "" ) {
+									this.previousElementSibling.focus();
+								}
+							});
+						});
+					}
+
+					eotpa_in1.addEventListener("input", splitNumber);
+				}
+
+				function eotpa_updateInput(eotpa_insp) {
+					let inputValue = Array.from(eotpa_insp).reduce(function (email_otp, input) {
+					  email_otp += (input.value.length) ? input.value : "";
+					  return email_otp;
+					}, "");
+					document.getElementById("email_otp").value = inputValue;
+				}' . PHP_EOL . '				';
+			}
+
+            $emailotpauthnscript = $emailotpauthnscript . 'var $ = jQuery;
 				jQuery(document).ready(function() {
 				jQuery(document).on("click", "#emailotpauthn_lightbox .close span", function() { jQuery("#emailotpauthnlightbox").html("");jQuery("#emailotpauthn_lightbox").hide().fadeOut(1000);});
-			
 			
 				var myhostnem = window.location.hostname;
 				var underprocess = false;
@@ -93,9 +183,11 @@ if (!class_exists("emailotpauthnFront")) {
 							$("#emailotpauthn_header_verify").show();
 							jQuery("#sendotp").hide();
 							jQuery("#submitotpsec").show();
+							jQuery(".eotpafni").val("");
 							jQuery(formid+" #submitotpsec #email_otp").val("");
 							jQuery("#submitotpsec #sbmitedemail").text(emailp);
 							jQuery(formid+" .otpestatus").addClass(divclass).show("slow").html("").html(data.message);
+							setTimeout(function(){$(formid+" .otpestatus").html(\'Check your spam mail and inbox again, then resend OTP. <input type="submit" class="generateOtp" value="Resend OTP" name="resendotp" />\');},60000);
 						}else{
 							jQuery(formid+" .emailerror").addClass(divclass).show().html("").html(data.message);
 							console.log(data.response);
@@ -130,6 +222,7 @@ if (!class_exists("emailotpauthnFront")) {
 						underprocess = false;
 						var data = JSON.parse(response);
 						jQuery("#submitotpsec #email_otp").val("");
+						jQuery(".eotpafni").val("");
 						//alert(data.status);
 							if(data.status)
 							{
@@ -149,7 +242,9 @@ if (!class_exists("emailotpauthnFront")) {
 					});
 				});
 				jQuery(document).on("click", ".loginback",function(){
-					jQuery("#emailotpauthn-form #email").val("");jQuery("#submitotpsec #email_otp").val("");
+					jQuery("#emailotpauthn-form #email").val("");
+					jQuery("#submitotpsec #email_otp").val("");
+					jQuery(".eotpafni").val("");
 					jQuery(".emailerror").html("");
 					jQuery(".otperror").html("");
 					jQuery(".otpestatus").html("");
@@ -167,6 +262,12 @@ if (!class_exists("emailotpauthnFront")) {
 						return false;
 					}
 					e.preventDefault();
+					jQuery("#emailotpauthn-form #email").val("");
+					jQuery("#submitotpsec #email_otp").val("");
+					jQuery(".eotpafni").val("");
+					jQuery(".emailerror").html("");
+					jQuery(".otperror").html("");
+					jQuery(".otpestatus").html("");
 					var content =jQuery("#emailotpauthn_contact").html();
 					var emailotpauthn_lightbox_content = 
 						"<div id=\"emailotpauthn_lightbox\">" +
@@ -184,6 +285,9 @@ if (!class_exists("emailotpauthnFront")) {
 					emailotpauthn_lightbox_content = emailotpauthn_lightbox_content.replace(\'id="rememberemail"\',\'id="rememberemail" \' + defcheckbox);
 					//insert lightbox HTML into page
 					jQuery("#emailotpauthnlightbox").append(emailotpauthn_lightbox_content).hide().fadeIn(100);
+					if (typeof emailotpauthn_separat_box === "function") {
+						emailotpauthn_separat_box();
+					}
 				});
 				
 			});';
@@ -198,8 +302,19 @@ if (!class_exists("emailotpauthnFront")) {
             wp_add_inline_script("emailotpauthn-inlinescript", $emailotpauthnscript);
 
             // CSS
-			$bodybgcolor = get_option('emailotpauthn_bodybgcolor') ? get_option('emailotpauthn_bodybgcolor') : '#f9f9f9';
-            $emailotpauthncss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-radius:25px;padding:30px}#submitotpsec{display:none}#emailotpauthn_lightbox #emailotpauthn_content form label{color:#000;display:block;font-size:16px}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;color:#e96125}#emailotpauthn_lightbox #emailotpauthn_content form .req{color:red;font-size:14px;display:inline-block}#emailotpauthn_lightbox #emailotpauthn_content form input,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:50px;border:1px solid #ccc;color:#666!important;display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields,.input_otp{text-align:center;}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]{border-radius:50px;background:#e73e34;color:#fff!important;font-size:100%!important;font-weight:700!important;width:100%!important;padding:0 0;margin-top:10px}#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:#e73e34!important;padding:0;outline:0}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox #emailotpauthn_content form input.cswbfs_submit_btn:hover{background:#000;cursor:pointer}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;left:0;z-index:9}@media (max-width:767px){#emailotpauthn-body{padding:10px}#emailotpauthn_lightbox #emailotpauthn_content{width:90%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){#emailotpauthn_lightbox #emailotpauthn_content{width:70%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){#emailotpauthn_lightbox #emailotpauthn_content{width:60%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}#emailotpauthn_lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA9JREFUeNpiYGBg2AwQYAAAuAC01qHx9QAAAABJRU5ErkJggg==);text-align:center;z-index:999999!important;clear:both}#emailotpauthn_lightbox #emailotpauthn_content{border-radius:25px;background:' . esc_html( $bodybgcolor ) . ';color:#666;margin:10% auto 0;position:relative;z-index:999999;padding:0;font-size:15px!important;height:260px;overflow:initial;max-width:450px}#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAARJJREFUOE/F1D0vBVEQxvHfLRVo0Kh9GJTiRkNPQqJG46WUyE30PoDXSsRHUdLQeGl0uCc5m5w9ubu2OGLLyZz/7DzPzPQU/nqFeXLgHF7w3rHQJGbwUOWnwAA7xCe28PELdAIDjGG3gqbAUO0EK7jHGt4aoOM4wwLOsVnl5i2niVfD1rejBN8RHPKncIzlWHg1lWiUKQF6ikVc4gCPETiLHfRxh/Vc7yaXp7GPJdxEjb6S2DX2hsDnXJImYIinf3OL0PZ81OwITzFWY7bNYa5XeDhK1/8BFm85NaUyIDWlMqqTKenYXMTtaRqbjXz4Swx2baPaVq+2Adm85asXdv815PzpcQgFip6vjiewPa34xf4BiTRWFR/JK0oAAAAASUVORK5CYII=) right 0 no-repeat;display:block;float:right;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:25px;border-top-right-radius:25px;}#emailotpauthn_lightbox .heading h3{font-size:20px;letter-spacing:0.05rem;margin-top:1px;margin-bottom:2px}span.emailotpauthn-shortcode.emailotpauthn-popup{border:1px solid #ccc;padding:8px 10px;border-radius:10px}';
+			$hedrxtcolor = get_option('emailotpauthn_inptxtcolor') ? get_option('emailotpauthn_hedrxtcolor') : '#666666';
+			$headercolor = get_option('emailotpauthn_headercolor') ? get_option('emailotpauthn_headercolor') : '#00EEFF';
+			$inptxtcolor = get_option('emailotpauthn_inptxtcolor') ? get_option('emailotpauthn_inptxtcolor') : '#666666';
+			$inptbxcolor = get_option('emailotpauthn_inptbxcolor') ? get_option('emailotpauthn_inptbxcolor') : '#FFFFFF';
+			$butnxtcolor = get_option('emailotpauthn_inptbxcolor') ? get_option('emailotpauthn_butnxtcolor') : '#FFFFFF';
+			$buttoncolor = get_option('emailotpauthn_buttoncolor') ? get_option('emailotpauthn_buttoncolor') : '#6688FF';
+			$bodyxtcolor = get_option('emailotpauthn_inptxtcolor') ? get_option('emailotpauthn_bodyxtcolor') : '#000000';
+			$bodybgcolor = get_option('emailotpauthn_bodybgcolor') ? get_option('emailotpauthn_bodybgcolor') : '#FFEEDD';
+			$emailotpauthncss = '';
+			
+			if(!$isoneinputbox) $emailotpauthncss = '#emailotpauthn_content .eotpafni {width:1.1em;line-height:1;margin:0px 7px;padding:0px 0px 2px 0px;font-size: 2em;text-align:center;appearance:textfield;display:inline-block;color:' . esc_html( $inptxtcolor ) . '!important;background:' . esc_html( $inptbxcolor ) . '!important;border-style:solid;border-width:0.5px;border-color:#c9c9c9;border-radius:6px;}';
+
+            $emailotpauthncss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-radius:25px;padding:30px;background: ' . esc_html( $bodybgcolor ) . ';}#submitotpsec{display:none}' . ( $emailotpauthncss ) . '#emailotpauthn_lightbox #emailotpauthn_content form label{color:' . esc_html( $bodyxtcolor ) . ';display:block;font-size:16px}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;color:#e96125}#emailotpauthn_lightbox #emailotpauthn_content form .req{color:red;font-size:14px;display:inline-block}#emailotpauthn_lightbox #emailotpauthn_content .eotpafi,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:50px;border:1px solid #ccc;color:' . esc_html( $inptxtcolor ) . '!important;display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields,.input_otp{text-align:center;background:' . esc_html( $inptbxcolor ) . '!important;}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]{border-radius:50px;background:' . esc_html( $buttoncolor ) . ';color:' . esc_html( $butnxtcolor ) . '!important;font-size:100%!important;font-weight:700!important;width:100%!important;padding:0 0;margin-top:10px}#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:#e73e34!important;padding:0;outline:0}#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;left:0;z-index:9}@media (max-width:767px){#emailotpauthn-body{padding:10px}#emailotpauthn_lightbox #emailotpauthn_content{width:90%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){#emailotpauthn_lightbox #emailotpauthn_content{width:70%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){#emailotpauthn_lightbox #emailotpauthn_content{width:60%}#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}#emailotpauthn_lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA9JREFUeNpiYGBg2AwQYAAAuAC01qHx9QAAAABJRU5ErkJggg==);text-align:center;z-index:999999!important;clear:both}#emailotpauthn_lightbox #emailotpauthn_content{border-radius:25px;background:' . esc_html( $bodybgcolor ) . ';color:#666;margin:10% auto 0;position:relative;z-index:999999;padding:0;font-size:15px!important;height:260px;overflow:initial;max-width:450px}#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABQAAAAUCAYAAACNiR0NAAAAAXNSR0IArs4c6QAAARJJREFUOE/F1D0vBVEQxvHfLRVo0Kh9GJTiRkNPQqJG46WUyE30PoDXSsRHUdLQeGl0uCc5m5w9ubu2OGLLyZz/7DzPzPQU/nqFeXLgHF7w3rHQJGbwUOWnwAA7xCe28PELdAIDjGG3gqbAUO0EK7jHGt4aoOM4wwLOsVnl5i2niVfD1rejBN8RHPKncIzlWHg1lWiUKQF6ikVc4gCPETiLHfRxh/Vc7yaXp7GPJdxEjb6S2DX2hsDnXJImYIinf3OL0PZ81OwITzFWY7bNYa5XeDhK1/8BFm85NaUyIDWlMqqTKenYXMTtaRqbjXz4Swx2baPaVq+2Adm85asXdv815PzpcQgFip6vjiewPa34xf4BiTRWFR/JK0oAAAAASUVORK5CYII=) right 0 no-repeat;display:block;float:right;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:25px;border-top-right-radius:25px;background: ' . esc_html( $headercolor ) . '!important;}#emailotpauthn_lightbox .heading h3{font-size:20px;letter-spacing:0.05rem;margin-top:1px;margin-bottom:2px;color: ' . esc_html( $hedrxtcolor ) . '!important;}span.emailotpauthn-shortcode.emailotpauthn-popup{border:1px solid #ccc;padding:8px 10px;border-radius:10px} input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; margin: 0; } input[type=number] { -moz-appearance: textfield; }';
 
             // register css
             wp_register_style("emailotpauthn-inlinecss", "");
@@ -224,11 +339,14 @@ if (!class_exists("emailotpauthnFront")) {
 			$logged_in_message = '';
 
             $enableLogin = get_option("emailotpauthn_enable") ? get_option("emailotpauthn_enable") : 0;
-			$headercolor = get_option('emailotpauthn_headercolor') ? get_option('emailotpauthn_headercolor') : '#1abc9c';
-			$buttoncolor = get_option('emailotpauthn_buttoncolor') ? get_option('emailotpauthn_buttoncolor') : '#1abc9c';
-			$bodybgcolor = get_option('emailotpauthn_bodybgcolor') ? get_option('emailotpauthn_bodybgcolor') : '#f9f9f9';
+            $isoneinputbox = get_option("emailotpauthn_isoneinputbox") ? get_option("emailotpauthn_isoneinputbox") : 0;
+			$emailotpauthhtml = '';
+			if($isoneinputbox)
+				$emailotpauthhtml = '<input type="number" class="input_otp eotpafi" name="email_otp" id="email_otp" value="" oninput="javascript: if (this.value.length > this.maxLength) this.value = Number(this.value.toString().slice(0, this.maxLength));" maxlength="6">';
+			else
+				$emailotpauthhtml = '<div id="eotpainputdiv"><input type="number" class="eotpafni" pattern="[0-9]*" autocomplete="one-time-code" value="" inputtype="numeric" id="eotpa_otc-1" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-2" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-3" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-4" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-5" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-6" required></div><input type="hidden" name="email_otp" id="email_otp">';
 			
-            echo '<div id="emailotpauthnlightbox"></div><div id="emailotpauthnBox" style="display:none"><div id="emailotpauthn_contact"><div class="emailotpauthnmsg"></div><form name="clfrom" id="emailotpauthn-form" class="emailotpauthn-section" action="" method="post" novalidate autocomplete="off" role="form" ><div style="display:none;"><input type="hidden" name="emailotpauthnsecurity" value="' . esc_html( wp_create_nonce("emailotpauthn_filed_once_val") ) . '"><input type="hidden" name="emailotpauthnzplussecurity" value=""></div><div class="heading" style="background: ' . esc_html( $headercolor ) . ';"><h3 id="emailotpauthn_header_submit">OTP Verification</h3><h3 style="display:none;" id="emailotpauthn_header_verify">OTP Verification</h3></div><div id="emailotpauthn-body" style="background: ' . esc_html( $bodybgcolor ) . ';"><div id="sendotp"><label for="email"><span id="email_message">' . esc_html( $logged_in_title ) . '</span><span class="req">*</span><br/><span class="emailerror req"></span></label><input type="' . esc_html( $logged_in_boxtype ) . '" name="email" id="email" value="' . esc_html( $logged_in_email ) . '" class="emailotpauthn-req-fields" size="40" ' . esc_html( $logged_in_readonly ) . '><small>' . esc_html( $logged_in_message ) . '</small> <input type="submit" class="emailotpauthn_submit_btn generateOtp" style="background: ' . esc_html( $buttoncolor ) . ';" id="generateOtp" value="Send OTP"><br/><div id="rememberemaildiv" style="float:left;width:100%;position:relative;"><div style="float:left;width:15px;height:15px;display:inline-block;"><input type="checkbox" name="rememberemail" id="rememberemail" style="padding:0px;min-height:15px;margin-top:10px;"></div><label id="remember_email" for="rememberemail" style="display:inline-block;margin-top:11px;margin-left:5px;font-size:small;float:left;">Remember my email</label></div></div> <div id="submitotpsec"><span id="back_buton" class="loginback" type="button">< Back</span> <span class="email-otp"> <style> input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; margin: 0; } input[type=number] { -moz-appearance: textfield; } </style> <label for="email_otp"><span id="otp_message">Enter 6 digit code sent to your email</span><br><span id="sbmitedemail"></span><br/><span class="req"><span class="otperror"></span></span></label> <input type="number" class="input_otp" name="email_otp" id="email_otp" value="" oninput="javascript: if (this.value.length > this.maxLength) this.value = Number(this.value.toString().slice(0, this.maxLength));" maxlength="6"></span> <div class="emailotpauthn-submit-sec"><input type="submit" class="submitOtp" style="background: ' . esc_html( $buttoncolor ) . ';" id="submitOtp" value="Verify OTP" /> <span class="otpestatus req d-inline-block"></span></div> </div></div> </form></div></div>';
+            echo '<div id="emailotpauthnlightbox"></div><div id="emailotpauthnBox" style="display:none"><div id="emailotpauthn_contact"><div class="emailotpauthnmsg"></div><form name="clfrom" id="emailotpauthn-form" class="emailotpauthn-section" action="" method="post" novalidate autocomplete="off" role="form" ><div style="display:none;"><input type="hidden" name="emailotpauthnsecurity" value="' . esc_html( wp_create_nonce("emailotpauthn_filed_once_val") ) . '"><input type="hidden" name="emailotpauthnzplussecurity" value=""></div><div class="heading"><h3 id="emailotpauthn_header_submit">OTP Verification</h3><h3 style="display:none;" id="emailotpauthn_header_verify">OTP Verification</h3></div><div id="emailotpauthn-body"><div id="sendotp"><label for="email"><span id="email_message">' . esc_html( $logged_in_title ) . '</span><span class="req">*</span><br/><span class="emailerror req"></span></label><input type="' . esc_html( $logged_in_boxtype ) . '" name="email" id="email" value="' . esc_html( $logged_in_email ) . '" class="emailotpauthn-req-fields eotpafi" size="40" ' . esc_html( $logged_in_readonly ) . '><small>' . esc_html( $logged_in_message ) . '</small> <input type="submit" class="emailotpauthn_submit_btn generateOtp eotpafi" id="generateOtp" value="Send OTP"><br/><div id="rememberemaildiv" style="float:left;width:100%;position:relative;"><div style="float:left;width:15px;height:15px;display:inline-block;"><input class="eotpafi" type="checkbox" name="rememberemail" id="rememberemail" style="padding:0px;min-height:15px;margin-top:10px;"></div><label id="remember_email" for="rememberemail" style="display:inline-block;margin-top:11px;margin-left:5px;font-size:small;float:left;">Remember my email</label></div></div> <div id="submitotpsec"><span id="back_buton" class="loginback" type="button">< Back</span> <span class="email-otp"><label for="email_otp"><span id="otp_message">Enter 6 digit code sent to your email</span><br><span id="sbmitedemail"></span><br/><span class="req"><span class="otperror"></span></span></label>' . ( $emailotpauthhtml ) . '</span> <div class="emailotpauthn-submit-sec"><input type="submit" class="submitOtp eotpafi" id="submitOtp" value="Verify OTP" /> <span class="otpestatus req d-inline-block"></span></div> </div></div> </form></div></div>';
         }
         /*
          * Send OTP Email on User Email

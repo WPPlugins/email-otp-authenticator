@@ -1,18 +1,22 @@
-=== Email OTP Authenticator ===
+=== Email OTP Authenticator - Login, Register or serve without Login or without Account ===
 Contributors: ilvchandan
-Tags: OTP, Email, Login, Registration, Verification
+Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Requires at least: 5.6
 Tested up to: 6.7
-Stable tag: 4.8.2
+Stable tag: 5.0.1
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
+Either email an OTP to Login, Register OR Serve prime facilities to users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
 
 == Description ==
 
-Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique. (with multilingual support)
+Use this plugin to send Email with an OTP to Login or Register. You can also Verify users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMOOTH and SECURED.
+
+Perfect for WooComerce, E-commerce and many online facilities. Capable to serve user management features alone and also Compatible with many user management plugins. This plugin will put your website on the right side of high traffic road. Check out the features, screenshots, and videos below to know the technology and details behind it.
+
+[ some premium features have been included in this plugin for demonstration ]
 
 **F E A T U R E S :**
 
@@ -20,15 +24,16 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 * Login with OTP.
 * Verify email to grant anything. (even without Login)
 * Verify and redirect users. (even without Login)
-* Lock your site URLs/Pages for verified users. (even without Login)
+* Lock your URLs/Pages for verified users. (even without Login)
 * Re-verify the Logged-in users to grant anything.
 * Auto Log-out after wrong OTP attempts.
 
 **Features For Visitors :**
-* Register with email only.
+* Serve facilities without account.
+* Register with an email and OTP only.
 * Verify email to grant anything. (even without registration)
 * Verify and redirect visitors. (even without registration)
-* Lock your site URLs/Pages for verified visitors. (even without registration)
+* Lock your URLs/Pages for verified visitors. (even without registration)
 
 **Features For All :**
 * Set the OTP expiry time.
@@ -54,8 +59,6 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 * Lock account anywhere with our OTP verification feature without session expiration or auto logout.
 * Protect sensitive/important records even for your Logged-in users with re-verification feature.
 * Provide two layers of security to your users with additional protection, verification and/or approval.
-
-**NOTE :** Some demo features in the plugin are marked with their license name.
 
 **Compatible With :**
 * WooCommerce
@@ -83,6 +86,7 @@ Send OTP through email to Login/Register/Verify the users and visitors without a
 
 **Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.**
 
+Intro video of the new plugin [version: 5.0.1] will be available soon.
 [See the plugin intro video v:2.6.8](https://youtu.be/VTjyVxFpZDw)
 
 [youtube http://www.youtube.com/watch?v=VTjyVxFpZDw]
@@ -94,6 +98,10 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 == Frequently Asked Questions ==
 
 #Can I use inline form instead of popup?
+
+ * Not yet, but I am working on this feature to avail in the nearest version.
+
+#Can I use SMS, Text or WhatsApp message instead of Email?
 
  * Not yet, but I am working on this feature to avail in the nearest version.
 
@@ -130,6 +138,7 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 09. Verify Guest Settings
 10. Email Settings
 11. Integration Details
+12. Snippets Details
 
 == Installation ==
 
@@ -142,14 +151,27 @@ Installing the plugin:
 == Changelog ==
 
 
+= 5.0.1 =
+* Published on: 22-November-2024
+* Fixed: A bug in the default colors has been fixed.
+* Fixed: Recurring message bug in JavaScript has been fixed.
+* Fixed: Exclude login text from wildcards in token key lock.
+* Fixed: Delayed messaging has been fixed in JavaScript in the Lite version.
+* Added: Added template with some new options.
+* Added: Added new tab as Snippets for support code.
+* Modified: New category created as Automate.
+* Modified: General settings have been modified.
+* Improved: Tabs in the Settings page are separated into blocks.
+* Improved: Six separate boxes have been created for OTP in the authentication popup.
+
 = 4.8.2 =
 * Published on: 15-November-2024
 * Fixed: Admin unlocked from token key lock.
 * Fixed: Guest and User verification panel activity check.
 * Added: Multi URLs/Pages token key lock with redirected URL.
-* Added: Wildcards multi URLs entry to lock by token key.
+* Added: Wildcards in multi URLs entry to lock by token key.
 * Added: Runtime Log and path of process to diagnose issues.
-* Modified : Back support system upgraded to the version 4.7.5
+* Modified: Back support system upgraded to the version 4.7.5
 
 = 4.7.5 =
 * Published on: 07-November-2024
@@ -270,6 +292,12 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.0.1 =
+Major modifications made in this version. You can upgrade if required.
+
+= 4.8.2 =
+Major modifications made in this version. You can upgrade if required.
 
 = 4.7.5 =
 Genuine modifications made in this version. Upgrade if required.

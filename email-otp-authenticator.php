@@ -3,13 +3,13 @@
  * Plugin Name: Email OTP Authenticator
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
- * Description: Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
- * Version: 4.8.2
+ * Description: Either email an OTP to Login, Register OR Serve prime facilities to users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
+ * Version: 5.0.1
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
- * WC requires at least: 5.6.0
- * WC tested up to: 6.7
+ * WC requires at least: 6.6.0
+ * WC tested up to: 9.4
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -144,9 +144,15 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			include(sprintf("%s/lib/copytype.php", dirname(__FILE__)));
             // if($isProCopy) add_filter('site_transient_update_plugins', function ($value) { unset($value->response[ plugin_basename(__FILE__) ]);return $value; });
 			register_setting('emailotpauthn', 'emailotpauthn_enable');
+			register_setting('emailotpauthn', 'emailotpauthn_hedrxtcolor');
 			register_setting('emailotpauthn', 'emailotpauthn_headercolor');
+			register_setting('emailotpauthn', 'emailotpauthn_inptxtcolor');
+			register_setting('emailotpauthn', 'emailotpauthn_inptbxcolor');
+			register_setting('emailotpauthn', 'emailotpauthn_butnxtcolor');
 			register_setting('emailotpauthn', 'emailotpauthn_buttoncolor');
+			register_setting('emailotpauthn', 'emailotpauthn_bodyxtcolor');
 			register_setting('emailotpauthn', 'emailotpauthn_bodybgcolor');
+			register_setting('emailotpauthn', 'emailotpauthn_isoneinputbox');
 			register_setting('emailotpauthn', 'emailotpauthn_logination');
 			register_setting('emailotpauthn', 'emailotpauthn_redirectaftrlogin');
 			register_setting('emailotpauthn', 'emailotpauthn_redirect_url');
