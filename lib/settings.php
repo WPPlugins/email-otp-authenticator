@@ -38,6 +38,19 @@
 	border-top: 0;
 }
 
+summary:focus {
+	outline-style: none;
+}
+article > details > summary {
+	font-size: 19px;
+	font-weight: 500;
+	margin-top: 8px;
+	color: #333;
+	cursor:pointer;
+}
+details > p {
+	margin-left: 16px;
+}
 
 </style>
 <div class="wrap email-otp-authn-wrap">
@@ -128,6 +141,9 @@
 				$sendfromcmail = get_option('emailotpauthn_sendfromcmail') ? get_option('emailotpauthn_sendfromcmail') : "";
 				$emailsubject = get_option('emailotpauthn_email_subject') ? get_option('emailotpauthn_email_subject') : "";
 				$emailbody = get_option('emailotpauthn_email_body') ? get_option('emailotpauthn_email_body') : "";
+				$useexternalcss = get_option('emailotpauthn_useexternalcss') ? get_option('emailotpauthn_useexternalcss') : 0;
+				$dfltextrnalcss = get_option('emailotpauthn_dfltextrnalcss') ? get_option('emailotpauthn_dfltextrnalcss') : "";
+				$mdfdextrnalcss = get_option('emailotpauthn_mdfdextrnalcss') ? get_option('emailotpauthn_mdfdextrnalcss') : "";
 				
 				if($firelimit > 99){
 					$firelimit = 99;
@@ -294,7 +310,15 @@
 					$PluginMode = ' <span style="color:'.$lkeycolor.';background-color:#00FFFF;">&nbsp;'.$lkeycopy.'&nbsp;</span>';
 					$UpgradeStr = 'Upgrage to PRIME';
 				} else {
-					$PluginMode = '';
+					if(strcasecmp($lkeycopy, "Addon+")==0){
+						$isProCopy = true;
+						$isPrimeCopy = true;
+						$isExtremeCopy = true;
+						$isontokenaddon = "checked";
+						$PluginMode = ' <span style="color:'.$lkeycolor.';background-color:#00FFFF;">&nbsp;'.$lkeycopy.'&nbsp;</span>';
+					} else {
+						$PluginMode = '';
+					}
 					$UpgradeStr = 'Upgrage to PRO / PRIME';
 				}
 				if(! $isProCopy) {
@@ -328,8 +352,10 @@
 					$gustrjtrdcturl = "";
 					$tokenvlidfrmbr = 0;
 					$tokenvlidfrgst = 0;
+					$useexternalcss = 0;
+					$mdfdextrnalcss = "";
 				}
-				if(strcasecmp($lkeycopy, "Extreme") == 0 ) {
+				if(strcasecmp($lkeycopy, "Extreme") == 0 || strcasecmp($lkeycopy, "Addon+") == 0) {
 					$parsedMVURL = "";
 					if(filter_var($mmbrvrfrdcturl, FILTER_VALIDATE_URL)){ 
 						$parsed = parse_url($mmbrvrfrdcturl);
@@ -403,6 +429,7 @@
 					alert(document.getElementById("emailotpauthn_sendfromemail").value);
 					alert(document.getElementById("emailotpauthn_sendfromcmail").value);
                     */
+					putexternalcss();
 					return true;
 				}
 				function disablednote(msgflagnum = 0){
@@ -410,7 +437,11 @@
 					var mesgdiv = document.getElementById('warnmsgdiv');
 					var warnmsgttl = document.getElementById('warnmsgttl');
 					var warnmsgtxt = document.getElementById('warnmsgtxt');
-					if(maintbl){
+					if(msgflagnum == 5){
+						opensetting('', 'general');
+						warnmsgttl.innerText = "ADDON+PRIME SERVICE";
+						warnmsgtxt.innerHTML = "<div style='text-align:left;background:#4d4d4d;text-shadow:none;padding:20px;display:inline-block;'>All locked features in the default plugin come under Addon+Prime service.<br/>Tickout the Addon+Prime service to use these PAID features in FREE.<br/><br/>The difference between these two plugins is as follows:<br/><br/>FREE: The class file is separate & stored on the plugin's server.<br/>PAID: The class file is included & stored on your website's server.<br/><br/>FREE: The features are served through API.<br/>PAID: The features are served through the plugin's file.<br/><br/>FREE: The process through API is relatively slow.<br/>PAID: The process through plugin's file is very fast.<br/><br/>FREE: There is a limit of 5 OTPs per minute.<br/>PAID: There is no OTP Limit.<br/><br/>Don't tickout the Addon+Prime service to use the<br/>unlocked features without API and without Limitation.<br/><br/><a href='https://eotpa.cs7.in' target='_blank' style='text-decoration:none;color:#0099bb;'><?php echo esc_html( $UpgradeStr ); ?></a></div>";
+					} else if(maintbl){
 						if(msgflagnum == 1){
 							warnmsgttl.innerText = "EMAIL ID IS INACTIVE";
 							warnmsgtxt.innerText = "Open EMAIL tab here, and validate the SEND FROM email id.";
@@ -501,6 +532,23 @@
 						wildcardtable.style.display = 'none';
 					}
 				}
+				function toggleoptiontbl(tblnum){
+					var table_nem = "";
+					if(tblnum==1)
+						table_nem = "prmryoption_table";
+					else if(tblnum==2)
+						table_nem = "advncoption_table";
+					else if(tblnum==3)
+						table_nem = "upgrdoption_table";
+					else
+						table_nem = "externalcss_table";
+					var table_obj = document.getElementById(table_nem);
+					if (table_obj.style.display === "none") {
+						table_obj.style.display = "block";
+					} else {
+						table_obj.style.display = "none";
+					}
+				}
 				function opensetting(evt, sction) {
 				  var i, tabcontent, tablinks;
 				  tabcontent = document.getElementsByClassName("tabcontent");
@@ -514,6 +562,7 @@
 				  for (i = 0; i < tablinks.length; i++) {
 					tablinks[i].className = tablinks[i].className.replace(" activetab", "");
 				  }
+				  if(evt.toString() == "") evt = tablinks[0];
 				  evt.className += " activetab";
 				}
 				function activedeactivesection(check_id,table_id){
@@ -529,6 +578,35 @@
 					disableElems(selects , table_state);
 					disableElems(textareas , table_state);
 					disableElems(buttons , table_state);
+				}
+				function putexternalcss(){
+					var externalcssbox = document.getElementById("emailotpauthn_mdfdextrnalcss_ta");
+					var externalcsshdnbox = document.getElementById("emailotpauthn_mdfdextrnalcss");
+					externalcsshdnbox.value = bmeternalcss(externalcssbox.value,false);
+				}
+				function putinternalcss(){
+					var externalcssbox = document.getElementById("emailotpauthn_mdfdextrnalcss_ta");
+					var externalcsshdnbox = document.getElementById("hidden_mdfdextrnalcss");
+					var externalcscrpt = '<?php echo esc_html($dfltextrnalcss); ?>';
+					if (externalcssbox.value.length < 2 || confirm('Are you ready to replace your CSS Script.?')){
+						if(externalcscrpt.length > 1){
+								externalcsshdnbox.innerHTML = externalcscrpt;
+								externalcssbox.value = bmeternalcss(externalcsshdnbox.innerText,true);
+						} else {
+							externalcssbox.value = "Display the OTP popup once to load the internal CSS script.";
+						}
+					}
+				}
+				function bmeternalcss(scriptcss,btfy){
+					var CSSFormatter=function(){var e={},n="\xc2\xa8",r=0,a=[];function c(){e={},r=0}function t(a){var c=n+ ++r+n;return e[c]=a,c}function l(e,n){a.push([e,n])}function i(){a.length||(l(/(['"])((?:\\.|[^"\\])*)\1/,function(e){return t(e)}),l(/\/\*(.|[\r\n])*?\*\//,""),l(/calc(\(.+?)(?=$|;|calc\()/,function(e,n){var r="";openedBrackets=0;for(var a=0,c=n.length;a<c;a++){var l=n[a];if(r+=l,"("===l)openedBrackets++;else if(")"===l&&0==--openedBrackets)break}var i=n.replace(r,""),r=r.trim();return t("calc"+r)+i}))}function p(e){var n="";Array(a.length).join("0").split("").map(function(e){return parseInt(e)-1}),matches=[];for(var r=a,c=[];e;){for(var t=null,l=null,i=0,p=r.length;i<p;i++)if(!(c.indexOf(i)>=0)){var u=r[i],$=u[0],g=$.exec(e);g?(!t||g.index<t.index)&&(t=g,l=u):c.push(i)}if(!t){n+=e;break}var $=l[0],s=l[1],f=t.index,g=t[0],o=e.replace($,s),_=(e=e.substring(f)).substring(g.length);e=_,n+=o.substring(0,o.length-_.length)}return n}function u(n){return function e(n,r,a){return({2:function(){for(var a in r)n=e(n,a,r[a]);return n},3:function(){return n.replace(RegExp(r,"g"),void 0)},0:function(){}})[arguments.length]()}(n,e)}return{minify:function e(n){var r,a,t,l,$,g,s,f,o;return c(),i(),n=u(n=o=(o=(o=n=(l=n=t=(t=(t=(t=n=(a=n=r=(r=(r=(r=(r=(r=(r=n=p(n)).replace(/(^\s*|\s*$)/gm,"")).replace(/\s*([\*$~^|]*=|[{};,>~]|!important\b)\s*/g,"$1")).replace(/([\[(:>\+])\s+/g,"$1")).replace(/\s+([\]\)>\+])/g,"$1")).replace(/\s+(:)(?![^\}]*\{)/g,"$1")).replace(/:(nth-child|nth-of-type|nth-last-child|nth-last-of-type)\(\s*([+-]?)\s*(.+?)\s*([+-]?)\s*(.*?)\s*\)/g,":$1($2$3$4$5)")).replace(/;}/g,"}")).replace(/([: ])#([0-9a-z])\2([0-9a-z])\3([0-9a-z])\4(?:([0-9a-z])\5)?(?=[; }])/ig,"$1#$2$3$4$5")).replace(/([: ])#([0-9a-z]{6})ff?(?=[; }])/ig,"$1#$2")).replace(/([: ])#([0-9a-z]{3})f?(?=[; }])/ig,"$1#$2"),s="(em|ex|%|px|cm|mm|in|pt|pc|ch|rem|vh|vw|vmin|vmax|vm)",f=RegExp(($="([:(, ])")+"(-?0*0(?:\\.0+)?)px"+(g="([ ,);}])"),"g"),l=l.replace(f,"$1$2$3"),f=RegExp($+"\\.0+"+s+"?"+g,"g"),l=l.replace(f,"$10$2$3"),f=RegExp($+"(-?[0-9]+\\.[0-9]+?)0+"+s+"?"+g,"g"),l=l.replace(f,"$1$2$3$4"),f=RegExp($+"(-?[0-9]+)\\.0+"+s+"?"+g,"g"),l=l.replace(f,"$1$2$3$4"),f=RegExp($+"(-?)0+([0-9]*\\.[0-9]+)"+s+"?"+g,"g"),l=l.replace(f,"$1$2$3$4$5"),f=RegExp($+"-?0+"+s+"?"+g,"g"),l=l.replace(f,"$10$2$3"))).replace(/^[^\{\};]+\{\s*\}/,"")).replace(/(\}|;)[^\{\};]+\{\s*\}/,"$1"))},unminify:function e(n){return c(),i(),n=u(n=(n=p(n)).split("	").join("    ").replace(/\s*{\s*/g," {\n    ").replace(/;\s*/g,";\n    ").replace(/,\s*/g,", ").replace(/[ ]*}\s*/g,"}\n").replace(/\}\s*(.+)/g,"}\n$1").replace(/\n    ([^:]+):\s*/g,"\n    $1: ").replace(/([A-z0-9\)])}/g,"$1;\n}"))}}}();
+					if(btfy) scriptcss = CSSFormatter.unminify(scriptcss); else scriptcss = CSSFormatter.minify(scriptcss);
+					return scriptcss;
+				}
+				function teternalcss(btfy){
+					var externalcssbox = document.getElementById("emailotpauthn_mdfdextrnalcss_ta");
+					var externalcsshdnbox = document.getElementById("hidden_mdfdextrnalcss");
+					externalcsshdnbox.innerHTML = bmeternalcss(externalcssbox.value,btfy);
+					externalcssbox.value = externalcsshdnbox.innerText;
 				}
 				function disableElems( elems, state ){
 					for(var i=0; i<elems.length; i++){
@@ -585,7 +663,7 @@
 						activedeactivesection('emailotpauthn_guestauthnticn','guestauthnticn_table');
 						activedeactivesection('emailotpauthn_emailsettings','emailsettings_table');
 						activedeactivesection('emailotpauthn_logination','logination_table');
-						if(<?php if(($isExtremeCopy == boolval(strcasecmp($lkeycopy, "Extreme"))) || (!$isExtremeCopy  && $isPrimeCopy == boolval(strcasecmp($lkeycopy, "Prime"))) || (!$isExtremeCopy  && !$isPrimeCopy && $isProCopy == boolval(strcasecmp($lkeycopy, "Pro")))) echo 1; else echo 0;?> == 1) {
+						if(<?php if(($isExtremeCopy == boolval(strcasecmp($lkeycopy, "Extreme") * strcasecmp($lkeycopy, "Addon+"))) || (!$isExtremeCopy  && $isPrimeCopy == boolval(strcasecmp($lkeycopy, "Prime"))) || (!$isExtremeCopy  && !$isPrimeCopy && $isProCopy == boolval(strcasecmp($lkeycopy, "Pro")))) echo 1; else echo 0;?> == 1) {
 							disablednote(4);
 						} else if(maintbl) {
 							if(! <?php echo esc_js($isactvfrmmail ? 'true' : 'false'); ?>) disablednote(1);
@@ -608,7 +686,7 @@
 				<tr>
 				<td style="vertical-align:top;"><table width="100%">
 					<tr valign="top">
-						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label></th><th style="text-align:right;"><?php if(! $isPrimeCopy) echo '<span style="color:#666666;font-size:100%">Choose what suits your needs as : Lite, Pro, Prime or P.A.(Powered by Addon)</span>'; ?></th>
+						<th><input type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_option('emailotpauthn_enable'),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label></th><th style="text-align:right;"><?php if(! $isExtremeCopy || $isLiteCopy) echo '<input type="checkbox" value="1" name="emailotpauthn_extremedemo" id="emailotpauthn_extremedemo" ' . checked(get_option('emailotpauthn_extremedemo'),1,false) . ' > <label for="emailotpauthn_extremedemo" style="color:#666666;">Activate Addon+Prime Service.</label><br/><label style="color:#0099bb;font-size:small;cursor:pointer;" onclick="disablednote(5);">What is Addon+Prime Service ?</label>'; ?></th>
 					</tr>
 					<tr valign="top">
 						<td style="position:relative;" colspan="2">
@@ -652,7 +730,10 @@
 									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label for="emailotpauthn_validfor">Valid for </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $validfor ); ?>" name="emailotpauthn_validfor" id="emailotpauthn_validfor" min="0" max="1440"/> Minutes<?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></pre></th><td width="60%">The amount of time, in minutes. After this period, the OTP will be expired. Put 0 for lifetime, max 1440 minutes.</td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;margin-bottom:20px;"><label for="emailotpauthn_cleanaftrdays">Wipe in </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $cleanaftrdays ); ?>" name="emailotpauthn_cleanaftrdays" id="emailotpauthn_cleanaftrdays" min="0" max="99"/> Days<?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></pre></th><td width="60%">The duration, in days. After this period, scrap left by Guest Users in the incomplete process of registration or verification will be wiped out from the database. Put 0 to deactivate, max 99 days.</td>
+									<th width="40%" style="padding-left:20px;"><input type="checkbox" value="1" name="emailotpauthn_generateotplog" id="emailotpauthn_generateotplog" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_generateotplog'),1); ?> /> <label for="emailotpauthn_generateotplog">Generate OTP Attempts Log</label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></th><td width="60%">Enable this option to generate the OTP attempts detiail and create the log to review.<br/>See the <a href="admin.php?page=log-email-otp-authenticator" target="_blank" style="text-decoration:none;color:#990000;">available Log</a>.</td>
+								</tr>
+								<tr valign="top">
+									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;margin-bottom:20px;"><label for="emailotpauthn_cleanaftrdays">Wipe in </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $cleanaftrdays ); ?>" name="emailotpauthn_cleanaftrdays" id="emailotpauthn_cleanaftrdays" min="0" max="99"/> Days<?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></pre></th><td width="60%">The duration, in days. After this period, log details and scrap left by Guest Users in the incomplete process of OTP verification will be wiped out from the database. Put 0 to deactivate, max 99 days.</td>
 								</tr>
 							</table></td></tr>
 							<tr class="tabcontent login"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
@@ -889,27 +970,30 @@
 							</table></td></tr>
 								<tr class="tabcontent integration"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;color:black;"><table class="paneltable">
 								<tr valign="top">
-									<td colspan="2"><h3>Create Menu</h3><ol><li>Go to <b>Appearance -> Menus</b></li><li>Click on <b>Custom Links</b></li><li>Put # in <b>URL</b> and any title in <b>Link Text</b></li><li>Click on <b>Add to Menu</b></li><li>Open the <b>Screen Option</b> available at the top</li><li>Tickout the <b>CSS Classes</b> option</li><li>Put the <b>emailotpauthn-popup</b> in your menu <b>CSS Classes</b> textbox</li><li>Click on <b>Save Menu</b> button, and DONE.</li></ol></td>
-								</tr>
-								<tr valign="top">
-									<td colspan="2"><h3>HTMLcode</h3><p><strong>emailotpauthn-popup</strong> using this class you can add OTP Authenticator popup on your website</p><br>Exmaple:<code>&lt;div class="emailotpauthn-popup"&gt;&lt;a href="javascript:"&gt;Login&lt;/a&gt;&lt;/div&gt;</code></td>
-								</tr>
-								<tr valign="top">
-									<td colspan="2"><h3>Shortcode</h3><strong>[email_otp_authn &nbsp;&nbsp;title="Authenticate with OTP"]</strong><p>Use this shortcode at anywhare required to display the popup link in your WordPress.</p></td>
-								</tr>
-								<tr valign="top">
-									<td colspan="2"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson;margin-bottom:25px;">
-									<label for="emailotpauthn_licensekey"><strong>License Key : </strong></label><input type="text" value="<?php echo esc_html( $licensekey ); ?>" name="emailotpauthn_licensekey" id="emailotpauthn_licensekey"  size="40"/> <?php echo '<strong style="color:'.  esc_html( $lkeycolor ) . ';" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;'.  esc_html( $lkeycopy ) . ' Version: ' . esc_html(EMAILOTPAUTHN_PLUGIN_VERSION) . '</strong>'; ?><strong> &nbsp;Active</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button id="srlkeyactbtn" type="button" class="button button-primary" style="background:#228822;border-color:#228822;letter-spacing:1px;font-weight:500;" onclick="document.getElementById('submit').click();">ACTIVATE</button><p>Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your entire website.</p>
+									<td colspan="2">
+									<article onclick="toggleoptiontbl(1);"><details><summary>Primary Options :</summary></details></article>
 									</td>
 								</tr>
+								<tr valign="top"><td colspan="2" style="padding-top:0px;padding-bottom:0px;padding-left:30px;"><table width="100%" style="display:none;" id="prmryoption_table">
+									<tr valign="top">
+										<td colspan="2" style="padding-top:0px;"><h3>Create Menu</h3><ol><li>Go to <b>Appearance -> Menus</b></li><li>Click on <b>Custom Links</b></li><li>Put # in <b>URL</b> and any title in <b>Link Text</b></li><li>Click on <b>Add to Menu</b></li><li>Open the <b>Screen Option</b> available at the top</li><li>Tickout the <b>CSS Classes</b> option</li><li>Put the <b>emailotpauthn-popup</b> in your menu <b>CSS Classes</b> textbox</li><li>Click on <b>Save Menu</b> button, and DONE.</li></ol></td>
+									</tr>
+									<tr valign="top">
+										<td colspan="2"><h3>HTMLcode</h3><p><strong>emailotpauthn-popup</strong> using this class you can add OTP Authenticator popup on your website</p><br>Exmaple:<code>&lt;div class="emailotpauthn-popup"&gt;&lt;a href="javascript:"&gt;Login&lt;/a&gt;&lt;/div&gt;</code></td>
+									</tr>
+									<tr valign="top">
+										<td colspan="2"><h3>Shortcode</h3><strong>[email_otp_authn &nbsp;&nbsp;title="Authenticate with OTP"]</strong><p>Use this shortcode at anywhare required to display the popup link in your WordPress.</p></td>
+									</tr>
+								</table></td></tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson;margin-bottom:0px;"></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;">
-									<h1><strong>Advance Options : <?php if(! $isPrimeCopy) echo '<sup style="font-size:small;color:crimson;">Prime</sup>'; ?></strong></h1> 
+									<article onclick="toggleoptiontbl(2);"><details><summary>Advance Options : <?php if(! $isPrimeCopy) echo '<sup style="font-size:small;color:crimson;">Prime</sup>'; ?></summary></details></article>
 									</td>
 								</tr>
+								<tr valign="top"><td colspan="2" style="padding-top:0px;padding-bottom:0px;padding-left:30px;"><table width="100%" style="display:none;" id="advncoption_table">
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;"><h3>Create Menu</h3><ol><li>Follow the above steps to create menu</li><li>Open the <b>Screen Option</b> available at the top</li><li>Tickout the <b>Data Attributes</b> option</li><li>Put the required attributes in your menu <b>Data Attributes</b> textbox <small>( with <b>data-</b> prefix and format as described there )</small></li><li>Click on <b>Save Menu</b> button, and DONE.</li></ol></td>
 								</tr>
@@ -956,10 +1040,26 @@
 									</ul>
 									</td>
 								</tr>
+								</table></td></tr>
+								<tr valign="top">
+									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson;margin-bottom:0px;"></td>
+								</tr>
+								<tr valign="top">
+									<td colspan="2" style="padding-top:0px;">
+									<article onclick="toggleoptiontbl(3);"><details><summary>Activation Options :</summary></details></article>
+									</td>
+								</tr>
+								<tr valign="top"><td colspan="2" style="padding-top:0px;padding-bottom:0px;padding-left:30px;"><table width="100%" style="display:none;" id="upgrdoption_table">
+								<tr valign="top">
+									<td colspan="2" style="padding-top:0px;">
+									<label for="emailotpauthn_licensekey"><strong>License Key : </strong></label><input type="text" value="<?php echo esc_html( $licensekey ); ?>" name="emailotpauthn_licensekey" id="emailotpauthn_licensekey"  size="40"/> <?php echo '<strong style="color:'.  esc_html( $lkeycolor ) . ';" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;'.  esc_html( $lkeycopy ) . ' Version: ' . esc_html(EMAILOTPAUTHN_PLUGIN_VERSION) . '</strong>'; ?><strong> &nbsp;Active</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button id="srlkeyactbtn" type="button" class="button button-primary" style="background:#228822;border-color:#228822;letter-spacing:1px;font-weight:500;" onclick="document.getElementById('submit').click();">ACTIVATE</button><p>Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your entire website.</p>
+									</td>
+								</tr>
+								</table><br/></td></tr>
 							</table></td></tr>
 							<tr class="tabcontent snippets"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<td colspan="2"><h3>JS Support Code</h3><p>/*<br/>
+									<td colspan="2"><article><details><summary>JS Support Code</summary><div style="margin-left:25px;"><p>/*<br/>
 									// <b>For Multilanguage:</b> You can change the Text or Language of the popup elements with this support code.<br/>
 									// Modify all <b>innerHTML</b> values in this JavaScript as per your requirement,<br/>
 									// And insert it in the required page in header or elsewhere through function.php<br/>
@@ -1002,17 +1102,15 @@
 									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_verify.Value = 'Verify OTP';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
 									​<div style="background-color:#FFEEAA;">​<span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
-									*/</p></td>
+									*/</p></div></details></article></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
+									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2"><h3>External Functions<?php if(! $isProCopy) echo '<sup style="font-size:small;color:red;"> Pro</sup>'; ?></h3><p>/*<br/>
-									// <b>Beware:</b> these external functions will not be running on a different thread.<br/>
-									// OTP authentication attempt will be finished after the completion of these functions.<br/><br/>
+									<td colspan="2" style="padding-top:0px;"><article><details><summary>External Functions<?php if(! $isProCopy) echo '<sup style="font-size:small;color:red;"> Pro</sup>'; ?></summary><div style="margin-left:25px;"><p>/*<br/>
 									// Use this function in client side javascript to operate the process after successful/failure OTP authentication attempt.<br/>
-									function <strong>emailotpauthn_external_js_function</strong> ( response_status, user_email ){<br/>
+									function <strong>emailotpauthn_external_js_function</strong> ( response_status, user_email, response_code, response_message ){<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;alert ( "Status-" + response_status + ": Email-" + user_email + ";" ); // <- Just to Test<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// Where the values of these variables are described as :<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 0 for failure attempt.<br/>
@@ -1020,11 +1118,14 @@
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 2 for member/guest verified.<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 3 for member logged in.<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 4 for guest registered.<br/>
-									&nbsp;&nbsp;&nbsp;&nbsp;// user_email = In case of failure the email will remain blank and in other case it will contain the email ID of the user.<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// user_email = The applied email ID.<br/><br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// If need to operate the internal process and messages, use response_code and response_message.<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// if ( response_code == 11 )<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// jQuery( ".otpestatus" ).html( 'OK. ' + response_message ); // <- Just to Test<br/><br/>
 									}<br/><br/>
 									// Use this <strong>add_action</strong> in your theme function.php file to hook any function with successful/failure OTP authentication attempt.<br/>
-									add_action( <strong>'emailotpauthn_external_php_function'</strong>, 'emailotpauthn_external_function', 10, 2 );<br/>
-									function emailotpauthn_external_function ( $respstatus, $useremail ) {<br/>
+									add_action( <strong>'emailotpauthn_external_php_function'</strong>, 'emailotpauthn_external_function', 10, 4 );<br/>
+									function emailotpauthn_external_function ( $respstatus, $useremail, $response_code, $response_message ) {<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;update_post_meta ( 2, "testinging_external_function", "Status-" . $respstatus . ": Email-" . $useremail . ";" ); // <- Just to Test<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// Where the values of these variables are described as :<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 0 for failure attempt.<br/>
@@ -1032,15 +1133,35 @@
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 2 for member/guest verified.<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 3 for member logged in.<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 4 for guest registered.<br/>
-									&nbsp;&nbsp;&nbsp;&nbsp;// $useremail = In case of failure the email will remain blank and in other case it will contain the email ID of the user.<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// $useremail = The applied email ID.<br/><br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// If need to operate the internal process and messages, use $response_code and $response_message.<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// if ( $response_code == 11 )<br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// update_post_meta ( 3, "testinging_external_function", "Response Message-" . $response_message . ";" ); // <- Just to Test<br/><br/>
+
 									}<br/>
-									*/</p></td>
+									*/</p></div></details></article></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
+									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2"><h3>Addon Support Code <sup style="font-size:small;color:#770044;"> P. A.*</sup></h3><p>/*<br/>
+									<td colspan="2" style="padding-top:0px;">
+									<article onclick="toggleoptiontbl(4);"><details><summary>External CSS Script <?php if(! $isPrimeCopy) echo '<sup style="font-size:small;color:crimson;">Prime</sup>'; ?></summary></details></article>
+									</td>
+								</tr>
+								<tr valign="top"><td colspan="2" style="padding-top:0px;padding-bottom:0px;padding-left:30px;"><table width="100%" style="display:none;" id="externalcss_table">
+									<tr valign="top">
+										<th width="40%" style="padding-top:0px;padding-bottom:0px;"><input type="checkbox" value="1" name="emailotpauthn_useexternalcss" id="emailotpauthn_useexternalcss" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_useexternalcss'),1); ?> > <label for="emailotpauthn_useexternalcss">Use This External CSS Script</label></th><td width="60%" style="padding-top:0px;padding-bottom:0px;">Enable this option to replace the internal CSS script with the external CSS script available below.<br/><b onclick="putinternalcss()" style="color:blue;cursor:pointer;">Click here</b> to view the internal CSS script here or carefully replace your CSS script below.</td>
+									</tr>
+									<tr valign="top">
+										<th colspan="2"><label for="emailotpauthn_mdfdextrnalcss_ta" style="vertical-align:top;float:left;display:inline-block;">External CSS</label><label style="vertical-align:top;float:right;display:inline-block;"><b onclick="teternalcss(true)" style="color:blue;cursor:pointer;">Beautify</b> to edit and <b onclick="teternalcss(false)" style="color:blue;cursor:pointer;">Minify</b> to save.</label><br/><textarea rows="12" style="width:100%" id="emailotpauthn_mdfdextrnalcss_ta" wrap="on" style="vertical-align:top;overflow-x: scroll; overflow-y: scroll;"/><?php echo esc_html( $mdfdextrnalcss ); ?></textarea><div style="display:none;" id="hidden_mdfdextrnalcss"></div><textarea wrap="off" name="emailotpauthn_dfltextrnalcss" id="emailotpauthn_dfltextrnalcss" style="display:none;"/><?php echo esc_html( $dfltextrnalcss ); ?></textarea><textarea wrap="off" name="emailotpauthn_mdfdextrnalcss" id="emailotpauthn_mdfdextrnalcss" style="display:none;"/><?php echo esc_html( $mdfdextrnalcss ); ?></textarea></th>
+									</tr>
+								</table></td></tr>
+								<tr valign="top">
+									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
+								</tr>
+								<tr valign="top">
+									<td colspan="2" style="padding-top:0px;"><article><details><summary>Addon Support Code <sup style="font-size:small;color:#770044;"> P. A.*</sup></summary><div style="margin-left:25px;"><p>/*<br/>
 									// Use this <strong>php code</strong> in your related page or theme function.php file to operate any further operation.<br/>// You can attach the Token parameters with the links not available in the page but used in any script.<br/>
 									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">$eotpaTokenId = isset( $_GET[ 'eotpatid' ] ) ? $_GET[ 'eotpatid' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Get the 'eotpatid' parameter from URL.</span></div>
 									<span style="display:inline-block;float:left;">$eotpaTokenKey = isset( $_GET[ 'eotpatkey' ] ) ? $_GET[ 'eotpatkey' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Get the 'eotpatkey' parameter from URL.</span>
@@ -1053,7 +1174,7 @@
 									<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;$urlTokenParams = "eotpatid=" . $eotpaTokenId . "&eotpatkey=" . $eotpaTokenKey . "&eotpatuser=" . $eotpaTokenUser;</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
 									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// Create URL parameter string with tokens to attach with required links.</span></div>
-									*/</p></td>
+									*/</p></div></details></article><br/></td>
 								</tr>
 							</table></td></tr>
 						</table></td>
@@ -1065,11 +1186,14 @@
 					</tr>
 				</table>
 				<hr>
-				<?php if($isProCopy) {  ?>
+				<?php if(!$isLiteCopy) {  ?>
 				<h4 style="color:#000066;">This plugin and license key is valid for lifetime for one domain at a time only.<br>However you can use this plugin and license key in another domain for three months at no cost.</h4>
 				<?php } ?>
 				<h4 style="color:red;">Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.</h4>
 				<hr>
+				<?php if(!(!$isLiteCopy && $isExtremeCopy)) {  ?>
+				<h4 style="color:#2271b1;">Participate in plugin improvement: <a href="mailto:Mr.Chandan.Shrivastava@gmail.com" target="_blank" style="text-decoration:none;color:blue;">Send an email</a> about a bug or rectification and get a free license upgrade.</h4>
+				<?php } ?>
 				<br/><br/>
 				<a href="https://youtu.be/VTjyVxFpZDw" target="_blank" style="text-decoration:none;">See the plugin intro video</a>.
 				<?php if( empty($UpgradeStr) ) { ?>

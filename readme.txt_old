@@ -1,0 +1,325 @@
+=== Email OTP Authenticator ===
+Contributors: ilvchandan
+Tags: OTP, Email, Login, Registration, Verification
+Requires at least: 5.6
+Tested up to: 6.7
+Stable tag: 4.7.5
+Requires PHP: 7.3
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
+
+== Description ==
+
+Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique. (with multilingual support)
+
+**F E A T U R E S :**
+
+**Features For Registered Users :**
+* Login with OTP.
+* Verify email to grant anything. (even without Login)
+* Verify and redirect users. (even without Login)
+* Lock any page/URL for verified users. (even without Login)
+* Re-verify the Logged-in users to grant anything.
+* Auto Log-out after wrong OTP attempts.
+
+**Features For Visitors :**
+* Register with email only.
+* Verify email to grant anything. (even without registration)
+* Verify and redirect visitors. (even without registration)
+* Lock any page/URL for verified visitors. (even without registration)
+
+**Features For All :**
+* Set the OTP expiry time.
+* Set the OTP sending Limit.
+* Set wrong attempts Limit.
+* Block unwanted email addresses.
+* Block unwanted email providers.
+* Allow specific email providers.
+
+**Operational Features :**
+* Manage popup template.
+* Customize email to send OTP.
+* Supportcode to change the language.
+* Create Menus, Links or Buttons for popup.
+* Operate through Menu editor, Shortcode or HTMLcode.
+* Customize with our external functions and support code.
+* Zero dependency on other APIs as Google/Facebook etc.
+* Provide EASY and SECURE Login/Register/Verification features.
+
+**Additional Features :**
+* Provide subscriber/member's facilities to your visitors even without an account on your website.
+* Provide subscriber/member's facilities to your registered users even without login into your website.
+* Lock account anywhere with our OTP verification feature without session expiration or auto logout.
+* Protect sensitive/important records even for your Logged-in users with re-verification feature.
+* Provide two layers of security to your users with additional protection, verification and/or approval.
+
+**NOTE :** Some demo features in the plugin are marked with their license name.
+
+**Compatible With :**
+* WooCommerce
+* Ultimate Member
+* Paid Memberships Pro
+* MemberPress
+* WP User Manager
+* Buddypress
+* ARMember
+* Youzify
+* Forminator
+* Login/Signup Popup
+* N-Media WP Member Registration
+* Paid Member Subscriptions
+* Pie Register – Basic
+* Profile Builder
+* ProfileGrid
+* ProfilePress
+* RegistrationMagic
+* User Meta Lite
+* User Registration
+* And Many More . . .
+
+Send OTP through email to Login/Register/Verify the users and visitors without any password. This is very fast, user friendly and more secure technique. Optimize your WordPress website with this new and advance feature.
+
+**Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.**
+
+[See the plugin intro video v:2.6.8](https://youtu.be/VTjyVxFpZDw)
+
+[youtube http://www.youtube.com/watch?v=VTjyVxFpZDw]
+
+
+ 
+Please don't forget to leave your valuable feedback and suggestions to make our plugin much better compare to other plugin. **Share your feedback to plugin [author](mailto:Mr.Chandan.Shrivastava@gmail.com)**
+
+== Frequently Asked Questions ==
+
+#Can I use inline form instead of popup?
+
+ * Not yet, but I am working on this feature to avail in the nearest version.
+
+#Can I login into WordPress admin using OTP?
+
+ * Yes, you can login into WordPress admin by OTP(One Time Password).
+
+#Can I add login popup window on my website menu?
+
+ * Yes, you can add login popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login link.
+
+#Can I add verification popup window on my website menu or anywhere?
+
+ * Yes, you can add login/verification popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login/verification link.
+
+#Can I process the authenticator response after failed/success verification?
+
+ * Yes, you can process login/verification popup response through jquery/javascript/php code at any where in your website.
+
+#Can A guest user register or verify his email?
+
+ * Yes, this facility add in the plugin version 4.2.1 or above.
+
+== Screenshots ==
+
+01. Email Popup
+02. OTP Popup A
+03. OTP Popup B
+04. Settings
+05. General Settings
+06. Login Settings
+07. Verify User Settings
+08. Register Settings
+09. Verify Guest Settings
+10. Email Settings
+11. Integration Details
+
+== Installation ==
+
+Installing the plugin:
+
+1.  Unzip the plugin's directory into `wp-content/plugins`.
+2.  Activate the plugin through the 'Plugins' menu in WordPress.
+3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
+
+== Changelog ==
+
+= 4.7.5 =
+* Published on: 07-November-2024
+* Fixed: Activate/Deactivate sender email notification.
+* Added: Generate username while new user registration.
+* Added: Support code to change the UI content/language.
+* Improved: Instruction message to use the key to upgrade.
+
+= 4.7.3 =
+* Published on: 04-November-2024
+* Fixed: Bug fixed for sending the Registration email.
+
+= 4.7.2 =
+* Published on: 19-October-2024
+* Fixed: Sender email address validation error fixed.
+
+= 4.7.1 =
+* Published on: 11-October-2024
+* Added: Instructional messages for settings.
+* Added: From email id setup to send OTP mails.
+* Added: From email id validate/invalidate feature.
+* Fixed: Update and error notification from self hosted server.
+
+= 4.6.6 =
+* Published on: 05-October-2024
+* Added: Help notes in Settings page.
+* Added: Warning message on wrong installation.
+* Improved: Notification about extra use of the plugin.
+
+= 4.6.3 =
+* Published on: 24-September-2024
+* Fixed: User verification without login.
+* Fixed: Guest verification without registration.
+* Added: Redirection after verification.
+* Added: Redirected URL Lock with token key.
+* Added: Token key validation and validity period.
+* Added: Divert URL with invalid/expired token key.
+* Improved: Multiple popup with different actions on a page.
+* Improved: Panel activation/deactivation features.
+* Improved: Token key security and features.
+* Upgraded: Update feature with hosting server.
+
+= 4.5.2 =
+* Published on: 19-August-2024
+* Modified: Settings and enryption process.
+* Improved: Update feature with hosting server.
+
+= 4.2.5 =
+* Published on: 12-August-2024
+* Fixed: Some text in captions and details.
+* Fixed: Update bugs with hosting server.
+* Improved: Addon related facilities.
+
+= 4.2.1 =
+* Published on: 05-August-2024
+* New Features:
+* Registration with Email and OTP only.
+* Email verification of guest users without registration.
+* Verification of registered users without login.
+* Custom body color option for popup box.
+* Re-verification of email for logged in users.
+* Option to block specific email addresses.
+* New email features with blocked and allowed email provider domains.
+
+* Optimizations:
+* Encrypted OTP for server side security.
+* Minimal processing to optimize performance.
+* Cleaner for garbage left in incomplete process.
+* Option to switch the preferred version between previous or latest.
+
+* Modifications:
+* New popup box design and theme.
+* External functions with more features.
+* Settings have been organized into tabs.
+
+= 2.8.7 =
+* Published on: 10-May-2024
+* Modified: Plugin auto upgradation system is modified.
+
+= 2.8.6 =
+* Improved: Plugin auto upgradation system is improved.
+
+= 2.8.4 =
+* Included: Self hosted plugin server included.
+
+= 2.8.2 =
+* Fixed: Damaged css is re-rectified.
+* Fixed: Jquery file is included.
+
+= 2.7.8 =
+* Fixed: Damaged css is rectified.
+* Fixed: Pop-up code is rectified.
+* Modified: Pop-up timing is modified.
+
+= 2.7.6 =
+* Added: Help desk for rating request is added.
+* Fixed: All unnecessary admin notices are removed from settings page.
+
+= 2.7.4 =
+* Fixed: The verification title issue in a pop up is rectified.
+
+= 2.7.3 =
+* Modified: Plugin extensions are modified.
+
+= 2.6.8 =
+* Fixed: Extra whitespace problem with UPDRAFT backup.
+
+= 2.6.4 =
+* Fixed: Inbuilt js script to display the popups.
+* Fixed: Login/verify popups title rectified.
+
+= 2.4.6 =
+* Fixed: WP email and SMTP setup.
+* Improved: Wording of some insturctions in plugin setup is improved.
+
+= 2.4.2 =
+* Released on: 02-July-2023
+* Initial Release.
+
+== Upgrade Notice ==
+
+= 4.7.5 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 4.7.3 =
+Important bug fixed in this version. Upgrade immediately.
+
+= 4.7.2 =
+Important bug fixed in this version. Upgrade immediately.
+
+= 4.7.1 =
+Major modification made in this version. Upgrade immediately.
+
+= 4.6.6 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 4.6.3 =
+Major modification made in this version. Upgrade immediately.
+
+= 4.5.2 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 4.2.5 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 4.2.1 =
+Great modification made in this version. Upgrade immediately.
+
+= 2.8.7 =
+Major modification made in this version. Upgrade immediately.
+
+= 2.8.6 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 2.8.4 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 2.8.2 =
+Major fixes and upgrades made in this version. Upgrade immediately.
+
+= 2.7.8 =
+Major fixes and upgrades made in this version. Upgrade immediately.
+
+= 2.7.6 =
+Nominal fixes/upgrades and changes made in this version. Upgrade if required.
+
+= 2.7.4 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 2.7.3 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 2.6.8 =
+Nominal rectifications made in this version. Upgrade if required.
+
+= 2.6.4 =
+Extensive Fixings and upgrades made in this version. Upgrade immediately.
+
+= 2.4.6 =
+Nominal rectifications made in this version. Upgrade if required.
+
+= 2.4.2 =
+Initial release.

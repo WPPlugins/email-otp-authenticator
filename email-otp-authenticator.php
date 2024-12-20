@@ -3,8 +3,8 @@
  * Plugin Name: Email OTP Authenticator
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
- * Description: Either email an OTP to Login, Register OR Serve prime facilities to users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
- * Version: 5.0.1
+ * Description: An OTP allows your users to Login, Register OR able to use prime features WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
+ * Version: 5.1.1
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -16,6 +16,7 @@
  * @package email-otp-authenticator
  */
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+$classfile = 'emailotpauthn-class.php';
 if( !class_exists( 'emailotpauthn' ) ) {
 	
     class emailotpauthn   {
@@ -32,7 +33,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			add_filter("manage_nav-menus_columns", array(&$this, "emailotpauthn_screen_options"), 20);
 			add_action('wp_nav_menu_item_custom_fields', array(&$this, 'emailotpauthn_add_fields_to_menu_item'), 10, 4 );
 			add_action('wp_update_nav_menu_item', array(&$this, 'emailotpauthn_save_custom_fields'), 10, 3 );
-			add_filter('nav_menu_link_attributes', array(&$this, 'emailotpauthn_add_data_attribute_to_menu_items'), 10, 4 );
+			add_filter('nav_menu_link_attributes', array(&$this, 'emailotpauthn_add_data_attribute_to_menu_items'), 10, 3 );
 			
 			add_action('admin_init', array(&$this, 'emailotpauthn_admin_init'));
 			add_action('admin_menu', array(&$this, 'emailotpauthn_add_menu'));
@@ -94,7 +95,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				update_post_meta( $menu_item_db_id, '_menu_item_data_attribute', $data_attribute_value );
 			}
 		}
-		function emailotpauthn_add_data_attribute_to_menu_items( $atts, $item, $args, $depth ) {
+		function emailotpauthn_add_data_attribute_to_menu_items( $atts, $item, $args = null ) {
 			$custom_data_attribute = get_post_meta( $item->ID, '_menu_item_data_attribute', true );
 			if ( ! empty( $custom_data_attribute ) ) {
 				parse_str( $custom_data_attribute, $custom_atts );
@@ -144,6 +145,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			include(sprintf("%s/lib/copytype.php", dirname(__FILE__)));
             // if($isProCopy) add_filter('site_transient_update_plugins', function ($value) { unset($value->response[ plugin_basename(__FILE__) ]);return $value; });
 			register_setting('emailotpauthn', 'emailotpauthn_enable');
+			register_setting('emailotpauthn', 'emailotpauthn_extremedemo');
 			register_setting('emailotpauthn', 'emailotpauthn_hedrxtcolor');
 			register_setting('emailotpauthn', 'emailotpauthn_headercolor');
 			register_setting('emailotpauthn', 'emailotpauthn_inptxtcolor');
@@ -181,6 +183,8 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			}
 
 			if($isPrimeCopy) {
+				register_setting('emailotpauthn', 'emailotpauthn_generateotplog'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_otplogedpostid'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_rgstrauthnticn'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_regtrdusername'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_rgstrdefltrole'); //Prime
@@ -211,6 +215,9 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				register_setting('emailotpauthn', 'emailotpauthn_excldlogdinmbr'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrgst'); //Prime
 				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrmbr'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_useexternalcss'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_dfltextrnalcss'); //Prime
+				register_setting('emailotpauthn', 'emailotpauthn_mdfdextrnalcss'); //Prime
 			}
 
 			register_setting('emailotpauthn', 'emailotpauthn_message');
@@ -223,10 +230,12 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			add_options_page('Email OTP Authn Settings', 'Email OTP Authn', 'manage_options', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'));
 			//add_menu_page('Upgrage Email OTP Authn', 'Upgrage', 'administrator','upgrade-email-otp-authenticator', array(&$this, 'upgrade_email_otp_authn'));
 			//remove_menu_page('upgrade-email-otp-authenticator');
-			// Register the switch page with a slug.
+			// Register the pages with a slug.
 			add_menu_page('Switch Email OTP Authenticator', 'Switch', 'administrator','switch-email-otp-authenticator', array(&$this, 'switch_email_otp_authn'));
-			// Remove the menu after slug registration.
+			add_menu_page('Log Email OTP Authenticator', 'LogBook', 'administrator','log-email-otp-authenticator', array(&$this, 'log_email_otp_authn'));
+			// Remove the menus after slug registration.
 			remove_menu_page('switch-email-otp-authenticator');
+			remove_menu_page('log-email-otp-authenticator');
 		} // END public function add_menu()
 
 		/**
@@ -243,6 +252,21 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			include(sprintf("%s/switch.php", dirname(__FILE__)));
 			//http://localhost/wp/wp-admin/admin.php?page=switch-email-otp-authenticator
 		} // END public function switch_email_otp_authn()
+
+		/**
+		 * Menu Callback
+		 */     
+		public function log_email_otp_authn()
+		{
+			if(!current_user_can('manage_options'))
+			{
+				wp_die(__('You do not have sufficient permissions to access this page.'));
+			}
+
+			// Render the LogBook template
+			include(sprintf("%s/lib/logbook.php", dirname(__FILE__)));
+			//http://localhost/wp/wp-admin/admin.php?page=switch-email-otp-authenticator
+		} // END public function log_email_otp_authn()
 
 		/**
 		 * Menu Callback
@@ -362,8 +386,32 @@ if( !class_exists( 'emailotpauthn' ) ) {
 
 if(class_exists('emailotpauthn'))
 {
+	$extremedemo = get_option('emailotpauthn_extremedemo') ? get_option('emailotpauthn_extremedemo') : 0;
+	$copytype_pre = sprintf("%s/lib/copytype_pre.php", dirname(__FILE__));
+	if($extremedemo){
+		$classfile = 'emailotpauthn-class-extreme_demo.php';
+		$classfilepath = sprintf("%s/lib/%s", dirname(__FILE__), $classfile);
+		if(!file_exists($classfilepath)){
+			$Classfilecontent = file_get_contents("https://eotpa.cs7.in/api_server/emailotpauthn-class-extreme_demo.txt");
+			$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
+			if(empty($Classfilecontent)) {
+				$classfile = 'emailotpauthn-class.php';
+				$extremedemo = 0;
+				update_option("emailotpauthn_extremedemo", $extremedemo);
+			} else {
+				$classfilepath = sprintf("%s/lib/copytype.php", dirname(__FILE__));
+				if(!file_exists($copytype_pre)) rename($classfilepath,$copytype_pre);
+				$Classfilecontent = chr(60) . chr(63) . "php" . PHP_EOL . "/* You cannot make this plugin copy as PRO/PRIME/EXTREME by modifying the value of these variables. */" . PHP_EOL . chr(36) . "isProCopy = true;" . PHP_EOL . chr(36) . "isPrimeCopy = true;" . PHP_EOL . chr(63) . chr(62);
+				$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
+			}
+		}
+	} elseif(file_exists($copytype_pre)) {
+		$classfilepath = sprintf("%s/lib/copytype.php", dirname(__FILE__));
+		if(file_exists($classfilepath)) unlink($classfilepath);
+		rename($copytype_pre,$classfilepath);
+	}
     // instantiate the plugin class
     $emailotpauthntemplate = new emailotpauthn();
 }
 // Render the hooks functions
-include(sprintf("%s/lib/emailotpauthn-class.php", dirname(__FILE__)));
+include(sprintf("%s/lib/%s", dirname(__FILE__), $classfile));

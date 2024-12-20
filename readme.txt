@@ -3,20 +3,18 @@ Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Requires at least: 5.6
 Tested up to: 6.7
-Stable tag: 5.0.1
+Stable tag: 5.1.1
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Either email an OTP to Login, Register OR Serve prime facilities to users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
+An OTP allows your users to Login, Register OR able to use prime features WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
 
 == Description ==
 
 Use this plugin to send Email with an OTP to Login or Register. You can also Verify users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMOOTH and SECURED.
 
 Perfect for WooComerce, E-commerce and many online facilities. Capable to serve user management features alone and also Compatible with many user management plugins. This plugin will put your website on the right side of high traffic road. Check out the features, screenshots, and videos below to know the technology and details behind it.
-
-[ some premium features have been included in this plugin for demonstration ]
 
 **F E A T U R E S :**
 
@@ -45,8 +43,10 @@ Perfect for WooComerce, E-commerce and many online facilities. Capable to serve 
 
 **Operational Features :**
 * Manage popup template.
+* Manage complete form css.
 * Customize email to send OTP.
 * Supportcode to change the language.
+* Generate OTP attempts log for review.
 * Create Menus, Links or Buttons for popup.
 * Operate through Menu editor, Shortcode or HTMLcode.
 * Customize with our external functions and support code.
@@ -77,6 +77,7 @@ Perfect for WooComerce, E-commerce and many online facilities. Capable to serve 
 * Profile Builder
 * ProfileGrid
 * ProfilePress
+* Forminator form
 * RegistrationMagic
 * User Meta Lite
 * User Registration
@@ -101,10 +102,6 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 
  * Not yet, but I am working on this feature to avail in the nearest version.
 
-#Can I use SMS, Text or WhatsApp message instead of Email?
-
- * Not yet, but I am working on this feature to avail in the nearest version.
-
 #Can I login into WordPress admin using OTP?
 
  * Yes, you can login into WordPress admin by OTP(One Time Password).
@@ -113,6 +110,14 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 
  * Yes, you can add login popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login link.
 
+#Can A guest user able to register or verify his email?
+
+ * Yes, this facility add in the plugin version 4.2.1 or above.
+
+#Can I use SMS, Text or WhatsApp message instead of Email?
+
+ * Not yet, but I am working on this feature to avail in the nearest version.
+
 #Can I add verification popup window on my website menu or anywhere?
 
  * Yes, you can add login/verification popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login/verification link.
@@ -120,10 +125,6 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 #Can I process the authenticator response after failed/success verification?
 
  * Yes, you can process login/verification popup response through jquery/javascript/php code at any where in your website.
-
-#Can A guest user register or verify his email?
-
- * Yes, this facility add in the plugin version 4.2.1 or above.
 
 == Screenshots ==
 
@@ -150,6 +151,19 @@ Installing the plugin:
 
 == Changelog ==
 
+= 5.1.1 =
+* Published on: 20-December-2024
+* Fixed: Bugs fixed in the back support system upgrade.
+* Fixed: Bugs fixed for status codes in Lite version.
+* Fixed: A bug fixed in emailotpauthn_nav_menu_link operation.
+* Added: Addon+Prime features added to Lite version.
+* Added: Addon+Prime API files created to serve in Lite version.
+* Added: OTP attempts log and log file added to review.
+* Added: External CSS script added to manage the complete CSS.
+* Added: An offer added to participate in plugin improvements.
+* Improved: External functions are extended to operate the response messages.
+* Improved: Settings page revised and rearranged for better look.
+* Modified: Modified the response code in the lite version.
 
 = 5.0.1 =
 * Published on: 22-November-2024
@@ -292,6 +306,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.1.1 =
+Major modifications made in this version. You can upgrade if required.
 
 = 5.0.1 =
 Major modifications made in this version. You can upgrade if required.
