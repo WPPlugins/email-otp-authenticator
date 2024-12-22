@@ -491,9 +491,19 @@ details > p {
 						}
 					}
 				}
-				function selectanyone(chkbox){
-					var blockchk = document.getElementById('emailotpauthn_isblockemails');
-					var allowchk = document.getElementById('emailotpauthn_isallowemails');
+				function selectanyone(chkbox,iscss=0){
+					var blockchk = null;
+					var allowchk = null;
+					var anycheck = null;
+					if(iscss==0){
+						blockchk = document.getElementById('emailotpauthn_isblockemails');
+						allowchk = document.getElementById('emailotpauthn_isallowemails');
+					} else {
+						blockchk = document.getElementById('emailotpauthn_addexternalcss');
+						allowchk = document.getElementById('emailotpauthn_useexternalcss');
+						anycheck = document.getElementById('emailotpauthn_is_externalcss');
+						if(blockchk.checked || allowchk.checked) anycheck.Value = 1; else anycheck.Value = 0;
+					}
 					if(chkbox==0 && blockchk.checked){
 						allowchk.checked = ! blockchk.checked;
 					} else if(chkbox==1 && allowchk.checked) {
@@ -1149,14 +1159,17 @@ details > p {
 									<article onclick="toggleoptiontbl(4);"><details><summary>External CSS Script <?php if(! $isPrimeCopy) echo '<sup style="font-size:small;color:crimson;">Prime</sup>'; ?></summary></details></article>
 									</td>
 								</tr>
-								<tr valign="top"><td colspan="2" style="padding-top:0px;padding-bottom:0px;padding-left:30px;"><table width="100%" style="display:none;" id="externalcss_table">
+								<tr valign="top"><td colspan="2" style="padding-top:0px;padding-bottom:0px;padding-left:30px;"><table width="100%" style="display:none;" id="externalcss_table"><tbody style="display:table;width:100%">
 									<tr valign="top">
-										<th width="40%" style="padding-top:0px;padding-bottom:0px;"><input type="checkbox" value="1" name="emailotpauthn_useexternalcss" id="emailotpauthn_useexternalcss" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_useexternalcss'),1); ?> > <label for="emailotpauthn_useexternalcss">Use This External CSS Script</label></th><td width="60%" style="padding-top:0px;padding-bottom:0px;">Enable this option to replace the internal CSS script with the external CSS script available below.<br/><b onclick="putinternalcss()" style="color:blue;cursor:pointer;">Click here</b> to view the internal CSS script here or carefully replace your CSS script below.</td>
+										<th width="40%" style="padding-top:0px;"><input type="checkbox" value="1" onchange="selectanyone(0,1)" name="emailotpauthn_addexternalcss" id="emailotpauthn_addexternalcss" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_addexternalcss'),1); ?> > <label for="emailotpauthn_addexternalcss">Append External CSS Script</label></th><td width="60%" style="padding-top:0px;">Enable this option to append this external CSS script with the internal CSS script.</td>
 									</tr>
 									<tr valign="top">
-										<th colspan="2"><label for="emailotpauthn_mdfdextrnalcss_ta" style="vertical-align:top;float:left;display:inline-block;">External CSS</label><label style="vertical-align:top;float:right;display:inline-block;"><b onclick="teternalcss(true)" style="color:blue;cursor:pointer;">Beautify</b> to edit and <b onclick="teternalcss(false)" style="color:blue;cursor:pointer;">Minify</b> to save.</label><br/><textarea rows="12" style="width:100%" id="emailotpauthn_mdfdextrnalcss_ta" wrap="on" style="vertical-align:top;overflow-x: scroll; overflow-y: scroll;"/><?php echo esc_html( $mdfdextrnalcss ); ?></textarea><div style="display:none;" id="hidden_mdfdextrnalcss"></div><textarea wrap="off" name="emailotpauthn_dfltextrnalcss" id="emailotpauthn_dfltextrnalcss" style="display:none;"/><?php echo esc_html( $dfltextrnalcss ); ?></textarea><textarea wrap="off" name="emailotpauthn_mdfdextrnalcss" id="emailotpauthn_mdfdextrnalcss" style="display:none;"/><?php echo esc_html( $mdfdextrnalcss ); ?></textarea></th>
+										<th width="40%" style="padding-top:0px;"><input type="checkbox" value="1" onchange="selectanyone(1,1)" name="emailotpauthn_useexternalcss" id="emailotpauthn_useexternalcss" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_useexternalcss'),1); ?> > <label for="emailotpauthn_useexternalcss">Replace Internal CSS Script</label></th><td width="60%" style="padding-top:0px;">Enable this option to replace the internal CSS script with this external CSS script.</td>
 									</tr>
-								</table></td></tr>
+									<tr valign="top">
+										<td colspan="2" style="padding-top:0px;"><input type="hidden" value="1" name="emailotpauthn_is_externalcss" id="emailotpauthn_is_externalcss" <?php checked(( ! $isPrimeCopy ) ? 0 : get_option('emailotpauthn_is_externalcss'),1); ?> ><label for="emailotpauthn_mdfdextrnalcss_ta" style="vertical-align:top;width:40%;display:inline-block;font-weight:bold;">External CSS</label><span style="vertical-align:top;width:60%;display:inline-block;"><b onclick="putinternalcss()" style="margin-left:10px;color:blue;cursor:pointer;">Click here</b> to view the internal CSS script here. Always <b onclick="teternalcss(true)" style="color:blue;cursor:pointer;">Beautify</b> to edit and <b onclick="teternalcss(false)" style="color:blue;cursor:pointer;">Minify</b> to save.</span><br/><textarea rows="12" style="width:100%" id="emailotpauthn_mdfdextrnalcss_ta" wrap="on" style="vertical-align:top;overflow-x: scroll; overflow-y: scroll;"/><?php echo esc_html( $mdfdextrnalcss ); ?></textarea><div style="display:none;" id="hidden_mdfdextrnalcss"></div><textarea wrap="off" name="emailotpauthn_dfltextrnalcss" id="emailotpauthn_dfltextrnalcss" style="display:none;"/><?php echo esc_html( $dfltextrnalcss ); ?></textarea><textarea wrap="off" name="emailotpauthn_mdfdextrnalcss" id="emailotpauthn_mdfdextrnalcss" style="display:none;"/><?php echo esc_html( $mdfdextrnalcss ); ?></textarea></td>
+									</tr>
+								</tbody></table></td></tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
 								</tr>

@@ -3,7 +3,7 @@ Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Requires at least: 5.6
 Tested up to: 6.7
-Stable tag: 5.1.1
+Stable tag: 5.1.2
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -77,7 +77,6 @@ Perfect for WooComerce, E-commerce and many online facilities. Capable to serve 
 * Profile Builder
 * ProfileGrid
 * ProfilePress
-* Forminator form
 * RegistrationMagic
 * User Meta Lite
 * User Registration
@@ -150,6 +149,12 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 5.1.2 =
+* Published on: 22-December-2024
+* Added: Append option added in External CSS.
+* Improved: CSS improved for terms of use and remember email options.
+* Improved: Use external CSS option text and explanation are improved.
 
 = 5.1.1 =
 * Published on: 20-December-2024
@@ -306,6 +311,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.1.2 =
+Nominal modifications made in this version. Upgrade if required.
 
 = 5.1.1 =
 Major modifications made in this version. You can upgrade if required.
