@@ -4,7 +4,7 @@
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: An OTP allows your users to Login, Register OR able to use prime features WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
- * Version: 5.1.2
+ * Version: 5.2.0
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -42,7 +42,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
         } // END public function __construct
 		/**
 		 * hook to add link under adminmenu bar
-		 */		
+		 */
 		public function toolbar_link_to_emailotpauthn( $wp_admin_bar ) {
 			
 			$user = wp_get_current_user();
@@ -116,7 +116,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				unset($wp_filter['admin_notices']);
 			}
 			$websiteurl = get_site_url();
-			$licensekey = get_option('emailotpauthn_licensekey') ? get_option('emailotpauthn_licensekey') : "Not_Required";
+			$licensekey = get_option('emailotpauthn_licensekey',"Not_Required");
 			$plugin_data = get_plugin_data( __FILE__ );
 			define('EMAILOTPAUTHN_PLUGIN_DIR', dirname(__FILE__));
 			define('EMAILOTPAUTHN_PLUGIN_NAME', $plugin_data['Name']);
@@ -164,6 +164,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			register_setting('emailotpauthn', 'emailotpauthn_sendfromemail');
 			register_setting('emailotpauthn', 'emailotpauthn_sendfromcmail');
 			register_setting('emailotpauthn', 'emailotpauthn_emailsettings');
+			register_setting('emailotpauthn', 'emailotpauthn_isaddonfilplcd');
 
 			if($isProCopy) {
 				register_setting('emailotpauthn', 'emailotpauthn_firelimit'); //Pro
@@ -385,33 +386,70 @@ if( !class_exists( 'emailotpauthn' ) ) {
 		//*/ //Rating-Request
     } // END class wp_optimize_site
 } // END if(!class_exists('emailotpauthn'))
-
-if(class_exists('emailotpauthn'))
-{
-	$extremedemo = get_option('emailotpauthn_extremedemo') ? get_option('emailotpauthn_extremedemo') : 0;
-	$copytype_pre = sprintf("%s/lib/copytype_pre.php", dirname(__FILE__));
+function emailotpauthn_extremedemo_setup($getclassfile){
+	$setclassfile = $getclassfile;
+	$classdirnem = dirname(__FILE__);
+	$extremedemo = get_option('emailotpauthn_extremedemo',0);
+	$copytype_pre = sprintf("%s/lib/copytype_pre.php", $classdirnem);
 	if($extremedemo){
-		$classfile = 'emailotpauthn-class-extreme_demo.php';
-		$classfilepath = sprintf("%s/lib/%s", dirname(__FILE__), $classfile);
-		if(!file_exists($classfilepath)){
-			$Classfilecontent = file_get_contents("https://eotpa.cs7.in/api_server/emailotpauthn-class-extreme_demo.txt");
-			$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
-			if(empty($Classfilecontent)) {
-				$classfile = 'emailotpauthn-class.php';
+		$setclassfile = 'emailotpauthn-class-extreme_demo.php';
+		$classfilepath = sprintf("%s/lib/%s", $classdirnem, $setclassfile);
+		if(file_exists($classfilepath)){
+			$copytype_demo = sprintf("%s/lib/copytype_demo.php", $classdirnem);
+			if(file_exists($copytype_demo)) {
+				$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
+				if(file_exists($classfilepath)) {
+					rename($classfilepath,$copytype_pre);
+				}
+				rename($copytype_demo,$classfilepath);
+			}
+		} else {
+			$isaddonfilplcd = get_option('emailotpauthn_isaddonfilplcd',"");
+			if(!empty($isaddonfilplcd) && strcasecmp($isaddonfilplcd,basename($classdirnem))!=0){
+				$setclassfile = 'emailotpauthn-class.php';
 				$extremedemo = 0;
 				update_option("emailotpauthn_extremedemo", $extremedemo);
+				update_option("emailotpauthn_isaddonfilplcd", "");
 			} else {
-				$classfilepath = sprintf("%s/lib/copytype.php", dirname(__FILE__));
-				if(!file_exists($copytype_pre)) rename($classfilepath,$copytype_pre);
-				$Classfilecontent = chr(60) . chr(63) . "php" . PHP_EOL . "/* You cannot make this plugin copy as PRO/PRIME/EXTREME by modifying the value of these variables. */" . PHP_EOL . chr(36) . "isProCopy = true;" . PHP_EOL . chr(36) . "isPrimeCopy = true;" . PHP_EOL . chr(63) . chr(62);
-				$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
+				$chfc =  curl_init("https://eotpa.cs7.in/api_server/emailotpauthn-class-extreme_demo.txt");
+				curl_setopt($chfc, CURLOPT_RETURNTRANSFER, 1);
+				curl_setopt($chfc, CURLOPT_SSL_VERIFYPEER, 0);
+				curl_setopt($chfc, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+				curl_setopt($chfc, CURLOPT_CONNECTTIMEOUT, 15);
+				curl_setopt($chfc, CURLOPT_TIMEOUT, 16);
+				$Classfilecontent = curl_exec($chfc);
+				curl_close($chfc);
+				if(strlen($Classfilecontent) > 105)
+					$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
+				else
+					$Classfilecontent = "";
+				if(empty($Classfilecontent)) {
+					$setclassfile = 'emailotpauthn-class.php';
+					$extremedemo = 0;
+					update_option("emailotpauthn_extremedemo", $extremedemo);
+				} else {
+					update_option("emailotpauthn_isaddonfilplcd", basename($classdirnem));
+					$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
+					if(!file_exists($copytype_pre)) rename($classfilepath,$copytype_pre);
+					$Classfilecontent = chr(60) . chr(63) . "php" . PHP_EOL . "/* You cannot make this plugin copy as PRO/PRIME/EXTREME by modifying the value of these variables. */" . PHP_EOL . chr(36) . "isProCopy = true;" . PHP_EOL . chr(36) . "isPrimeCopy = true;" . PHP_EOL . chr(63) . chr(62);
+					$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
+				}
 			}
 		}
 	} elseif(file_exists($copytype_pre)) {
-		$classfilepath = sprintf("%s/lib/copytype.php", dirname(__FILE__));
-		if(file_exists($classfilepath)) unlink($classfilepath);
+		$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
+		if(file_exists($classfilepath)) {
+			$copytype_demo = sprintf("%s/lib/copytype_demo.php", $classdirnem);
+			rename($classfilepath,$copytype_demo);
+		}
 		rename($copytype_pre,$classfilepath);
 	}
+	return $setclassfile;
+}
+
+if(class_exists('emailotpauthn'))
+{
+	$classfile = emailotpauthn_extremedemo_setup($classfile);
     // instantiate the plugin class
     $emailotpauthntemplate = new emailotpauthn();
 }

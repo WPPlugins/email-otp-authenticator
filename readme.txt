@@ -3,7 +3,7 @@ Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Requires at least: 5.6
 Tested up to: 6.7
-Stable tag: 5.1.2
+Stable tag: 5.2.0
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -149,6 +149,17 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 5.2.0 =
+* Published on: 31-December-2024
+* Fixed: A crucial bug fixed in Addon+Prime server class file.
+* Fixed: Addon+Prime file loading bug fixed in Lite version.
+* Fixed: Addon+Prime file reloading bug fixed in upgraded version.
+* Fixed: A bug fixed to show response messages in Lite version.
+* Modified: Addon+Prime feature selection removed from Extreme version.
+* Modified: Addon+Prime class file unloaded from Extreme version.
+* Improved: Checkbox design rectified in plugin settings.
+* Improved: API file is improved to serve Addon+Prime features.
 
 = 5.1.2 =
 * Published on: 22-December-2024
@@ -311,6 +322,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.2.0 =
+Important modification made in this version. Upgrade immediately.
 
 = 5.1.2 =
 Nominal modifications made in this version. Upgrade if required.

@@ -326,21 +326,25 @@
 					$parsedMVURL = "";
 					if(filter_var($mmbrvrfrdcturl, FILTER_VALIDATE_URL)){ 
 						$parsed = parse_url($mmbrvrfrdcturl);
+						if ( !isset( $parsed['path'] ) ) $parsed['path'] = '/';
 						$parsedMVURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
 					}
 					$parsedMRURL = "";
 					if(filter_var($mmbrrjtrdcturl, FILTER_VALIDATE_URL)){ 
 						$parsed = parse_url($mmbrrjtrdcturl);
+						if ( !isset( $parsed['path'] ) ) $parsed['path'] = '/';
 						$parsedMRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
 					}
 					$parsedGVURL = "";
 					if(filter_var($gustvrfrdcturl, FILTER_VALIDATE_URL)){ 
 						$parsed = parse_url($gustvrfrdcturl);
+						if ( !isset( $parsed['path'] ) ) $parsed['path'] = '/';
 						$parsedGVURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
 					}
 					$parsedGRURL = "";
 					if(filter_var($gustrjtrdcturl, FILTER_VALIDATE_URL)){ 
 						$parsed = parse_url($gustrjtrdcturl);
+						if ( !isset( $parsed['path'] ) ) $parsed['path'] = '/';
 						$parsedGRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
 					}
 					if(!empty($parsedMVURL) && !empty($parsedMRURL) && strcasecmp($parsedMVURL, $parsedMRURL) == 0 ){
@@ -352,11 +356,11 @@
 						update_option("emailotpauthn_gustrjtrdcturl", $gustrjtrdcturl);
 					}
 					$parsedMRURL = "";
-					$parsed = parse_url(home_url());
-					$parsedMRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
 					$parsedGRURL = "";
 					$parsed = parse_url(home_url());
-					$parsedGRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					if ( !isset( $parsed['path'] ) ) $parsed['path'] = '/';
+					$parsedMRURL = preg_replace('/^www\./i', '', $parsed['host']). rtrim($parsed['path'], '/');
+					$parsedGRURL = $parsedMRURL;
 					if(!empty($parsedMVURL) && !empty($parsedMRURL) && strcasecmp($parsedMVURL, $parsedMRURL) == 0 ){
 						$mmbrvrfrdcturl = "";
 						update_option("emailotpauthn_mmbrvrfrdcturl", $mmbrvrfrdcturl);
