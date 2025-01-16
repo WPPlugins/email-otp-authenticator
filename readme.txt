@@ -3,7 +3,7 @@ Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Requires at least: 5.6
 Tested up to: 6.7
-Stable tag: 5.2.0
+Stable tag: 5.2.1
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -150,8 +150,14 @@ Installing the plugin:
 
 == Changelog ==
 
+= 5.2.1 =
+* Released on: 16-January-2025
+* Fixed: Many path key errors fixed in settings and class files.
+* Fixed: Many get option errors fixed in settings and class files.
+* Fixed: Auto update details check error fixed in Lite version.
+
 = 5.2.0 =
-* Published on: 31-December-2024
+* Released on: 31-December-2024
 * Fixed: A crucial bug fixed in Addon+Prime server class file.
 * Fixed: Addon+Prime file loading bug fixed in Lite version.
 * Fixed: Addon+Prime file reloading bug fixed in upgraded version.
@@ -162,13 +168,13 @@ Installing the plugin:
 * Improved: API file is improved to serve Addon+Prime features.
 
 = 5.1.2 =
-* Published on: 22-December-2024
+* Released on: 22-December-2024
 * Added: Append option added in External CSS.
 * Improved: CSS improved for terms of use and remember email options.
 * Improved: Use external CSS option text and explanation are improved.
 
 = 5.1.1 =
-* Published on: 20-December-2024
+* Released on: 20-December-2024
 * Fixed: Bugs fixed in the back support system upgrade.
 * Fixed: Bugs fixed for status codes in Lite version.
 * Fixed: A bug fixed in emailotpauthn_nav_menu_link operation.
@@ -182,7 +188,7 @@ Installing the plugin:
 * Modified: Modified the response code in the lite version.
 
 = 5.0.1 =
-* Published on: 22-November-2024
+* Released on: 22-November-2024
 * Fixed: A bug in the default colors has been fixed.
 * Fixed: Recurring message bug in JavaScript has been fixed.
 * Fixed: Exclude login text from wildcards in token key lock.
@@ -195,7 +201,7 @@ Installing the plugin:
 * Improved: Six separate boxes have been created for OTP in the authentication popup.
 
 = 4.8.2 =
-* Published on: 15-November-2024
+* Released on: 15-November-2024
 * Fixed: Admin unlocked from token key lock.
 * Fixed: Guest and User verification panel activity check.
 * Added: Multi URLs/Pages token key lock with redirected URL.
@@ -204,35 +210,35 @@ Installing the plugin:
 * Modified: Back support system upgraded to the version 4.7.5
 
 = 4.7.5 =
-* Published on: 07-November-2024
+* Released on: 07-November-2024
 * Fixed: Activate/Deactivate sender email notification.
 * Added: Generate username while new user registration.
 * Added: Support code to change the UI content/language.
 * Improved: Instruction message to use the key to upgrade.
 
 = 4.7.3 =
-* Published on: 04-November-2024
+* Released on: 04-November-2024
 * Fixed: Bug fixed for sending the Registration email.
 
 = 4.7.2 =
-* Published on: 19-October-2024
+* Released on: 19-October-2024
 * Fixed: Sender email address validation error fixed.
 
 = 4.7.1 =
-* Published on: 11-October-2024
+* Released on: 11-October-2024
 * Added: Instructional messages for settings.
 * Added: From email id setup to send OTP mails.
 * Added: From email id validate/invalidate feature.
 * Fixed: Update and error notification from self hosted server.
 
 = 4.6.6 =
-* Published on: 05-October-2024
+* Released on: 05-October-2024
 * Added: Help notes in Settings page.
 * Added: Warning message on wrong installation.
 * Improved: Notification about extra use of the plugin.
 
 = 4.6.3 =
-* Published on: 24-September-2024
+* Released on: 24-September-2024
 * Fixed: User verification without login.
 * Fixed: Guest verification without registration.
 * Added: Redirection after verification.
@@ -245,18 +251,18 @@ Installing the plugin:
 * Upgraded: Update feature with hosting server.
 
 = 4.5.2 =
-* Published on: 19-August-2024
+* Released on: 19-August-2024
 * Modified: Settings and enryption process.
 * Improved: Update feature with hosting server.
 
 = 4.2.5 =
-* Published on: 12-August-2024
+* Released on: 12-August-2024
 * Fixed: Some text in captions and details.
 * Fixed: Update bugs with hosting server.
 * Improved: Addon related facilities.
 
 = 4.2.1 =
-* Published on: 05-August-2024
+* Released on: 05-August-2024
 * New Features:
 * Registration with Email and OTP only.
 * Email verification of guest users without registration.
@@ -278,7 +284,7 @@ Installing the plugin:
 * Settings have been organized into tabs.
 
 = 2.8.7 =
-* Published on: 10-May-2024
+* Released on: 10-May-2024
 * Modified: Plugin auto upgradation system is modified.
 
 = 2.8.6 =
@@ -322,6 +328,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.2.1 =
+Major rectifications made in this version. Upgrade immediately.
 
 = 5.2.0 =
 Important modification made in this version. Upgrade immediately.

@@ -4,7 +4,7 @@
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: An OTP allows your users to Login, Register OR able to use prime features WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
- * Version: 5.2.0
+ * Version: 5.2.1
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -115,8 +115,8 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			if (isset($wp_filter['admin_notices'])) {
 				unset($wp_filter['admin_notices']);
 			}
-			$websiteurl = get_site_url();
 			$licensekey = get_option('emailotpauthn_licensekey',"Not_Required");
+			$websiteurl = get_site_url();
 			$plugin_data = get_plugin_data( __FILE__ );
 			define('EMAILOTPAUTHN_PLUGIN_DIR', dirname(__FILE__));
 			define('EMAILOTPAUTHN_PLUGIN_NAME', $plugin_data['Name']);
@@ -126,13 +126,15 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			define('EMAILOTPAUTHN_PLUGIN_SLUG', $plugin_data['TextDomain']);
 			define('EMAILOTPAUTHN_PLUGIN_UPDATEURI', $plugin_data['UpdateURI']);
 			define('EMAILOTPAUTHN_PLUGIN_BASENAME', plugin_basename( __FILE__ ));
-			require(sprintf("%s/lib/copytype.php", EMAILOTPAUTHN_PLUGIN_DIR));
-			if($isProCopy) {
-				require_once(sprintf("%s/lib/wp_autoupdate.php", EMAILOTPAUTHN_PLUGIN_DIR));
-				$plugin_remote_path = EMAILOTPAUTHN_PLUGIN_UPDATEURI;
-				if(substr($plugin_remote_path,-1) !== '/') $plugin_remote_path.= '/';
-				$plugin_remote_path = $plugin_remote_path . 'update.php';
-				new WP_AutoUpdate ( EMAILOTPAUTHN_PLUGIN_VERSION, $plugin_remote_path, EMAILOTPAUTHN_PLUGIN_BASENAME, EMAILOTPAUTHN_PLUGIN_SITEURL, EMAILOTPAUTHN_PLUGIN_LICENSE );
+			if(strcasecmp($licensekey,"Not_Required")!=0){
+				require(sprintf("%s/lib/copytype.php", EMAILOTPAUTHN_PLUGIN_DIR));
+				if($isProCopy) {
+					require_once(sprintf("%s/lib/wp_autoupdate.php", EMAILOTPAUTHN_PLUGIN_DIR));
+					$plugin_remote_path = EMAILOTPAUTHN_PLUGIN_UPDATEURI;
+					if(substr($plugin_remote_path,-1) !== '/') $plugin_remote_path.= '/';
+					$plugin_remote_path = $plugin_remote_path . 'update.php';
+					new WP_AutoUpdate ( EMAILOTPAUTHN_PLUGIN_VERSION, $plugin_remote_path, EMAILOTPAUTHN_PLUGIN_BASENAME, EMAILOTPAUTHN_PLUGIN_SITEURL, EMAILOTPAUTHN_PLUGIN_LICENSE );
+				}
 			}
 		} // END public static function activate
 		/**

@@ -17,7 +17,7 @@
 		<main id="main" class="site-main" role="main">
 
 			<?php
-			$otplogedpostid = get_option("emailotpauthn_otplogedpostid",0);
+			$otplogedpostid = get_fix_option("emailotpauthn_otplogedpostid",0);
 			if($otplogedpostid > 0){
 				//$metavals = wp_delete_post($otplogedpostid,true);
 				$metavals = get_post_meta($otplogedpostid);
