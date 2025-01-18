@@ -1,9 +1,8 @@
 === Email OTP Authenticator - Login, Register or serve without Login or without Account ===
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
-Requires at least: 5.6
 Tested up to: 6.7
-Stable tag: 5.2.1
+Stable tag: 5.2.5
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -150,8 +149,15 @@ Installing the plugin:
 
 == Changelog ==
 
+= 5.2.5 =
+* Released on: 17-January-2025
+* Fixed: Cookies expiring error fixed in Addon+ class file.
+* Fixed: Log record reset error fixed in settings file.
+* Fixed: Default value of get option errors fixed in class file.
+* Improved: Login service response improved in Lite class file.
+
 = 5.2.1 =
-* Released on: 16-January-2025
+* Released on: 08-January-2025
 * Fixed: Many path key errors fixed in settings and class files.
 * Fixed: Many get option errors fixed in settings and class files.
 * Fixed: Auto update details check error fixed in Lite version.
@@ -328,6 +334,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.2.5 =
+Important rectifications made in this version. Upgrade immediately.
 
 = 5.2.1 =
 Major rectifications made in this version. Upgrade immediately.

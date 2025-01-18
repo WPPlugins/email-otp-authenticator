@@ -4,7 +4,7 @@
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: An OTP allows your users to Login, Register OR able to use prime features WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
- * Version: 5.2.1
+ * Version: 5.2.5
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator

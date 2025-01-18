@@ -566,7 +566,7 @@ function get_fix_option($optnval,$dflt){
 		$sival = "";
 	elseif(!isset($sival))
 		$sival = "";
-	if(is_numeric($dflt) && empty($sival)) $sival = 0;
+	if(empty($sival)) $sival = $dflt;
 	if(is_numeric($sival)) $sival = floatval($sival); else $sival = strval($sival);
 	return $sival;
 }
