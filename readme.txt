@@ -2,18 +2,20 @@
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Tested up to: 6.7
-Stable tag: 5.2.5
+Stable tag: 5.2.6
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An OTP allows your users to Login, Register OR able to use prime features WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMOOTH & SECURED.
+Use OTP to Login, Register OR provide all facilities to your users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
 
 == Description ==
 
-Use this plugin to send Email with an OTP to Login or Register. You can also Verify users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMOOTH and SECURED.
+Use this plugin to send Email with an OTP to Login or Register. You can also Verify users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMART, SMOOTH and SECURED.
 
-Perfect for WooComerce, E-commerce and many online facilities. Capable to serve user management features alone and also Compatible with many user management plugins. This plugin will put your website on the right side of high traffic road. Check out the features, screenshots, and videos below to know the technology and details behind it.
+Perfect for WooComerce, E-commerce and other types of websites with proper help, tutorials and support. Capable to serve user management features alone and also Compatible with many user management plugins.
+
+The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
 
 **F E A T U R E S :**
 
@@ -85,10 +87,9 @@ Send OTP through email to Login/Register/Verify the users and visitors without a
 
 **Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.**
 
-Intro video of the new plugin [version: 5.0.1] will be available soon.
-[See the plugin intro video v:2.6.8](https://youtu.be/VTjyVxFpZDw)
+[See the plugin intro video v:5.2.6](https://youtu.be/uxmdxKb2vTI)
 
-[youtube http://www.youtube.com/watch?v=VTjyVxFpZDw]
+[youtube http://www.youtube.com/watch?v=uxmdxKb2vTI]
 
 
  
@@ -148,6 +149,20 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 5.2.6 =
+* Released on: 20-March-2025
+* Fixed: Font color bug fixed in popup template.
+* Fixed: Popup headers unusual border bug fixed.
+* Fixed: Popup on back headers toggle bug fixed.
+* Fixed: Plugin twice events trigger bug fixed.
+* Added: Internal process diagnostics system added.
+* Modified: Customize email switch definition modified.
+* Modified: Popup header commands colour modified.
+* Modified: Plugin JS support code modified.
+* Modified: Plugin EventLog design modified.
+* Improved: Send from email address verification improved.
+* Improved: Encrypted variables progress log improved.
 
 = 5.2.5 =
 * Released on: 17-January-2025
@@ -334,6 +349,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.2.6 =
+Important rectifications made in this version. Upgrade immediately.
 
 = 5.2.5 =
 Important rectifications made in this version. Upgrade immediately.

@@ -548,7 +548,7 @@ details > p {
 					} else {
 						// process the send from email activation here.
 						var sendfromemail = document.getElementById("emailotpauthn_sendfromemail").value;
-						var isvalidmail = (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(sendfromemail));
+						var isvalidmail = (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,16})+$/.test(sendfromemail));
 						if(isvalidmail){
 							isvalidmail = document.getElementById("activatefromemail");
 							isvalidmail = isvalidmail.textContent || isvalidmail.innerText;
@@ -771,7 +771,7 @@ details > p {
 				<tr>
 				<td style="vertical-align:top;"><table width="100%">
 					<tr valign="top">
-						<th><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_fix_option('emailotpauthn_enable',0),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label></div><a href="https://youtu.be/6CdEEWjDP6c" target="_blank" style="margin-left:40px;color:#0099bb;font-size:small;text-decoration:none;" >Watch this setup instruction video</a></th><th style="text-align:right;"><?php if($showextremedemo && (! $isExtremeCopy || $isLiteCopy)) echo '<div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_extremedemo" id="emailotpauthn_extremedemo" ' . checked(get_fix_option('emailotpauthn_extremedemo',0),1,false) . ' > <label for="emailotpauthn_extremedemo" style="color:#666666;">Activate Addon+Prime Service.</label></div><label style="color:#0099bb;font-size:small;cursor:pointer;" onclick="disablednote(6);">What is Addon+Prime Service ?</label>'; ?></th>
+						<th><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_fix_option('emailotpauthn_enable',0),1); ?> /> <label for="emailotpauthn_enable">Enable Email OTP Authenticator<?php echo $PluginMode; ?></label></div><a href="https://youtu.be/bsNEwkATSL8" target="_blank" style="margin-left:40px;color:#0099bb;font-size:small;text-decoration:none;" >Watch this setup instruction video</a></th><th style="text-align:right;"><?php if($showextremedemo && (! $isExtremeCopy || $isLiteCopy)) echo '<div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_extremedemo" id="emailotpauthn_extremedemo" ' . checked(get_fix_option('emailotpauthn_extremedemo',0),1,false) . ' > <label for="emailotpauthn_extremedemo" style="color:#666666;">Activate Addon+Prime Service.</label></div><label style="color:#0099bb;font-size:small;cursor:pointer;" onclick="disablednote(6);">What is Addon+Prime Service ?</label>'; ?></th>
 					</tr>
 					<tr valign="top">
 						<td style="position:relative;" colspan="2">
@@ -1001,7 +1001,7 @@ details > p {
 								</tr>
 								<tr valign="top">
 									<td><table style="margin-left:20px;" width="100%">
-										<tr valign="top"><th width="40%" style="padding-top:40px;padding-bottom:0px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_customization" id="emailotpauthn_customization" <?php checked(( ! $isProCopy ) ? 0 : get_fix_option('emailotpauthn_customization',0),1); ?> /> <label for="emailotpauthn_customization">Customize Email to send OTP</label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></div></th><td width="60%" style="padding-top:40px;padding-bottom:0px;">Customize the email to send OTP to the users with these available email fields.<br><b>Copy and Paste</b> email fields in your custom email as required.</td></tr>
+										<tr valign="top"><th width="40%" style="padding-top:40px;padding-bottom:0px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_customization" id="emailotpauthn_customization" <?php checked(( ! $isProCopy ) ? 0 : get_fix_option('emailotpauthn_customization',0),1); ?> /> <label for="emailotpauthn_customization">Customize Email to send OTP</label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></div></th><td width="60%" style="padding-top:40px;padding-bottom:0px;">Enable this option to customize the email to send OTP with these available email fields.<br><b>Copy and Paste</b> these email fields in your custom email as required.</td></tr>
 										<tr valign="top">
 											<td>
 												<table style="margin-left:20px;margin-tops:-20px;" width="100%">
@@ -1140,6 +1140,9 @@ details > p {
 									<label for="emailotpauthn_licensekey"><strong>License Key : </strong></label><input type="text" value="<?php echo esc_html( $licensekey ); ?>" name="emailotpauthn_licensekey" id="emailotpauthn_licensekey"  size="40"/> <?php echo '<strong style="color:'.  esc_html( $lkeycolor ) . ';" class="wp-exclude-emoji"> &#10004; &nbsp;&nbsp;'.  esc_html( $lkeycopy ) . ' Version: ' . esc_html(EMAILOTPAUTHN_PLUGIN_VERSION) . '</strong>'; ?><strong> &nbsp;Active</strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button id="srlkeyactbtn" type="button" class="button button-primary" style="background:#228822;border-color:#228822;letter-spacing:1px;font-weight:500;" onclick="document.getElementById('submit').click();">ACTIVATE</button><p>Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your entire website.</p>
 									</td>
 								</tr>
+								<tr valign="top" style="display:none;" data-displayed="table-row;">
+									<th width="40%" style="padding-top:60px;padding-bottom:0px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_gnrtprocesslog" id="emailotpauthn_gnrtprocesslog" <?php checked(get_fix_option('emailotpauthn_gnrtprocesslog',0),1); ?> > <label for="emailotpauthn_gnrtprocesslog">Generate & Save Process Log</label></div></th><td width="60%" style="padding-top:60px;padding-bottom:0px;">This option is only used by the developer of this plugin to diagnose the process and issues. Enable this option to generate process logs and save them to text files for plugin diagnosis.</td>
+								</tr>
 								</table><br/></td></tr>
 							</table></td></tr>
 							<tr class="tabcontent snippets"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
@@ -1183,8 +1186,8 @@ details > p {
 									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_header.className = 'this_code_is_important';</span>​<span style="display:inline-block;float:right;">// Use this line as it is, to prevent the JS code conflict for these four elements below.</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_header.innerHTML = 'OTP Verification';</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
 									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otp_header.innerHTML = 'OTP Verification';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
-									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_submit.Value = 'Send OTP';</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_verify.Value = 'Verify OTP';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_submit.value = 'Send OTP';</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
+									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_verify.value = 'Verify OTP';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
 									​<div style="background-color:#FFEEAA;">​<span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									*/</p></div></details></article></td>
