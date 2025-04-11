@@ -4,7 +4,7 @@
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Use OTP to Login, Register OR provide all facilities to your users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
- * Version: 5.2.6
+ * Version: 5.3.5
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -398,13 +398,28 @@ function emailotpauthn_extremedemo_setup($getclassfile){
 		$setclassfile = 'emailotpauthn-class-extreme_demo.php';
 		$classfilepath = sprintf("%s/lib/%s", $classdirnem, $setclassfile);
 		if(file_exists($classfilepath)){
-			$copytype_demo = sprintf("%s/lib/copytype_demo.php", $classdirnem);
-			if(file_exists($copytype_demo)) {
-				$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
-				if(file_exists($classfilepath)) {
-					rename($classfilepath,$copytype_pre);
+			if ( filesize($classfilepath) < 20000 ) {
+				$setclassfile = 'emailotpauthn-class.php';
+				$extremedemo = 0;
+				update_option("emailotpauthn_extremedemo", $extremedemo);
+				update_option("emailotpauthn_isaddonfilplcd", "");
+				if(file_exists($copytype_pre)) {
+					$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
+					if(file_exists($classfilepath)) {
+						$copytype_demo = sprintf("%s/lib/copytype_demo.php", $classdirnem);
+						rename($classfilepath,$copytype_demo);
+					}
+					rename($copytype_pre,$classfilepath);
 				}
-				rename($copytype_demo,$classfilepath);
+			} else {
+				$copytype_demo = sprintf("%s/lib/copytype_demo.php", $classdirnem);
+				if(file_exists($copytype_demo)) {
+					$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
+					if(file_exists($classfilepath)) {
+						rename($classfilepath,$copytype_pre);
+					}
+					rename($copytype_demo,$classfilepath);
+				}
 			}
 		} else {
 			$isaddonfilplcd = get_option('emailotpauthn_isaddonfilplcd',"");
@@ -422,7 +437,7 @@ function emailotpauthn_extremedemo_setup($getclassfile){
 				curl_setopt($chfc, CURLOPT_TIMEOUT, 16);
 				$Classfilecontent = curl_exec($chfc);
 				curl_close($chfc);
-				if(strlen($Classfilecontent) > 105)
+				if(strlen($Classfilecontent) > 11000)
 					$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
 				else
 					$Classfilecontent = "";

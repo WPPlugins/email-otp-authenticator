@@ -2,7 +2,7 @@
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Tested up to: 6.7
-Stable tag: 5.2.6
+Stable tag: 5.3.5
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -149,6 +149,11 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 5.3.5 =
+* Released on: 11-April-2025
+* Added: Tutorials videos are added.
+* Rectified: Addon class file connector rectified.
 
 = 5.2.6 =
 * Released on: 20-March-2025
@@ -349,6 +354,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.3.5 =
+Nominal modifications made in this version. Upgrade if required.
 
 = 5.2.6 =
 Important rectifications made in this version. Upgrade immediately.
