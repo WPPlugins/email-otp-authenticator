@@ -1,5 +1,6 @@
-<div class="wrap">
-    <h2>Switch The Version of <?php echo esc_html( EMAILOTPAUTHN_PLUGIN_NAME ); ?></h2><br/><br/>
+<div class="wrap" style="text-align:center;">
+	<br/><br/>
+    <h2 style="color:#990000;">Switch The Version of <?php echo esc_html( EMAILOTPAUTHN_PLUGIN_NAME ); ?></h2><br/><br/>
 	<?php
 		$logged_in_email = '';
 		if (is_user_logged_in()) {
@@ -67,12 +68,12 @@
 						$context = stream_context_create($options);
 						$result = file_get_contents($url, false, $context);
 						if(empty($msgtoswitch)){
-							?> <h2>The <big style="text-transform: uppercase;"><?php echo esc_html( $nextplugin ); ?></big> Version is Activated Now.</h2><?php
+							?> <h2><?php printf( esc_html__("The %1\$s Version is Activated Now.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><?php
 						} else {
 							if ($result) {
-								?> <h2>The <big style="text-transform: uppercase;"><?php echo esc_html( $nextplugin ); ?></big> Version is Activated Now.</h2><span style="color:green;">Your important feedback has been sent.</span><?php
+								?> <h2><?php printf( esc_html__("The %1\$s Version is Activated Now.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><span style="color:green;"><?php esc_html_e("Your important feedback has been sent.","email-otp-authenticator"); ?></span><?php
 							} else {
-								?> <h2>The <big style="text-transform: uppercase;"><?php echo esc_html( $nextplugin ); ?></big> Version is Activated Now.</h2><span style="color:red;">Your important feedback could not be sent.</span><?php
+								?> <h2><?php printf( esc_html__("The %1\$s Version is Activated Now.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><span style="color:green;"><?php esc_html_e("Your important feedback could not be sent.","email-otp-authenticator"); ?></span><?php
 							}
 						}
 					}
@@ -88,19 +89,38 @@
 				$activate = 'OLD';
 				$activated = 'NEW';
 			} else {
-				?> <h2>No file is available to switch the plugin.</h2> <?php
+				?> <h2><?php esc_html_e("No file is available to switch the plugin.","email-otp-authenticator"); ?></h2> <?php
 			}
 			if(!empty(trim($activate))){
+				$nxtpver = '';
+				$nxtpfile = sprintf("%s/email-otp-authenticator.php_" . strtolower($activate) . "", $dir_file);
+				if(file_exists($nxtpfile)){
+					$eotpa_pfile = fopen($nxtpfile, "r");
+					if(!empty($eotpa_pfile)){
+						for($ir = 0; $ir < 10 ; $ir++){
+							if(!feof($eotpa_pfile)) {
+								$irnxt = fgets($eotpa_pfile);
+								$irpos = stripos($irnxt,"Version");
+								if(!empty($irpos)){
+									$irpos = strpos($irnxt,":",6);
+									$nxtpver = substr($irnxt,$irpos);
+									break;
+								}
+							}
+						}
+						fclose($eotpa_pfile);
+					}
+				}
 		?>
-				<h2>The <big style="text-transform: uppercase;"><?php echo esc_html( $activated ); ?></big> Version is Active.</h2>
+				<h2 style="color:#006600;">The <big style="text-transform: uppercase;"><?php echo esc_html( $activated ); ?></big> Version: <?php echo esc_html( EMAILOTPAUTHN_PLUGIN_VERSION ); ?> is Active.</h2>
 				<form action="<?php the_permalink(); ?>" method="post">
 					<input type="hidden" name="cmdswitch" value="<?php echo esc_html( $activate ); ?>">
-					<label for="msgswitch">Why do you want to switch ? <small>( Please help me to improve. )</small></label><br><textarea rows="6" cols="45" name="msgswitch" id="msgswitch" wrap="off" style="vertical-align:top;overflow-x: scroll; overflow-y: scroll;"  onkeyup="this.value = this.value.replace(/[^a-zA-Z0-9_ \-\/,.;:?()\n\r]/s, '')"/></textarea><br><br>
-					<input type="submit" name="submit" value="Activate <?php echo esc_html( $activate ); ?> Version">
+					<label for="msgswitch"><?php esc_html_e("Why do you want to switch ?","email-otp-authenticator"); ?> <small>( <?php esc_html_e("Please help me to improve.","email-otp-authenticator"); ?> )</small></label><br><textarea rows="6" cols="70" name="msgswitch" id="msgswitch" wrap="off" style="vertical-align:top;overflow-x: scroll; overflow-y: scroll;"  onkeyup="this.value = this.value.replace(/[^a-zA-Z0-9_ \-\/,.;:?()\n\r]/s, '')"/></textarea><br><br>
+					<input type="submit" name="submit" value="Activate <?php echo esc_html( $activate . ' Version' . $nxtpver ); ?>">
 				</form>
 		<?php }
 		} ?>
 	<br/>
-	<h3><a href="options-general.php?page=email-otp-authenticator" style="text-decoration:none;color:#000066;">Back to Settings</a></h3>
+	<h3><a href="admin.php?page=email-otp-authenticator" style="text-decoration:none;color:#000066;"><?php esc_html_e("Back to Settings","email-otp-authenticator"); ?></a></h3>
 	
 </div>

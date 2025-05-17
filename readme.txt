@@ -1,57 +1,67 @@
-=== Email OTP Authenticator - Login, Register or serve without Login or without Account ===
+=== Email OTP Authenticator – for Login, Register & Popular 2FA, RWL, RWA Services ===
 Contributors: ilvchandan
-Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
-Tested up to: 6.7
-Stable tag: 5.3.5
+Tags: Email OTP, OTP Login, Login Registration, 2FA, Verify Users
+Tested up to: 6.8
+Stable tag: 6.0.0
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Use OTP to Login, Register OR provide all facilities to your users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
+Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Account with an OTP only. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
 
 == Description ==
 
-Use this plugin to send Email with an OTP to Login or Register. You can also Verify users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMART, SMOOTH and SECURED.
+**Services :-**
+**LOGIN :** Login with an OTP.
+**REGISTER :** Register with an OTP.
+**2FA :** Two Factor Authentiation.
+**RWL :** Ratify (user) Without Login.
+**RWA :** Ratify (guest) Without Account.
+
+Use this plugin to send Email with an OTP to Login or Register or implement 2FA. You can also Authorize users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMART, SMOOTH and SECURED.
 
 Perfect for WooComerce, E-commerce and other types of websites with proper help, tutorials and support. Capable to serve user management features alone and also Compatible with many user management plugins.
 
 The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
 
+
 **F E A T U R E S :**
 
 **Features For Registered Users :**
 * Login with OTP.
-* Verify email to grant anything. (even without Login)
-* Verify and redirect users. (even without Login)
-* Lock your URLs/Pages for verified users. (even without Login)
+* Verify email to grant anything even without Login. (RWL)
+* Verify and redirect users even without Login. (RWL)
+* Lock your URLs/Pages for verified users even without Login. (RWL)
 * Re-verify the Logged-in users to grant anything.
 * Auto Log-out after wrong OTP attempts.
 
 **Features For Visitors :**
 * Serve facilities without account.
 * Register with an email and OTP only.
-* Verify email to grant anything. (even without registration)
-* Verify and redirect visitors. (even without registration)
-* Lock your URLs/Pages for verified visitors. (even without registration)
+* Verify email to grant anything even without registration. (RWA)
+* Verify and redirect visitors even without registration. (RWA)
+* Lock your URLs/Pages for verified visitors even without registration. (RWA)
 
 **Features For All :**
+* Set 2FA Lock for all.
 * Set the OTP expiry time.
 * Set the OTP sending Limit.
-* Set wrong attempts Limit.
+* Set max wrong attempts Limit.
 * Block unwanted email addresses.
 * Block unwanted email providers.
 * Allow specific email providers.
 
 **Operational Features :**
-* Manage popup template.
 * Manage complete form css.
 * Customize email to send OTP.
 * Supportcode to change the language.
 * Generate OTP attempts log for review.
+* Customize popup and inline form layout.
 * Create Menus, Links or Buttons for popup.
+* Use multiple inline & popup forms in one page.
 * Operate through Menu editor, Shortcode or HTMLcode.
 * Customize with our external functions and support code.
-* Zero dependency on other APIs as Google/Facebook etc.
+* Zero dependency on other APIs as Google/Facebook/B2B etc.
 * Provide EASY and SECURE Login/Register/Verification features.
 
 **Additional Features :**
@@ -99,7 +109,7 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 
 #Can I use inline form instead of popup?
 
- * Not yet, but I am working on this feature to avail in the nearest version.
+ * Yes, this feature has been added in version 6.0.0 or above.
 
 #Can I login into WordPress admin using OTP?
 
@@ -111,27 +121,31 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 
 #Can A guest user able to register or verify his email?
 
- * Yes, this facility add in the plugin version 4.2.1 or above.
+ * Yes, this feature has been added in version 4.2.1 or above.
 
 #Can I use SMS, Text or WhatsApp message instead of Email?
 
  * Not yet, but I am working on this feature to avail in the nearest version.
 
-#Can I add verification popup window on my website menu or anywhere?
+#Can I use multiple inline forms, popup links and menus in a single webpage?
 
- * Yes, you can add login/verification popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login/verification link.
+ * Yes, this feature has been added in version 6.0.0 or above.
 
-#Can I process the authenticator response after failed/success verification?
+#Can I add verification inline or popup window on my website menu or anywhere?
+
+ * Yes, you can add login/verification inline or popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login/verification link.
+
+#Can I process the authenticator response after failed or success verification?
 
  * Yes, you can process login/verification popup response through jquery/javascript/php code at any where in your website.
 
 == Screenshots ==
 
 01. Email Popup
-02. OTP Popup A
-03. OTP Popup B
-04. Settings
-05. General Settings
+02. OTP Popup
+03. Settings
+04. General Settings
+05. Layout Settings
 06. Login Settings
 07. Verify User Settings
 08. Register Settings
@@ -149,6 +163,29 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 6.0.0 =
+* Released on: 11-May-2025
+* Fixed: An update bug in wp_autoupdate.php has been fixed.
+* Fixed: The placement bug in extreme demo file has been fixed.
+* Added: The 2FA features have baeen added.
+* Added: The inline form for OTP has been added.
+* Added: Reset all settings feature has been added.
+* Added: A common external class file has been added.
+* Added: New tab for Layout has been added to Settings.
+* Added: Sharp corner theme has been added to the template.
+* Added: A new Dashboard menu has been created with submenus.
+* Added: Separate pages for integration and shippents have been added.
+* Added: Multiple inline forms, popup links and menus ability has been added.
+* Rectified: The process Log has been rectified.
+* Rectified: The Activity Log page has been rectified.
+* Rectified: The ajax failed response has been rectified.
+* Improved: The switch page has been improved.
+* Improved: Template options have been improved.
+* Improved: The plugin logo and icons have been upgraded.
+* Improved: Wrong attempt limit option has been centralized.
+* Improved: Shortcodes for inline forms and 2FA have been improved.
+* Improved: Verify_User to RWL, Verify_Guest to RWA, Verify_All TO RWP.
 
 = 5.3.5 =
 * Released on: 11-April-2025
@@ -354,6 +391,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 6.0.0 =
+Major rectifications made in this version. Upgrade if required.
 
 = 5.3.5 =
 Nominal modifications made in this version. Upgrade if required.

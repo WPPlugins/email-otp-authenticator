@@ -6,7 +6,7 @@
 <link rel="profile" href="http://gmpg.org/xfn/11">
 <link rel="pingback" href="<?php bloginfo( 'pingback_url' ); ?>">
 
-<?php wp_head(); ?>
+<?php /* wp_head(); */ ?>
     <style>
         .table-container {
             overflow-y: auto;
@@ -48,10 +48,10 @@
 				//$metavals = wp_delete_post($otplogedpostid,true);
 				$metavals = get_post_meta($otplogedpostid);
 				if(count($metavals)>0){
-					echo '<div align="center"><h3 style="color:#990000;margin-top:10px;">Email OTP Authenticator</h3></div>';
+					echo '<div align="center"><h3 style="color:#990000;margin-top:10px;">'.esc_html__("Email OTP Authenticator","email-otp-authenticator").'</h3></div>';
 					//echo '<pre>';
 					echo '<div class="table-container"><table>';
-					echo '<thead><tr><th>Time</th><th>Action</th><th style="text-align:center!important;">R.Code</th><th style="text-align:center!important;">Status</th><th>Email</th><th>Response</th></tr></thead><tbody>';
+					echo '<thead><tr><th>'.esc_html__("Time","email-otp-authenticator").'</th><th>'.esc_html__("Action","email-otp-authenticator").'</th><th style="text-align:center!important;">'.esc_html__("R.Code","email-otp-authenticator").'</th><th style="text-align:center!important;">'.esc_html__("Status","email-otp-authenticator").'</th><th>'.esc_html__("Email","email-otp-authenticator").'</th><th>'.esc_html__("Response","email-otp-authenticator").'</th></tr></thead><tbody>';
 					foreach($metavals as $metakey=>$metaval){
 						//echo $metaval[0] . '<br/>';
 						$metarry = explode("::splitter::",$metaval[0]);
@@ -64,7 +64,7 @@
 								else
 									echo '<td>' . $metarry[$ii] . '</td>';
 							}else {
-								echo '<td>EMPTY</td>';
+								echo '<td>'.esc_html__("Empty","email-otp-authenticator").'</td>';
 							}
 						}
 						echo '</tr>';
@@ -78,7 +78,7 @@
 				$otplogedpostid = -2;
 			}
 			if($otplogedpostid < 0) {
-				echo '<br/><br/><br/><div align="center"><h2 style="color:#990000">Email OTP Authenticator</h2><h3>There is No Log Available.</h3></div>';
+				echo '<br/><br/><br/><div align="center"><h2 style="color:#990000">'.esc_html__("Email OTP Authenticator","email-otp-authenticator").'</h2><h3>'.esc_html__("There is No Log Available.","email-otp-authenticator").'</h3></div>';
 			}
 			?>
 

@@ -1,18 +1,21 @@
-=== Email OTP Authenticator ===
+=== Email OTP Authenticator - Login, Register or serve without Login or without Account ===
 Contributors: ilvchandan
-Tags: OTP, Email, Login, Registration, Verification
-Requires at least: 5.6
+Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
 Tested up to: 6.7
-Stable tag: 4.7.5
+Stable tag: 5.3.5
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique.
+Use OTP to Login, Register OR provide all facilities to your users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
 
 == Description ==
 
-Use this plugin to Login, Register and Verify users or guests by sending an email with OTP only. This is very FAST, FRIENDLY and SECURE technique. (with multilingual support)
+Use this plugin to send Email with an OTP to Login or Register. You can also Verify users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMART, SMOOTH and SECURED.
+
+Perfect for WooComerce, E-commerce and other types of websites with proper help, tutorials and support. Capable to serve user management features alone and also Compatible with many user management plugins.
+
+The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
 
 **F E A T U R E S :**
 
@@ -20,15 +23,16 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 * Login with OTP.
 * Verify email to grant anything. (even without Login)
 * Verify and redirect users. (even without Login)
-* Lock any page/URL for verified users. (even without Login)
+* Lock your URLs/Pages for verified users. (even without Login)
 * Re-verify the Logged-in users to grant anything.
 * Auto Log-out after wrong OTP attempts.
 
 **Features For Visitors :**
-* Register with email only.
+* Serve facilities without account.
+* Register with an email and OTP only.
 * Verify email to grant anything. (even without registration)
 * Verify and redirect visitors. (even without registration)
-* Lock any page/URL for verified visitors. (even without registration)
+* Lock your URLs/Pages for verified visitors. (even without registration)
 
 **Features For All :**
 * Set the OTP expiry time.
@@ -40,8 +44,10 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 
 **Operational Features :**
 * Manage popup template.
+* Manage complete form css.
 * Customize email to send OTP.
 * Supportcode to change the language.
+* Generate OTP attempts log for review.
 * Create Menus, Links or Buttons for popup.
 * Operate through Menu editor, Shortcode or HTMLcode.
 * Customize with our external functions and support code.
@@ -54,8 +60,6 @@ Use this plugin to Login, Register and Verify users or guests by sending an emai
 * Lock account anywhere with our OTP verification feature without session expiration or auto logout.
 * Protect sensitive/important records even for your Logged-in users with re-verification feature.
 * Provide two layers of security to your users with additional protection, verification and/or approval.
-
-**NOTE :** Some demo features in the plugin are marked with their license name.
 
 **Compatible With :**
 * WooCommerce
@@ -83,9 +87,9 @@ Send OTP through email to Login/Register/Verify the users and visitors without a
 
 **Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.**
 
-[See the plugin intro video v:2.6.8](https://youtu.be/VTjyVxFpZDw)
+[See the plugin intro video v:5.2.6](https://youtu.be/uxmdxKb2vTI)
 
-[youtube http://www.youtube.com/watch?v=VTjyVxFpZDw]
+[youtube http://www.youtube.com/watch?v=uxmdxKb2vTI]
 
 
  
@@ -105,6 +109,14 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 
  * Yes, you can add login popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login link.
 
+#Can A guest user able to register or verify his email?
+
+ * Yes, this facility add in the plugin version 4.2.1 or above.
+
+#Can I use SMS, Text or WhatsApp message instead of Email?
+
+ * Not yet, but I am working on this feature to avail in the nearest version.
+
 #Can I add verification popup window on my website menu or anywhere?
 
  * Yes, you can add login/verification popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login/verification link.
@@ -112,10 +124,6 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 #Can I process the authenticator response after failed/success verification?
 
  * Yes, you can process login/verification popup response through jquery/javascript/php code at any where in your website.
-
-#Can A guest user register or verify his email?
-
- * Yes, this facility add in the plugin version 4.2.1 or above.
 
 == Screenshots ==
 
@@ -130,6 +138,7 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 09. Verify Guest Settings
 10. Email Settings
 11. Integration Details
+12. Snippets Details
 
 == Installation ==
 
@@ -141,36 +150,121 @@ Installing the plugin:
 
 == Changelog ==
 
+= 5.3.5 =
+* Released on: 11-April-2025
+* Added: Tutorials videos are added.
+* Rectified: Addon class file connector rectified.
+
+= 5.2.6 =
+* Released on: 20-March-2025
+* Fixed: Font color bug fixed in popup template.
+* Fixed: Popup headers unusual border bug fixed.
+* Fixed: Popup on back headers toggle bug fixed.
+* Fixed: Plugin twice events trigger bug fixed.
+* Added: Internal process diagnostics system added.
+* Modified: Customize email switch definition modified.
+* Modified: Popup header commands colour modified.
+* Modified: Plugin JS support code modified.
+* Modified: Plugin EventLog design modified.
+* Improved: Send from email address verification improved.
+* Improved: Encrypted variables progress log improved.
+
+= 5.2.5 =
+* Released on: 17-January-2025
+* Fixed: Cookies expiring error fixed in Addon+ class file.
+* Fixed: Log record reset error fixed in settings file.
+* Fixed: Default value of get option errors fixed in class file.
+* Improved: Login service response improved in Lite class file.
+
+= 5.2.1 =
+* Released on: 08-January-2025
+* Fixed: Many path key errors fixed in settings and class files.
+* Fixed: Many get option errors fixed in settings and class files.
+* Fixed: Auto update details check error fixed in Lite version.
+
+= 5.2.0 =
+* Released on: 31-December-2024
+* Fixed: A crucial bug fixed in Addon+Prime server class file.
+* Fixed: Addon+Prime file loading bug fixed in Lite version.
+* Fixed: Addon+Prime file reloading bug fixed in upgraded version.
+* Fixed: A bug fixed to show response messages in Lite version.
+* Modified: Addon+Prime feature selection removed from Extreme version.
+* Modified: Addon+Prime class file unloaded from Extreme version.
+* Improved: Checkbox design rectified in plugin settings.
+* Improved: API file is improved to serve Addon+Prime features.
+
+= 5.1.2 =
+* Released on: 22-December-2024
+* Added: Append option added in External CSS.
+* Improved: CSS improved for terms of use and remember email options.
+* Improved: Use external CSS option text and explanation are improved.
+
+= 5.1.1 =
+* Released on: 20-December-2024
+* Fixed: Bugs fixed in the back support system upgrade.
+* Fixed: Bugs fixed for status codes in Lite version.
+* Fixed: A bug fixed in emailotpauthn_nav_menu_link operation.
+* Added: Addon+Prime features added to Lite version.
+* Added: Addon+Prime API files created to serve in Lite version.
+* Added: OTP attempts log and log file added to review.
+* Added: External CSS script added to manage the complete CSS.
+* Added: An offer added to participate in plugin improvements.
+* Improved: External functions are extended to operate the response messages.
+* Improved: Settings page revised and rearranged for better look.
+* Modified: Modified the response code in the lite version.
+
+= 5.0.1 =
+* Released on: 22-November-2024
+* Fixed: A bug in the default colors has been fixed.
+* Fixed: Recurring message bug in JavaScript has been fixed.
+* Fixed: Exclude login text from wildcards in token key lock.
+* Fixed: Delayed messaging has been fixed in JavaScript in the Lite version.
+* Added: Added template with some new options.
+* Added: Added new tab as Snippets for support code.
+* Modified: New category created as Automate.
+* Modified: General settings have been modified.
+* Improved: Tabs in the Settings page are separated into blocks.
+* Improved: Six separate boxes have been created for OTP in the authentication popup.
+
+= 4.8.2 =
+* Released on: 15-November-2024
+* Fixed: Admin unlocked from token key lock.
+* Fixed: Guest and User verification panel activity check.
+* Added: Multi URLs/Pages token key lock with redirected URL.
+* Added: Wildcards in multi URLs entry to lock by token key.
+* Added: Runtime Log and path of process to diagnose issues.
+* Modified: Back support system upgraded to the version 4.7.5
+
 = 4.7.5 =
-* Published on: 07-November-2024
+* Released on: 07-November-2024
 * Fixed: Activate/Deactivate sender email notification.
 * Added: Generate username while new user registration.
 * Added: Support code to change the UI content/language.
 * Improved: Instruction message to use the key to upgrade.
 
 = 4.7.3 =
-* Published on: 04-November-2024
+* Released on: 04-November-2024
 * Fixed: Bug fixed for sending the Registration email.
 
 = 4.7.2 =
-* Published on: 19-October-2024
+* Released on: 19-October-2024
 * Fixed: Sender email address validation error fixed.
 
 = 4.7.1 =
-* Published on: 11-October-2024
+* Released on: 11-October-2024
 * Added: Instructional messages for settings.
 * Added: From email id setup to send OTP mails.
 * Added: From email id validate/invalidate feature.
 * Fixed: Update and error notification from self hosted server.
 
 = 4.6.6 =
-* Published on: 05-October-2024
+* Released on: 05-October-2024
 * Added: Help notes in Settings page.
 * Added: Warning message on wrong installation.
 * Improved: Notification about extra use of the plugin.
 
 = 4.6.3 =
-* Published on: 24-September-2024
+* Released on: 24-September-2024
 * Fixed: User verification without login.
 * Fixed: Guest verification without registration.
 * Added: Redirection after verification.
@@ -183,18 +277,18 @@ Installing the plugin:
 * Upgraded: Update feature with hosting server.
 
 = 4.5.2 =
-* Published on: 19-August-2024
+* Released on: 19-August-2024
 * Modified: Settings and enryption process.
 * Improved: Update feature with hosting server.
 
 = 4.2.5 =
-* Published on: 12-August-2024
+* Released on: 12-August-2024
 * Fixed: Some text in captions and details.
 * Fixed: Update bugs with hosting server.
 * Improved: Addon related facilities.
 
 = 4.2.1 =
-* Published on: 05-August-2024
+* Released on: 05-August-2024
 * New Features:
 * Registration with Email and OTP only.
 * Email verification of guest users without registration.
@@ -216,7 +310,7 @@ Installing the plugin:
 * Settings have been organized into tabs.
 
 = 2.8.7 =
-* Published on: 10-May-2024
+* Released on: 10-May-2024
 * Modified: Plugin auto upgradation system is modified.
 
 = 2.8.6 =
@@ -260,6 +354,33 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 5.3.5 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 5.2.6 =
+Important rectifications made in this version. Upgrade immediately.
+
+= 5.2.5 =
+Important rectifications made in this version. Upgrade immediately.
+
+= 5.2.1 =
+Major rectifications made in this version. Upgrade immediately.
+
+= 5.2.0 =
+Important modification made in this version. Upgrade immediately.
+
+= 5.1.2 =
+Nominal modifications made in this version. Upgrade if required.
+
+= 5.1.1 =
+Major modifications made in this version. You can upgrade if required.
+
+= 5.0.1 =
+Major modifications made in this version. You can upgrade if required.
+
+= 4.8.2 =
+Major modifications made in this version. You can upgrade if required.
 
 = 4.7.5 =
 Genuine modifications made in this version. Upgrade if required.
