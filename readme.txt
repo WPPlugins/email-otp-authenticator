@@ -2,7 +2,7 @@
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, 2FA, Verify Users
 Tested up to: 6.8
-Stable tag: 6.0.0
+Stable tag: 6.0.1
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -147,9 +147,9 @@ Please don't forget to leave your valuable feedback and suggestions to make our 
 04. General Settings
 05. Layout Settings
 06. Login Settings
-07. Verify User Settings
+07. Ratify User Settings
 08. Register Settings
-09. Verify Guest Settings
+09. Ratify Guest Settings
 10. Email Settings
 11. Integration Details
 12. Snippets Details
@@ -163,6 +163,15 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 6.0.1 =
+* Released on: 20-May-2025
+* Fixed: The size bug in extreme demo file has been fixed.
+* Fixed: Two code bugs in class file have been fixed.
+* Fixed: A bug in a folder path has been fixed.
+* Rectified: Some integration notes have been rectified.
+* Rectified: Title of the Snippets has been rectified.
+* Improved: The language library file has been improved.
 
 = 6.0.0 =
 * Released on: 11-May-2025
@@ -185,7 +194,7 @@ Installing the plugin:
 * Improved: The plugin logo and icons have been upgraded.
 * Improved: Wrong attempt limit option has been centralized.
 * Improved: Shortcodes for inline forms and 2FA have been improved.
-* Improved: Verify_User to RWL, Verify_Guest to RWA, Verify_All TO RWP.
+* Improved: Verify_User to RWL, Verify_Guest to RWA, Verify_All to RWP.
 
 = 5.3.5 =
 * Released on: 11-April-2025

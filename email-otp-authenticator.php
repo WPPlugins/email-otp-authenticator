@@ -5,7 +5,7 @@
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Account with an OTP only. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
  * Tested up to: 6.8
- * Version: 6.0.0
+ * Version: 6.0.1
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator

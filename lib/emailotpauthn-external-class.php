@@ -2,7 +2,7 @@
 //include_once(dirname(dirname(__FILE__)).'/lib/emailotpauthn-external-class.php');
 add_action( 'init', 'emailotpauthn_load_textdomain' );
 function emailotpauthn_load_textdomain() {
-	load_plugin_textdomain( "email-otp-authenticator", false, dirname( plugin_basename( __FILE__ ) ) . "/languages" ); 
+	load_plugin_textdomain( "email-otp-authenticator", false, dirname( dirname( __FILE__ ) ) . "/languages" ); 
 }
 global $extrnlvrbl;
 $extrnlvrbl = array();

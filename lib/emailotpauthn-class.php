@@ -38,7 +38,7 @@ if (!class_exists("emailotpauthnFront")) {
 			$type = "popup";
             $type = isset($atts["type"]) ? (empty(trim($atts["type"])) ? $type : $atts["type"]) : $type;
 
-			$type = substr(strtolower(trim(strip_tags($atts["type"]))),0,7);
+			$type = substr(strtolower(trim(strip_tags($type))),0,7);
             $title = substr(trim(strip_tags($title)),0,250);
 
 			if($type=="inline") {
@@ -183,7 +183,7 @@ if (!class_exists("emailotpauthnFront")) {
 			$emailotpauthhtml = emailotpauthn_popup_extrnl_html($setextrnlvars);
 			//logging_data($emailotpauthhtml);
 
-			if($formtype=="inline") return $emailotpauthhtml; else echo $emailotpauthhtml;
+			if(is_array($SortCodeVars)) return $emailotpauthhtml; else echo $emailotpauthhtml;
 
         }
         /*

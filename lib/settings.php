@@ -1409,7 +1409,7 @@ details > p {
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 3 <?php esc_html_e("for member logged in.","email-otp-authenticator"); ?><br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// response_status = 4 <?php esc_html_e("for guest registered.","email-otp-authenticator"); ?><br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// user_email = <?php esc_html_e("The applied email ID.","email-otp-authenticator"); ?><br/><br/>
-									&nbsp;&nbsp;&nbsp;&nbsp;// <?php esc_html_e("If need to operate the internal process and messages, use response_code and response_message.","email-otp-authenticator"); ?><br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// <?php printf( esc_html__("If need to operate the internal process and messages, use %1\$s %3\$sresponse_code %2\$s and %1\$s %3\$sresponse_message%2\$s.","email-otp-authenticator"),"<strong>","</strong>",""); ?><br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// if ( response_code == 11 )<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// jQuery( ".otpestatus" ).html( 'OK. ' + response_message ); // <- <?php esc_html_e("Just to Test","email-otp-authenticator"); ?><br/><br/>
 									}<br/><br/>
@@ -1424,7 +1424,7 @@ details > p {
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 3 <?php esc_html_e("for member logged in.","email-otp-authenticator"); ?><br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $respstatus = 4 <?php esc_html_e("for guest registered.","email-otp-authenticator"); ?><br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// $useremail = <?php esc_html_e("The applied email ID.","email-otp-authenticator"); ?><br/><br/>
-									&nbsp;&nbsp;&nbsp;&nbsp;// <?php esc_html_e("If need to operate the internal process and messages, use $response_code and $response_message.","email-otp-authenticator"); ?><br/>
+									&nbsp;&nbsp;&nbsp;&nbsp;// <?php printf( esc_html__("If need to operate the internal process and messages, use %1\$s %3\$sresponse_code %2\$s and %1\$s %3\$sresponse_message%2\$s.","email-otp-authenticator"),"<strong>","</strong>","&#x24;"); ?><br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;// if ( $response_code == 11 )<br/>
 									&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;// update_post_meta ( 3, "testinging_external_function", "Response Message-" . $response_message . ";" ); // <- <?php esc_html_e("Just to Test","email-otp-authenticator"); ?><br/><br/>
 
@@ -1494,7 +1494,7 @@ details > p {
 				<?php } 
 					// The lines between these two comments are used to display the request at the bottom of settings.
 					if($isLiteCopy) {
-					?><label style="color:#880000;"><b>A Request :</b> I need a tutorial video for this plugin version 6.0 or above. I will be grateful to the creator for this.</label><br> <?php
+					?><label style="color:#880000;"><b>A Request :</b> I need a tutorial video for this plugin version 6.0 or above. I will be really grateful to the creator for this.</label><br> <?php
 					}
 					// Remove the above lines of code between these two comments, if this request is not required to display.
 					if( empty($UpgradeStr) ) { ?>
