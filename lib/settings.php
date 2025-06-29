@@ -189,6 +189,7 @@ details > p {
 				//$bodyxtstyle = get_fix_option('emailotpauthn_bodyxtstyle','#000000');
 				$bodyxtstyle = get_fix_option('emailotpauthn_bodyxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#000000;font-size:16px;font-weight:400!important;letter-spacing:0px;word-spacing:0px;');
 				$bodybgcolor = get_fix_option('emailotpauthn_bodybgcolor','#DDAA88');
+				$poppbgcolor = get_fix_option('emailotpauthn_poppbgcolor','#00000080');
 
 				$redirecturl = get_fix_option('emailotpauthn_redirect_url',"");
 				$redirect2faurl = get_fix_option('emailotpauthn_redirect2faurl',"");
@@ -763,7 +764,31 @@ details > p {
 					initelemstyles(1);
 					initelemstyles(2);
 					initelemstyles(3);
+					initpopbgstyles();
 				};
+				
+				function opecdec2hex(percentage,dec2hex){
+					if(dec2hex){
+						percentage = Math.round(percentage);
+						if(percentage < 0) percentage = 0;
+						if(percentage > 100) percentage = 100;
+						var decimalValue = (percentage * 2.55);
+						if ((decimalValue % 1) > 0.49 && (decimalValue % 1) < 0.60) decimalValue = decimalValue + 0.1;
+						decimalValue = Math.round(decimalValue);
+						let hexString = decimalValue.toString(16);
+						hexString = hexString.padStart(2, '0').toUpperCase();
+						return hexString;
+					} else {
+						if( /^[a-zA-Z0-9]{2}$/.test( percentage ) ) {
+							percentage = percentage.toUpperCase();
+							var percentno = Number("0x".concat(percentage.toString()));
+							percentno = Math.round(percentno/2.55);
+							return percentno;
+						} else {
+							return 100;
+						}
+					}
+				}
 				
 				function updatepreview() {
 				  var eotpatitleslno = document.getElementById("eotpatitle").dataset.boxid;
@@ -775,6 +800,10 @@ details > p {
 				  var eotpafontwrdgap = document.getElementById('eotpafontwrdgap').value + "px";
 				  var eotpafontColor = document.getElementById('eotpafontColor').value;
 				  var eotpafontbgColor = document.getElementById('eotpafontbgColor').value;
+				  var eotpafontOpacity = opecdec2hex(document.getElementById('eotpafontOpacity').value,true);
+				  var eotpabackOpacity = opecdec2hex(document.getElementById('eotpabackOpacity').value,true);
+				  eotpafontColor = eotpafontColor.toString().concat(eotpafontOpacity.toString());
+				  eotpafontbgColor = eotpafontbgColor.toString().concat(eotpabackOpacity.toString());
 
 				  
 				  eotpapreview.style.fontFamily = eotpafontFamily;
@@ -828,14 +857,27 @@ details > p {
 					const txtstylary = txtstyl.split(";");
 					var txtstylarry = [];
 					txtstylary.forEach((crntelem) => { var aryprt = crntelem.split(":"); if(aryprt[0].length > 0) {txtstylarry[aryprt[0]] = aryprt[1];}});
+					var txtstylcolor = "";
+					var txtstylopec = "";
+					var txtstylopecity = 100;
 
 					document.getElementById('eotpafontFamily').value = txtstylarry['font-family'].replace("!important","");
 					document.getElementById('eotpafontSize').value = txtstylarry['font-size'].replace("px","");
 					document.getElementById('eotpafontWeight').value = txtstylarry['font-weight'].replace("!important","");
 					document.getElementById('eotpafontltrgap').value = txtstylarry['letter-spacing'].replace("px","");
 					document.getElementById('eotpafontwrdgap').value = txtstylarry['word-spacing'].replace("px","");
-					document.getElementById('eotpafontColor').value = txtstylarry['color'];
-					document.getElementById('eotpafontbgColor').value = eotpapreview.dataset.eotpabgcolor;
+					txtstylcolor = txtstylarry['color'];
+					if(txtstylcolor.length < 9) txtstylopec = "FF"; else txtstylopec = txtstylcolor.substr(7,2);
+					txtstylcolor = txtstylcolor.substr(0,7);
+					txtstylopecity = opecdec2hex(txtstylopec,false);
+					document.getElementById('eotpafontColor').value = txtstylcolor;
+					document.getElementById('eotpafontOpacity').value = txtstylopecity;
+					txtstylcolor = eotpapreview.dataset.eotpabgcolor;
+					if(txtstylcolor.length < 9) txtstylopec = "FF"; else txtstylopec = txtstylcolor.substr(7,2);
+					txtstylcolor = txtstylcolor.substr(0,7);
+					txtstylopecity = opecdec2hex(txtstylopec,false);
+					document.getElementById('eotpafontbgColor').value = txtstylcolor;
+					document.getElementById('eotpabackOpacity').value = txtstylopecity;
 					updatepreview();
 				}
 				function setelemstyles(eotpatitle,slno,eotpattl){
@@ -843,13 +885,18 @@ details > p {
 					var eotpapreview = document.getElementById('eotpapreview' + eotpatitleslno);
 					eotpatitle.innerText = eotpattl;
 					eotpatitle.dataset.boxid = slno;
+					var precount = 0;
 					var getcolors = '';
 					getcolors = eotpapreview.style.color;
 					if (getcolors == '') getcolors = 'rgb(0,0,0)';
-					var txcolors = getcolors.substring(4, getcolors.length-1).replace(' ', '').split(',');
+					if(getcolors.includes("rgba")) precount = 5; else precount = 4;
+					var txcolors = getcolors.substring(precount, getcolors.length-1).replace(' ', '').split(',');
+					if(txcolors.length < 4 || isNaN(txcolors[3])) txcolors[3] = 1;
 					getcolors = eotpapreview.style.backgroundColor;
 					if (getcolors == '') getcolors = 'rgb(0,0,0)';
-					var bgcolors = getcolors.substring(4, getcolors.length-1).replace(' ', '').split(',');
+					if(getcolors.includes("rgba")) precount = 5; else precount = 4;
+					var bgcolors = getcolors.substring(precount, getcolors.length-1).replace(' ', '').split(',');
+					if(txcolors.length < 4 || isNaN(bgcolors[3])) bgcolors[3] = 1;
 
 					document.getElementById('eotpafontFamily').value = eotpapreview.style.fontFamily.replaceAll('"','');
 					document.getElementById('eotpafontSize').value =  eotpapreview.style.fontSize.replace("px","");
@@ -858,6 +905,8 @@ details > p {
 					document.getElementById('eotpafontwrdgap').value = eotpapreview.style.wordSpacing.replace("px","");
 					document.getElementById('eotpafontColor').value = rgbToHex(txcolors[0],txcolors[1],txcolors[2]);
 					document.getElementById('eotpafontbgColor').value = rgbToHex(bgcolors[0],bgcolors[1],bgcolors[2]);
+					document.getElementById('eotpafontOpacity').value = (txcolors[3] * 100);
+					document.getElementById('eotpabackOpacity').value = (bgcolors[3] * 100);
 
 				}
 				function initelemstyles(slno){
@@ -876,6 +925,16 @@ details > p {
 					eotpapreview.style.color = txtstylarry['color'];
 					eotpapreview.style.backgroundColor = eotpapreview.dataset.eotpabgcolor;
 				}
+				function initpopbgstyles(){
+					var txtstylopec = "";
+					var txtstylopecity = 100;
+					var txtstylcolor = "<?php echo esc_html($poppbgcolor); ?>";
+					if(txtstylcolor.length < 9) txtstylopec = "80"; else txtstylopec = txtstylcolor.substr(7,2);
+					txtstylcolor = txtstylcolor.substr(0,7);
+					txtstylopecity = opecdec2hex(txtstylopec,false);
+					document.getElementById('eotpapopbackcolor').value = txtstylcolor;
+					document.getElementById('eotpapopbackOpacity').value = txtstylopecity;
+				}
 				function rgbToHex(r, g, b) {
 					return "#" + (1 << 24 | r << 16 | g << 8 | b).toString(16).slice(1);
 				}
@@ -883,6 +942,12 @@ details > p {
 					var usrspns = confirm('Are you sure to DELETE all the settings.?');
 					document.getElementById('emailotpauthn_resetdefaults').value = (usrspns?1:0);
 					return usrspns;
+				}
+				function updatebgcolor(){
+					var eotpapopbackcolor = document.getElementById('eotpapopbackcolor').value;
+					var eotpapopbackOpacity = opecdec2hex(document.getElementById('eotpapopbackOpacity').value,true);
+					var poppbgcolor = eotpapopbackcolor.toString().concat(eotpapopbackOpacity.toString());
+					document.getElementById('emailotpauthn_poppbgcolor').value = poppbgcolor;
 				}
 			</script>
 			<style>
@@ -990,7 +1055,10 @@ details > p {
 									<td width="50%" class="font0cell"><?php esc_html_e("Ltr Gap:","email-otp-authenticator"); ?><br><input id="eotpafontltrgap" type="number" min="-5" max="5" step="0.1" value="0" class="fontbox" onchange="updatepreview()" onkeyup="updatepreview()"/></td><td width="50%" class="font0cell"><?php esc_html_e("Wrd Gap:","email-otp-authenticator"); ?><br><input id="eotpafontwrdgap" type="number" min="-5" max="5" step="0.1" value="0" class="fontbox" onchange="updatepreview()" onkeyup="updatepreview()"/></td>
 									</tr>
 									<tr valign="top">
-									<td width="50%" class="font5cell"  style="padding-bottom:10px;"><?php esc_html_e("Text:","email-otp-authenticator"); ?><br><input type="color" value="#000000" id="eotpafontColor" onchange="updatepreview()" oninput="updatepreview()" /></td><td width="50%" class="font5cell" style="padding-bottom:10px;"><?php esc_html_e("Back:","email-otp-authenticator"); ?><br><input type="color" value="#ffffff" id="eotpafontbgColor" onchange="updatepreview()" oninput="updatepreview()" /></td>
+									<td width="50%" class="font5cell" ><?php esc_html_e("Text:","email-otp-authenticator"); ?><br><input type="color" value="#000000" id="eotpafontColor" onchange="updatepreview()" oninput="updatepreview()" /></td><td width="50%" class="font5cell"><?php esc_html_e("Back:","email-otp-authenticator"); ?><br><input type="color" value="#ffffff" id="eotpafontbgColor" onchange="updatepreview()" oninput="updatepreview()" /></td>
+									</tr>
+									<tr valign="top">
+									<td width="50%" class="font0cell" style="padding-bottom:7px !important;"><?php esc_html_e("Opacity:","email-otp-authenticator"); ?><br><input id="eotpafontOpacity" type="number" min="0" max="100" step="1" value="100" class="fontbox" onchange="updatepreview()" onkeyup="updatepreview()"/></td><td width="50%" class="font0cell" style="padding-bottom:7px !important;"><?php esc_html_e("Opacity:","email-otp-authenticator"); ?><br><input id="eotpabackOpacity" type="number" min="00" max="100" step="1" value="100" class="fontbox" onchange="updatepreview()" onkeyup="updatepreview()"/></td>
 									</tr>
 									</table>
 										</td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the title bar background color and font style of the authentication dialog box.","email-otp-authenticator"); ?></td>
@@ -1020,6 +1088,9 @@ details > p {
 									</tr>
 									*/ ?>
 								</table></td></tr>
+								<tr valign="top">
+									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Background","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php esc_html_e("Color:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackcolor" type="color" value="<?php echo esc_js( $eotpapopbackcolor ); ?>" onchange="updatebgcolor()" onkeyup="updatebgcolor()" style="block-size:25px;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php esc_html_e("Opacity:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackOpacity" type="number" min="00" max="100" step="1" value="<?php echo esc_js( $eotpapopbackOpacity ); ?>" class="fontbox" onchange="updatebgcolor()" onkeyup="updatebgcolor()" style="position:absolute;"/><input type="hidden" value="<?php echo esc_js( $poppbgcolor ); ?>" name="emailotpauthn_poppbgcolor" id="emailotpauthn_poppbgcolor" /></td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the background color and opacity of the popup authentication dialog box.","email-otp-authenticator"); ?></td>
+								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding: 20px 0px 5px 5px;"><h3 style="margin:0px;"><?php esc_html_e("Gesture","email-otp-authenticator"); ?></h3></td>
 								</tr>
@@ -1264,7 +1335,13 @@ details > p {
 										<td colspan="2"><h3><?php esc_html_e("HTMLcode","email-otp-authenticator"); ?></h3><p><strong>emailotpauthn-popup</strong> <?php esc_html_e("using this class you can add OTP Authenticator popup on your website","email-otp-authenticator"); ?></p><br><?php esc_html_e("Exmaple","email-otp-authenticator"); ?>:<code>&lt;div class="emailotpauthn-popup"&gt;&lt;a href="javascript:"&gt;Login&lt;/a&gt;&lt;/div&gt;</code></td>
 									</tr>
 									<tr valign="top">
-										<td colspan="2"><h3><?php esc_html_e("Shortcode","email-otp-authenticator"); ?></h3><strong>[email_otp_authn &nbsp;&nbsp;title="<?php esc_html_e("Authenticate with OTP","email-otp-authenticator"); ?>"]</strong><p><?php esc_html_e("Use this shortcode at anywhare required to display the popup link in your WordPress.","email-otp-authenticator"); ?></p></td>
+										<td colspan="2"><h3><?php esc_html_e("Shortcode","email-otp-authenticator"); ?></h3><strong>[email_otp_authn &nbsp;&nbsp;title="<?php esc_html_e("Login with OTP","email-otp-authenticator"); ?>"]</strong><p><?php esc_html_e("Use this shortcode at anywhare required to display the popup link in your WordPress.","email-otp-authenticator"); ?></p><br>
+										<strong><?php esc_html_e("Use these attributes in the ShortCode:","email-otp-authenticator"); ?>:</strong>
+										<ol>
+										<li><strong>title</strong> : <?php esc_html_e("Use it to define the email pop-up link text. Max: 250 Letters. Default : 'Authenticate with OTP'","email-otp-authenticator"); ?></li>
+										<li><strong>type</strong> : <?php esc_html_e("Use it to define the form appearance. Values : 'inline', 'popup' or 'autopopup'. Default : 'popup'.","email-otp-authenticator"); ?></li>
+										</ol>
+										</td>
 									</tr>
 								</table></td></tr>
 								<tr valign="top">
@@ -1298,16 +1375,17 @@ details > p {
 									</ol><br>
 									<strong>&#8667;&nbsp;<?php esc_html_e("These 2 attributes are available for effects","email-otp-authenticator"); ?>:</strong>
 									<ol>
-									<li><strong>title</strong> : <?php esc_html_e("Use it to define the email pop-up link text without html tags. Max: 250 Letters.","email-otp-authenticator"); ?></li>
-									<li><strong>type</strong> : <?php esc_html_e("Use it to define the effect of shortcode. Values: 'inline' or 'popup'. Default: 'popup'.","email-otp-authenticator"); ?></li>
+									<li><strong>title</strong> : <?php esc_html_e("Use it to define the email pop-up link text (without html tags). Max: 250 Letters. Default : 'Authenticate with OTP'","email-otp-authenticator"); ?></li>
+									<li><strong>type</strong> : <?php esc_html_e("Use it to define form appearance. Values : 'inline', 'popup' or 'autopopup'. Default : 'popup'.","email-otp-authenticator"); ?></li>
 									</ol><br>
-									<strong>&#8667;&nbsp;<?php esc_html_e("These 5 data-attributes are available to customize the form","email-otp-authenticator"); ?>:</strong> ( <?php esc_html_e("use 'data-' prefix in HTMLcode & Menus","email-otp-authenticator"); ?> )
+									<strong>&#8667;&nbsp;<?php esc_html_e("These 6 data-attributes are available to customize the form","email-otp-authenticator"); ?>:</strong> ( <?php esc_html_e("use 'data-' prefix in HTMLcode & Menus","email-otp-authenticator"); ?> )
 									<ol>
-									<li><strong>emerge_action</strong> : <?php esc_html_e("Use it to define Email OTP Action as described above. Default: 'login' [for logged out users] and 'verify_user' [for logged in users]","email-otp-authenticator"); ?></li>
-									<li><strong>header_submit</strong> : <?php esc_html_e("Use it to define the email pop-up box title. Max: 30 Letters, Default: 'OTP Verification'.","email-otp-authenticator"); ?></li>
-									<li><strong>header_verify</strong> : <?php esc_html_e("Use it to define the OTP pop-up box title. Max: 30 Letters, Default: 'OTP Verification'.","email-otp-authenticator"); ?></li>
-									<li><strong>button_submit</strong> : <?php esc_html_e("Use it to define the email pop-up box button caption. Max: 15 Letters, Default: 'Send OTP'.","email-otp-authenticator"); ?></li>
-									<li><strong>button_verify</strong> : <?php esc_html_e("Use it to define the OTP pop-up box button caption. Max: 15 Letters, Default: 'Verify OTP'.","email-otp-authenticator"); ?></li>
+									<li><strong>emerge_action</strong> : <?php esc_html_e("Use it to define Email OTP Action as described above. Default : 'login' [for logged out users] and 'verify_user' [for logged in users]","email-otp-authenticator"); ?></li>
+									<li><strong>header_submit</strong> : <?php esc_html_e("Use it to define the email pop-up box title. Max: 30 Letters, Default : 'OTP Verification'.","email-otp-authenticator"); ?></li>
+									<li><strong>header_verify</strong> : <?php esc_html_e("Use it to define the OTP pop-up box title. Max: 30 Letters, Default : 'OTP Verification'.","email-otp-authenticator"); ?></li>
+									<li><strong>button_submit</strong> : <?php esc_html_e("Use it to define the email pop-up box button caption. Max: 15 Letters, Default : 'Send OTP'.","email-otp-authenticator"); ?></li>
+									<li><strong>button_verify</strong> : <?php esc_html_e("Use it to define the OTP pop-up box button caption. Max: 15 Letters, Default : 'Verify OTP'.","email-otp-authenticator"); ?></li>
+									<li><strong>button_xclose</strong> : <?php esc_html_e("Use it to show or hide the OTP pop-up close button. Values : 'show' or 'hide'. Default : 'show'.","email-otp-authenticator"); ?></li>
 									</ol>
 									&nbsp;&nbsp;&nbsp;&nbsp;<b><?php esc_html_e("NOTE :","email-otp-authenticator"); ?></b><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php printf( esc_html__("The primary %1\$s emerge_action %2\$s attribute is required to process any other attributes.","email-otp-authenticator"),"<b>","</b>"); ?><br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php esc_html_e("Insert the 2FA shortcode on any page or in the same login or registration page as per convenience.","email-otp-authenticator"); ?>
 									<br><br><br>

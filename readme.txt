@@ -2,7 +2,7 @@
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, 2FA, Verify Users
 Tested up to: 6.8
-Stable tag: 6.0.1
+Stable tag: 6.1.1
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -163,6 +163,15 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 6.1.1 =
+* Released on: 29-Jun-2025
+* Fixed: The mobile menu popup bug has been fixed.
+* Added: Autopopup type for popup box has been added.
+* Added: Show/Hide option for popup box close button has been added.
+* Added: Opecity for all colors has been added in the form template.
+* Added: Custom background color and opacity added for the popup box.
+* Improved: The Protected Roles in Class files has been improved.
 
 = 6.0.1 =
 * Released on: 20-May-2025
@@ -400,6 +409,12 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 6.1.1 =
+Major rectifications made in this version. Upgrade if required.
+
+= 6.0.1 =
+Major rectifications made in this version. Upgrade if required.
 
 = 6.0.0 =
 Major rectifications made in this version. Upgrade if required.

@@ -38,7 +38,7 @@ if (!class_exists("emailotpauthnFront")) {
 			$type = "popup";
             $type = isset($atts["type"]) ? (empty(trim($atts["type"])) ? $type : $atts["type"]) : $type;
 
-			$type = substr(strtolower(trim(strip_tags($type))),0,7);
+			$type = substr(strtolower(trim(strip_tags($type))),0,12);
             $title = substr(trim(strip_tags($title)),0,250);
 
 			if($type=="inline") {
@@ -51,7 +51,8 @@ if (!class_exists("emailotpauthnFront")) {
 				if(!empty($obgetclean)) $button = $obgetclean;
 				//$inline_used = true;
 			} else {
-				$button = '<span class="emailotpauthn-shortcode emailotpauthn-popup"><a href="javascript:">' . $title . "</a></span>";
+				if($type!="autopopup") $type = "";
+				$button = '<span class="emailotpauthn-shortcode emailotpauthn-popup '. $type .'"><a href="javascript:">' . $title . "</a></span>";
 			}
 
             return $button;
@@ -104,6 +105,7 @@ if (!class_exists("emailotpauthnFront")) {
 			$inptbxcolor = get_fix_option('emailotpauthn_inptbxcolor','#FFFFDD');
 			$buttoncolor = get_fix_option('emailotpauthn_buttoncolor','#772200');
 			$bodybgcolor = get_fix_option('emailotpauthn_bodybgcolor','#DDAA88');
+			$poppbgcolor = get_fix_option('emailotpauthn_poppbgcolor','#00000080');
 			$hedrxtstyle = get_fix_option('emailotpauthn_hedrxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#ffffff;font-size:22px;font-weight:400!important;letter-spacing:0.2px;word-spacing:0px;');
 			$inptxtstyle = get_fix_option('emailotpauthn_inptxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#666666;font-size:16px;font-weight:400!important;letter-spacing:0px;word-spacing:0px;');
 			$butnxtstyle = get_fix_option('emailotpauthn_butnxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#ffffff;font-size:16px;font-weight:600!important;letter-spacing:0.5px;word-spacing:1px;');
@@ -119,6 +121,7 @@ if (!class_exists("emailotpauthnFront")) {
 				"buttoncolor"=>$buttoncolor,
 				"bodyxtstyle"=>$bodyxtstyle,
 				"bodybgcolor"=>$bodybgcolor,
+				"poppbgcolor"=>$poppbgcolor,
 				"extrnlsection"=>License_Allowed(true)
 				);
 			$emailotpauthncss = emailotpauthn_popup_extrnl_css($setextrnlvars);

@@ -5,13 +5,13 @@
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Account with an OTP only. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
  * Tested up to: 6.8
- * Version: 6.0.1
+ * Version: 6.1.1
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
  * Domain Path: /languages
  * WC requires at least: 6.6.0
- * WC tested up to: 9.4
+ * WC tested up to: 9.9
  * License: GPLv2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  
@@ -158,6 +158,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			register_setting('emailotpauthn', 'emailotpauthn_buttoncolor');
 			register_setting('emailotpauthn', 'emailotpauthn_bodyxtstyle');
 			register_setting('emailotpauthn', 'emailotpauthn_bodybgcolor');
+			register_setting('emailotpauthn', 'emailotpauthn_poppbgcolor');
 			register_setting('emailotpauthn', 'emailotpauthn_isoneinputbox');
 			register_setting('emailotpauthn', 'emailotpauthn_iscornrstyl');
 			register_setting('emailotpauthn', 'emailotpauthn_logination');
@@ -399,6 +400,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 		//*/ //Rating-Request
     } // END class wp_optimize_site
 } // END if(!class_exists('emailotpauthn'))
+//removeinextremestart (this function is used to activate the addon+prime service, and not required in the top licensed copy)
 function emailotpauthn_extremedemo_setup($getclassfile){
 	$setclassfile = $getclassfile;
 	$classdirnem = dirname(__FILE__);
@@ -482,10 +484,12 @@ function emailotpauthn_extremedemo_setup($getclassfile){
 	}
 	return $setclassfile;
 }
-
+//removeinextremeend
 if(class_exists('emailotpauthn'))
 {
+	//removeinextremestart (this line is used to activate the addon+prime service, and not required in the top licensed copy)
 	$classfile = emailotpauthn_extremedemo_setup($classfile);
+	//removeinextremeend
     // instantiate the plugin class
     $emailotpauthntemplate = new emailotpauthn();
 }

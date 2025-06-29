@@ -234,7 +234,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 			const eotpa_vactions = ["verify_user", "verify_all", "ratify_user", "ratify_all"];
 			$(".emailotpauthn-popup").each(function(){
 				var emailotpauthn_action = $(this).data("emerge_action");
-				var emailotpauthn_elemnt = (typeof emailotpauthn_action === "undefined") ? $(this).children("a") : $(this);
+				var emailotpauthn_elemnt = (typeof emailotpauthn_action === "undefined") ? $(this).find("a") : $(this);
 				
 				emailotpauthn_action = $.trim(emailotpauthn_elemnt.data("emerge_action"));
 				emailotpauthn_action = (typeof emailotpauthn_action === "undefined") ? "" : emailotpauthn_action.toLowerCase();
@@ -545,17 +545,18 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 			}
 		});
 		jQuery(".emailotpauthn-popup a").click(function(e) {
-			if($("#emailotpauthnlightbox #emailotpauthn_content").is(":visible")) {
-				return false;
-			}
 			if ($("#emailotpauthnlightbox").length < 1) {
 				return false;
 			}
+			if($("#emailotpauthnlightbox #emailotpauthn_content").is(":visible")) {
+				return false;
+			}
 			e.preventDefault();
-'.(($getextrnlvars["extrnlsection"]>2)?'
 			var targetelement = $(e.target).closest(".emailotpauthn-popup");
+			var putclosebox = ! targetelement.hasClass("noclosebox");
+'.(($getextrnlvars["extrnlsection"]>2)?'
 			var emailotpauthn_action = targetelement.data("emerge_action");
-			var emailotpauthn_elemnt = (typeof emailotpauthn_action === "undefined") ? targetelement.children("a") : targetelement;
+			var emailotpauthn_elemnt = (typeof emailotpauthn_action === "undefined") ? targetelement.find("a") : targetelement;
 			
 			var emlotp_data = emailotpauthn_elemnt.data();
 			var header_submit = (typeof emlotp_data["header_submit"] === "undefined") ?  "" : $.trim(emlotp_data["header_submit"]);
@@ -600,12 +601,11 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 				$(vn).find(".otpestatus").html("");
 				
 				var content =$(vn).find("#emailotpauthn_contact").html();
-				emailotpauthn_lightbox_content = 
-					"<div id=\"emailotpauthn_lightbox\">" +
-						"<div id=\"emailotpauthn_content\">" +
-						"<div class=\"close wp-exclude-emoji\"><span>&#x2716;</span></div>"  + content  +
-						"</div>" +	
-					"</div>";
+				emailotpauthn_lightbox_content = "<div id=\"emailotpauthn_lightbox\"><div id=\"emailotpauthn_content\">";
+				if(putclosebox) {
+					emailotpauthn_lightbox_content = emailotpauthn_lightbox_content + "<div class=\"close wp-exclude-emoji\"><span>&#x2716;</span></div>";
+				}
+				emailotpauthn_lightbox_content = emailotpauthn_lightbox_content + content + "</div></div>";
 				var defemailadr = window.localStorage.getItem("emailotpauthnemail" + myhostnem);
 				var defcheckbox = window.localStorage.getItem("emailotpauthncheck" + myhostnem);
 				if(defemailadr == null) defemailadr = "";
@@ -673,7 +673,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 			}
 			*/
 		}
-		emailotpauthn_inlineformload();
+'.(($getextrnlvars["extrnlsection"]>2)?'
 		function emailotpauthn_2faformload() {
 			var email2fardrct = srvrvls("is_2fa_redirect");
 			if(email2fardrct > 0){
@@ -699,10 +699,33 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 					}
 					$(eotpa2faform).find("#emailotpauthn-form #email").val(email2fa);
 					$(eotpa2faform).find("#generateOtp").click();
+					return true;
 				}
 			}
+			return false;
 		}
-		emailotpauthn_2faformload();
+':'').'
+		function emailotpauthn_autopopupload() {
+			var eotpa2faspan = document.querySelector(".emailotpauthn-popup.autopopup");
+			if(eotpa2faspan != null) {
+				var eotpa2falink = eotpa2faspan.getElementsByTagName("a")[0];
+				if(eotpa2falink != null) {
+					eotpa2falink.click();
+					return true;
+				}
+			}
+			return false;
+		}
+		function emailotpauthn_auto_2fa_inline_load() {
+			emailotpauthn_inlineformload();
+'.(($getextrnlvars["extrnlsection"]>2)?'
+			var is_2fa_found = emailotpauthn_2faformload();
+':'
+			var is_2fa_found = false;
+').'
+			if(! is_2fa_found) emailotpauthn_autopopupload();
+		}
+		emailotpauthn_auto_2fa_inline_load();
 	});';
 	return $emailotpauthnextrnlscript;
 }
@@ -711,15 +734,17 @@ function emailotpauthn_getbordercolor($brdrclr){
 	$hdn1 = 0;
 	$hdn2 = 0;
 	$hdn3 = 0;
+	$hdn4 = "";
 	$rtrnbrdrclr = str_replace("#","",$brdrclr);
-	if(strlen($rtrnbrdrclr)==6){
+	if(strlen($rtrnbrdrclr)==6 || strlen($rtrnbrdrclr)==8){
 		$hdn1 = hexdec(substr($rtrnbrdrclr,0,2));
 		if($hdn1 > 130) $hdn1 -= 40; else $hdn1 += 40;
 		$hdn2 = hexdec(substr($rtrnbrdrclr,2,2));
 		if($hdn2 > 130) $hdn2 -= 40; else $hdn2 += 40;
 		$hdn3 = hexdec(substr($rtrnbrdrclr,4,2));
 		if($hdn3 > 130) $hdn3 -= 40; else $hdn3 += 40;
-		$rtrnbrdrclr = "#". str_pad(dechex($hdn1),2,"0",STR_PAD_LEFT) . str_pad(dechex($hdn2),2,"0",STR_PAD_LEFT) . str_pad(dechex($hdn3),2,"0",STR_PAD_LEFT);
+		if(strlen($rtrnbrdrclr)==8) $hdn4 = substr($rtrnbrdrclr,6,2); else $hdn4 = "FF";
+		$rtrnbrdrclr = "#". str_pad(dechex($hdn1),2,"0",STR_PAD_LEFT) . str_pad(dechex($hdn2),2,"0",STR_PAD_LEFT) . str_pad(dechex($hdn3),2,"0",STR_PAD_LEFT) . $hdn4;
 	} else {
 		$rtrnbrdrclr = "#" . $rtrnbrdrclr;
 	}
@@ -732,7 +757,7 @@ function emailotpauthn_popup_extrnl_css($getextrnlvars){
 	$emailotpauthnextrnlcss = '';
 	if(!$getextrnlvars["isoneinputbox"]) $emailotpauthnextrnlcss = '#emailotpauthn_content .eotpafni {width:1.1em;line-height:1;margin:0px 7px;padding:0px 0px 2px 0px;text-align:center;appearance:textfield;display:inline-block;' . esc_html( $getextrnlvars["inptxtstyle"] ) . 'font-size:2em!important;background:' . esc_html( $getextrnlvars["inptbxcolor"] ) . '!important;border:2px solid ' . esc_html( $inptbrdrclr ) . ';border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'6').'px;}';
 
-    $emailotpauthnextrnlcss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{/*all:initial;all:unset;all:revert;*/font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-bottom-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-bottom-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;padding:30px;background: ' . esc_html( $getextrnlvars["bodybgcolor"] ) . ';}#submitotpsec{display:none}' . ( $emailotpauthnextrnlcss ) . '.emailotpauthninlinebox #emailotpauthn_content form label, #emailotpauthn_lightbox #emailotpauthn_content form label,{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:block;}#email_message,#otp_message,#sbmitedemail{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:inline-block;}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;}.emailotpauthninlinebox #emailotpauthn_content form .req,#emailotpauthn_lightbox #emailotpauthn_content form .req{color:red;font-size:1em;display:inline-block}.emailotpauthninlinebox #emailotpauthn_content .eotpafi,#emailotpauthn_lightbox #emailotpauthn_content .eotpafi,.emailotpauthninlinebox #emailotpauthn_content form textarea,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;border:2px solid ' . esc_html( $inptbrdrclr ) . ';' . esc_html( $getextrnlvars["inptxtstyle"] ) . 'display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields,.input_otp{text-align:center!important;background:' . esc_html( $getextrnlvars["inptbxcolor"] ) . '!important;}.emailotpauthninlinebox #emailotpauthn_content form input[type=submit],#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;background:' . esc_html( $getextrnlvars["buttoncolor"] ) . ';' . esc_html( $getextrnlvars["butnxtstyle"] ) . 'width:100%!important;padding:0 0;margin-top:10px;border:2px solid ' . esc_html( $butnbrdrclr ) . ';}.emailotpauthninlinebox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp,#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:#e73e34!important;padding:0;outline:0}.emailotpauthninlinebox #emailotpauthn_content form input[type=submit]:disabled,#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;z-index:9999999}@media (max-width:767px){#emailotpauthn-body{padding:10px}.emailotpauthninlinebox,#emailotpauthn_lightbox{width:90%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:70%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:60%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}.emailotpauthninlinebox{width:100%;height:100%;text-align:center;clear:both}#emailotpauthn_lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAA9JREFUeNpiYGBg2AwQYAAAuAC01qHx9QAAAABJRU5ErkJggg==);text-align:center;z-index:999999!important;clear:both}.emailotpauthninlinebox #emailotpauthn_content,#emailotpauthn_lightbox #emailotpauthn_content{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;background:' . esc_html( $getextrnlvars["bodybgcolor"] ) . ';color:#333;margin:10% auto 0;position:relative;z-index:999999;padding:0;font-size:15px!important;height:260px;overflow:initial;max-width:450px}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{display:block;float:right;text-align:right;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;margin-top:-4px;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,.emailotpauthninlinebox .emailotpauthnmsg:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}.emailotpauthninlinebox .heading,#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-top-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;background: ' . esc_html( $getextrnlvars["headercolor"] ) . '!important;}.emailotpauthninlinebox .heading h3,#emailotpauthn_lightbox .heading h3{border:none;margin-top:1px;margin-bottom:2px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . '}span.emailotpauthn-shortcode.emailotpauthn-popup{border:0px solid #ccc;padding:8px 10px;border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'10').'px} input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; margin: 0; } input[type=number] { -moz-appearance: textfield; }#rememberemaildiv{float:left;width:100%;position:relative;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrtermsdiv{float:left;display:inline-block;}#showrgstrtermsdiv>div,#showrmbremaildiv>div':'#rememberemaildiv>div').'{float:left;width:15px;height:15px;display:inline-block;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrterms,':'').'#rememberemail{padding:0px!important;min-height:15px!important;margin-top:9px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use,':'').'#remember_email{display:inline-block!important;margin-top:12px;margin-left:5px;font-size:small!important;float:left;line-height:12px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use>a{text-decoration:none;}#showrmbremaildiv{float:right;display:inline-block;}':'');
+    $emailotpauthnextrnlcss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{/*all:initial;all:unset;all:revert;*/font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-bottom-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-bottom-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;padding:30px;min-height:210px;background: ' . esc_html( $getextrnlvars["bodybgcolor"] ) . ';}#submitotpsec{display:none}' . ( $emailotpauthnextrnlcss ) . '.emailotpauthninlinebox #emailotpauthn_content form label, #emailotpauthn_lightbox #emailotpauthn_content form label,{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:block;}#email_message,#otp_message,#sbmitedemail{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:inline-block;}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;}.emailotpauthninlinebox #emailotpauthn_content form .req,#emailotpauthn_lightbox #emailotpauthn_content form .req{color:red;font-size:1em;display:inline-block}.emailotpauthninlinebox #emailotpauthn_content .eotpafi,#emailotpauthn_lightbox #emailotpauthn_content .eotpafi,.emailotpauthninlinebox #emailotpauthn_content form textarea,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;border:2px solid ' . esc_html( $inptbrdrclr ) . ';' . esc_html( $getextrnlvars["inptxtstyle"] ) . 'display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields,.input_otp{text-align:center!important;background:' . esc_html( $getextrnlvars["inptbxcolor"] ) . '!important;}.emailotpauthninlinebox #emailotpauthn_content form input[type=submit],#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;background:' . esc_html( $getextrnlvars["buttoncolor"] ) . ';' . esc_html( $getextrnlvars["butnxtstyle"] ) . 'width:100%!important;padding:0 0;margin-top:10px;border:2px solid ' . esc_html( $butnbrdrclr ) . ';}.emailotpauthninlinebox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp,#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:#e73e34!important;padding:0;outline:0}.emailotpauthninlinebox #emailotpauthn_content form input[type=submit]:disabled,#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;z-index:9999999}@media (max-width:767px){#emailotpauthn-body{padding:10px}.emailotpauthninlinebox,#emailotpauthn_lightbox{width:90%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:70%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:60%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}.emailotpauthninlinebox{width:100%;height:100%;text-align:center;clear:both}#emailotpauthn_lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background-color:' . esc_html( $getextrnlvars["poppbgcolor"] ) . ';text-align:center;z-index:999999!important;clear:both}.emailotpauthninlinebox #emailotpauthn_content,#emailotpauthn_lightbox #emailotpauthn_content{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;color:#333;margin:10% auto 0;position:relative;z-index:999999;padding:0;font-size:15px!important;overflow:initial;max-width:450px}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{display:block;float:right;text-align:right;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;margin-top:-4px;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,.emailotpauthninlinebox .emailotpauthnmsg:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}.emailotpauthninlinebox .heading,#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-top-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;background: ' . esc_html( $getextrnlvars["headercolor"] ) . '!important;}.emailotpauthninlinebox .heading h3,#emailotpauthn_lightbox .heading h3{border:none;margin-top:1px;margin-bottom:2px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . '}span.emailotpauthn-shortcode.emailotpauthn-popup{border:0px solid #ccc;padding:8px 10px;border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'10').'px} input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; margin: 0; } input[type=number] { -moz-appearance: textfield; }#rememberemaildiv{float:left;width:100%;position:relative;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrtermsdiv{float:left;display:inline-block;}#showrgstrtermsdiv>div,#showrmbremaildiv>div':'#rememberemaildiv>div').'{float:left;width:15px;height:15px;display:inline-block;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrterms,':'').'#rememberemail{padding:0px!important;min-height:15px!important;margin-top:9px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use,':'').'#remember_email{display:inline-block!important;margin-top:12px;margin-left:5px;font-size:small!important;float:left;line-height:12px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use>a{text-decoration:none;}#showrmbremaildiv{float:right;display:inline-block;}':'');
 	return $emailotpauthnextrnlcss;
 }
 
