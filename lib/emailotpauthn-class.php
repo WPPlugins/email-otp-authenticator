@@ -23,11 +23,42 @@ if (!class_exists("emailotpauthnFront")) {
                 return;
             }
             //front-end hooks action
+			$this->emailotpauthn_formtexts();
             add_action("wp_footer", [&$this, "emailotpauthn_popup_html"]);
             add_action("wp_ajax_nopriv_emailotpauthnaction", [ &$this, "emailotpauthn_login_action", ]); // for logged-out users only.
             add_action("wp_enqueue_scripts", [ &$this, "emailotpauthn_enqueue_scripts_hooks", ],9999);
             add_shortcode("email_otp_authn", [&$this, "email_otp_authn_func"]);
         } // END public function __construct
+
+		public function emailotpauthn_formtexts(){
+			global $extrnlcvrbl,$formtexts;
+			if(!isset($formtexts) || empty($formtexts)) emailotpauthn_load_notesntexts();
+			$formnoticentxt = get_fix_option("emailotpauthn_formnoticentxt","not_initiated");
+			if(strcasecmp($formnoticentxt,"not_initiated")==0){
+				if(isset($formtexts) && !empty($formtexts)){
+					$newnoticentxt = "";
+					for ($nodx = 0; $nodx < count($formtexts); $nodx++) {
+						if(isset($formtexts[$nodx][2]) && !empty($formtexts[$nodx][2])){
+							if(!isset($extrnlcvrbl[$nodx]) || empty($extrnlcvrbl[$nodx])){
+								$extrnlcvrbl[$nodx] = $formtexts[$nodx][2];
+								$newnoticentxt .= $formtexts[$nodx][2] . "#-ntbreak-#";
+							}
+						}
+					}
+					$newnoticentxt = trim($newnoticentxt,"#-ntbreak-#");
+					update_option("emailotpauthn_formnoticentxt", $newnoticentxt);
+				}
+			} else {
+				$formnoticentxt = "#-ntbreak-#" . $formnoticentxt;
+				$savednoticentxt = explode("#-ntbreak-#",$formnoticentxt);
+				for ($nodx = 0; $nodx < count($savednoticentxt); $nodx++) {
+					if(isset($savednoticentxt[$nodx])){
+						$extrnlcvrbl[$nodx] = $savednoticentxt[$nodx];
+						$formtexts[$nodx][2] = $extrnlcvrbl[$nodx];
+					}
+				}
+			}
+		}
 
         public function email_otp_authn_func($atts)
         {
@@ -106,6 +137,26 @@ if (!class_exists("emailotpauthnFront")) {
 			$buttoncolor = get_fix_option('emailotpauthn_buttoncolor','#772200');
 			$bodybgcolor = get_fix_option('emailotpauthn_bodybgcolor','#DDAA88');
 			$poppbgcolor = get_fix_option('emailotpauthn_poppbgcolor','#00000080');
+			$poppboxblur = get_fix_option('emailotpauthn_poppboxblur',0);
+			$popupbgblur = get_fix_option('emailotpauthn_popupbgblur',0);
+			$frmbrdrwdth = get_fix_option('emailotpauthn_frmbrdrwdth',0);
+			$frmbrdrcolr = get_fix_option('emailotpauthn_frmbrdrcolr','#ffffff');
+			if($poppboxblur > 100)
+				$poppboxblur = 50;
+			elseif($poppboxblur < 0)
+				$poppboxblur = 0;
+			else
+				$poppboxblur = number_format($poppboxblur / 2,2);
+			if($popupbgblur > 100)
+				$popupbgblur = 50;
+			elseif($popupbgblur < 0)
+				$popupbgblur = 0;
+			else
+				$popupbgblur = number_format($popupbgblur / 2,2);
+			if($frmbrdrwdth > 50)
+				$frmbrdrwdth = 50;
+			elseif($frmbrdrwdth < 0)
+				$frmbrdrwdth = 0;
 			$hedrxtstyle = get_fix_option('emailotpauthn_hedrxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#ffffff;font-size:22px;font-weight:400!important;letter-spacing:0.2px;word-spacing:0px;');
 			$inptxtstyle = get_fix_option('emailotpauthn_inptxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#666666;font-size:16px;font-weight:400!important;letter-spacing:0px;word-spacing:0px;');
 			$butnxtstyle = get_fix_option('emailotpauthn_butnxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#ffffff;font-size:16px;font-weight:600!important;letter-spacing:0.5px;word-spacing:1px;');
@@ -122,6 +173,10 @@ if (!class_exists("emailotpauthnFront")) {
 				"bodyxtstyle"=>$bodyxtstyle,
 				"bodybgcolor"=>$bodybgcolor,
 				"poppbgcolor"=>$poppbgcolor,
+				"poppboxblur"=>$poppboxblur,
+				"popupbgblur"=>$popupbgblur,
+				"frmbrdrwdth"=>$frmbrdrwdth,
+				"frmbrdrcolr"=>$frmbrdrcolr,
 				"extrnlsection"=>License_Allowed(true)
 				);
 			$emailotpauthncss = emailotpauthn_popup_extrnl_css($setextrnlvars);

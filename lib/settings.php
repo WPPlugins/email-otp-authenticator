@@ -171,6 +171,12 @@ details > p {
 					foreach ($emailotpauthn_options as $emailotpauthn_option) {
 						delete_option($emailotpauthn_option);
 					}
+					global $extrnlcvrbl, $inline_used, $extrnlvrbl, $formtexts;
+					unset($extrnlcvrbl);
+					unset($inline_used);
+					unset($extrnlvrbl);
+					unset($formtexts);
+					emailotpauthn_load_notesntexts();
 				}
 				$firelimit = get_fix_option('emailotpauthn_firelimit',0);
 				$duralimit = get_fix_option('emailotpauthn_duralimit',0);
@@ -190,6 +196,12 @@ details > p {
 				$bodyxtstyle = get_fix_option('emailotpauthn_bodyxtstyle','font-family:Verdana, Geneva, sans-serif!important;color:#000000;font-size:16px;font-weight:400!important;letter-spacing:0px;word-spacing:0px;');
 				$bodybgcolor = get_fix_option('emailotpauthn_bodybgcolor','#DDAA88');
 				$poppbgcolor = get_fix_option('emailotpauthn_poppbgcolor','#00000080');
+				$poppboxblur = get_fix_option('emailotpauthn_poppboxblur',0);
+				$popupbgblur = get_fix_option('emailotpauthn_popupbgblur',0);
+				$frmbrdrwdth = get_fix_option('emailotpauthn_frmbrdrwdth',0);
+				$frmbrdrcolr = get_fix_option('emailotpauthn_frmbrdrcolr','#ffffff');
+				$formnoticentxt = get_fix_option('emailotpauthn_formnoticentxt','not_initiated');
+
 
 				$redirecturl = get_fix_option('emailotpauthn_redirect_url',"");
 				$redirect2faurl = get_fix_option('emailotpauthn_redirect2faurl',"");
@@ -247,6 +259,18 @@ details > p {
 					$tokenvlidfrgst = 1440;
 					update_option("emailotpauthn_tokenvlidfrgst", $tokenvlidfrgst);
 				}
+				if($poppboxblur > 100){
+					$poppboxblur = 100;
+					update_option("emailotpauthn_poppboxblur", $poppboxblur);
+				}
+				if($popupbgblur > 100){
+					$popupbgblur = 100;
+					update_option("emailotpauthn_popupbgblur", $popupbgblur);
+				}
+				if($frmbrdrwdth > 50){
+					$frmbrdrwdth = 50;
+					update_option("emailotpauthn_frmbrdrwdth", $frmbrdrwdth);
+				}
 				
 				if($firelimit < 0){
 					$firelimit = 0;
@@ -275,6 +299,18 @@ details > p {
 				if($tokenvlidfrgst < 0){
 					$tokenvlidfrgst = 0;
 					update_option("emailotpauthn_tokenvlidfrgst", $tokenvlidfrgst);
+				}
+				if($poppboxblur < 0){
+					$poppboxblur = 0;
+					update_option("emailotpauthn_poppboxblur", $poppboxblur);
+				}
+				if($popupbgblur < 0){
+					$popupbgblur = 0;
+					update_option("emailotpauthn_popupbgblur", $popupbgblur);
+				}
+				if($frmbrdrwdth < 0){
+					$frmbrdrwdth = 0;
+					update_option("emailotpauthn_frmbrdrwdth", $frmbrdrwdth);
 				}
 
 				$isontokenaddon = "";
@@ -662,6 +698,12 @@ details > p {
 					disableElems(selects , table_state);
 					disableElems(textareas , table_state);
 					disableElems(buttons , table_state);
+					if(check_id == "emailotpauthn_enable"){
+						var nmecells = document.getElementsByClassName("nmecells");
+						for (var i = 0; i < nmecells.length; i++) {
+							nmecells[i].contentEditable = !table_state;
+						}
+					}
 				}
 				function putexternalcss(){
 					var externalcssbox = document.getElementById("emailotpauthn_mdfdextrnalcss_ta");
@@ -716,6 +758,9 @@ details > p {
 						}
 						//*/
 						/*/
+						if(elems[i].id == "notesmsgtable" || elems[i].id == "nmbuttondiv"){
+							alert("idf");
+						}
 						if(elems[i].type == "checkbox"){
 							if(state)
 								elems[i].setAttribute("onclick", "return false;");
@@ -949,6 +994,40 @@ details > p {
 					var poppbgcolor = eotpapopbackcolor.toString().concat(eotpapopbackOpacity.toString());
 					document.getElementById('emailotpauthn_poppbgcolor').value = poppbgcolor;
 				}
+				function changenmbutton(){
+					var nmbuttondiv = document.getElementById('nmbuttondiv');
+					nmbuttondiv.innerText = "Confirm The Changes";
+					nmbuttondiv.style.background = "#ffdd99";
+				}
+				function modifynoticentext(){
+					var maintbl = document.getElementById('emailotpauthn_enable').checked;
+					if(maintbl){
+						var nmbuttondiv = document.getElementById('nmbuttondiv');
+						if(nmbuttondiv.innerText.toUpperCase() == "Confirm The Changes".toUpperCase()){
+							var notesmsgtable = document.getElementById('notesmsgtable');
+							var notesmsgtexts = "";
+							for (i = 1; i < notesmsgtable.rows.length; i++) {
+								notesmsgtexts = notesmsgtexts + notesmsgtable.rows[i].cells[3].textContent.replace("#-ntbreak-#", "");
+								if(i < (notesmsgtable.rows.length-1)) notesmsgtexts = notesmsgtexts + "#-ntbreak-#";
+							}
+							document.getElementById('emailotpauthn_formnoticentxt').value = notesmsgtexts;
+							nmbuttondiv.innerText = "Save The Changes";
+							nmbuttondiv.style.background = "#99ffff";
+						} else if(nmbuttondiv.innerText.toUpperCase() == "Save The Changes".toUpperCase()){
+							nmbuttondiv.disabled = true;
+							nmbuttondiv.innerText = "Modifing...";
+							nmbuttondiv.style.background = "#bbbbbb";
+							document.getElementById('submit').click();
+						} else if(nmbuttondiv.innerText.toUpperCase() == "Modify Notes & Messages".toUpperCase()){
+							nmbuttondiv.innerText = "Edit Phrase to Modify Them";
+						} else if(nmbuttondiv.innerText.toUpperCase() == "Edit Phrase to Modify Them".toUpperCase()){
+							nmbuttondiv.innerText = "Modify Notes & Messages";
+						}
+					} else {
+						disablednote();
+					}
+					
+				}
 			</script>
 			<style>
 				.block { display: table; }
@@ -1072,24 +1151,15 @@ details > p {
 									<tr valign="top">
 										<td width="9%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Body","email-otp-authenticator"); ?></td><td width="12%" class="smpltxttd"><div id="eotpapreview3" class="sampletxt" onclick="toggledsgnbox(3,'Body')" data-eotpabgcolor="<?php echo esc_js( $bodybgcolor ); ?>" data-eotpatxtstyl="<?php echo esc_js( $bodyxtstyle ); ?>"><?php esc_html_e("Sample Text","email-otp-authenticator"); ?></div><input type="hidden" value="<?php echo esc_js( $bodybgcolor ); ?>" name="emailotpauthn_bodybgcolor" id="emailotpauthn_bodybgcolor" /><input type="hidden" value="<?php echo esc_js( $bodyxtstyle ); ?>" name="emailotpauthn_bodyxtstyle" id="emailotpauthn_bodyxtstyle" /></td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the body background color and font style of the authentication dialog box.","email-otp-authenticator"); ?></td>
 									</tr>
-									<?php /*
-									<td width="50%" style="padding:5px;text-align:center;" ><button style="color:#000;background-color:#0dfde4;border-color:#0dfde4;">Reset</button></td><td width="50%" style="padding:0;text-align:center;" ><button style="color:#fff;background-color:#0d6efd;border-color:#0d6efd;">Select</button></td>
-									<tr valign="top">
-										<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label style="color:#000000;"><?php esc_html_e("Headers","email-otp-authenticator"); ?> </label>&#9;&#9;<label><?php esc_html_e("Back","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $headercolor ); ?>" name="emailotpauthn_headercolor" id="emailotpauthn_headercolor" />&#9;&#9;<label><?php esc_html_e("Font","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $hedrxtstyle ); ?>" name="emailotpauthn_hedrxtstyle" id="emailotpauthn_hedrxtstyle" /></pre></th><td width="60%"><?php esc_html_e("Set the title bar background color and font color of authentication dialog box.","email-otp-authenticator"); ?></td>
-									</tr>
-									<tr valign="top">
-										<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label style="color:#000000;"><?php esc_html_e("Inputs","email-otp-authenticator"); ?> </label>&#9;<label><?php esc_html_e("Back","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $inptbxcolor ); ?>" name="emailotpauthn_inptbxcolor" id="emailotpauthn_inptbxcolor" />&#9;&#9;<label><?php esc_html_e("Font","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $inptxtstyle ); ?>" name="emailotpauthn_inptxtstyle" id="emailotpauthn_inptxtstyle" /></pre></th><td width="60%"><?php esc_html_e("Set the input box background color and font color of authentication dialog box.","email-otp-authenticator"); ?></td>
-									</tr>
-									<tr valign="top">
-										<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label style="color:#000000;"><?php esc_html_e("Buttons","email-otp-authenticator"); ?> </label>&#9;&#9;<label><?php esc_html_e("Back","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $buttoncolor ); ?>" name="emailotpauthn_buttoncolor" id="emailotpauthn_buttoncolor" />&#9;&#9;<label><?php esc_html_e("Font","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $butnxtstyle ); ?>" name="emailotpauthn_butnxtstyle" id="emailotpauthn_butnxtstyle" /></pre></th><td width="60%"><?php esc_html_e("Set the button background color and font color of authentication dialog box.","email-otp-authenticator"); ?></td>
-									</tr>
-									<tr valign="top">
-										<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label style="color:#000000;"><?php esc_html_e("Body","email-otp-authenticator"); ?> </label>&#9;&#9;<label><?php esc_html_e("Back","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $bodybgcolor ); ?>" name="emailotpauthn_bodybgcolor" id="emailotpauthn_bodybgcolor" />&#9;&#9;<label><?php esc_html_e("Font","email-otp-authenticator"); ?>: </label><input type="color" value="<?php echo esc_js( $bodyxtstyle ); ?>" name="emailotpauthn_bodyxtstyle" id="emailotpauthn_bodyxtstyle" /></pre></th><td width="60%"><?php esc_html_e("Set the body background color and font color of authentication dialog box.","email-otp-authenticator"); ?></td>
-									</tr>
-									*/ ?>
 								</table></td></tr>
 								<tr valign="top">
-									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Background","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php esc_html_e("Color:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackcolor" type="color" value="<?php echo esc_js( $eotpapopbackcolor ); ?>" onchange="updatebgcolor()" onkeyup="updatebgcolor()" style="block-size:25px;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<?php esc_html_e("Opacity:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackOpacity" type="number" min="00" max="100" step="1" value="<?php echo esc_js( $eotpapopbackOpacity ); ?>" class="fontbox" onchange="updatebgcolor()" onkeyup="updatebgcolor()" style="position:absolute;"/><input type="hidden" value="<?php echo esc_js( $poppbgcolor ); ?>" name="emailotpauthn_poppbgcolor" id="emailotpauthn_poppbgcolor" /></td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the background color and opacity of the popup authentication dialog box.","email-otp-authenticator"); ?></td>
+									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Border","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;&ensp;&ensp;&ensp;<?php esc_html_e("Color:","email-otp-authenticator"); ?>&nbsp;<input name="emailotpauthn_frmbrdrcolr" id="emailotpauthn_frmbrdrcolr" type="color" value="<?php echo esc_js( $frmbrdrcolr ); ?>" style="block-size:25px;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;<?php esc_html_e("Width:","email-otp-authenticator"); ?>&nbsp;<input name="emailotpauthn_frmbrdrwdth" id="emailotpauthn_frmbrdrwdth" type="number" min="00" max="50" step="1" value="<?php echo esc_js( $frmbrdrwdth ); ?>" class="fontbox" style="position:absolute;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;px</td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the form border color and width of the authentication dialog box.","email-otp-authenticator"); ?><br><?php esc_html_e("Put width 0 to remove the border, and max 50 px.","email-otp-authenticator"); ?></td>
+								</tr>
+								<tr valign="top">
+									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Backdrop","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;<?php esc_html_e("Color:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackcolor" type="color" value="<?php echo esc_js( $eotpapopbackcolor ); ?>" onchange="updatebgcolor()" onkeyup="updatebgcolor()" style="block-size:25px;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;&ensp;&ensp;<?php esc_html_e("Opacity:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackOpacity" type="number" min="00" max="100" step="1" value="<?php echo esc_js( $eotpapopbackOpacity ); ?>" class="fontbox" onchange="updatebgcolor()" onkeyup="updatebgcolor()" style="position:absolute;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%<input type="hidden" value="<?php echo esc_js( $poppbgcolor ); ?>" name="emailotpauthn_poppbgcolor" id="emailotpauthn_poppbgcolor" /></td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the back layer color and opacity of the popup authentication dialog box.","email-otp-authenticator"); ?></td>
+								</tr>
+								<tr valign="top">
+									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Blur","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;<?php esc_html_e("Form:","email-otp-authenticator"); ?>&nbsp;<input type="number" class="fontbox" value="<?php echo esc_js( $poppboxblur ); ?>" name="emailotpauthn_poppboxblur" id="emailotpauthn_poppboxblur" min="0" max="100"/> %&nbsp;&nbsp;&nbsp;&nbsp;<?php esc_html_e("Backdrop:","email-otp-authenticator"); ?>&nbsp;<input type="number" class="fontbox" value="<?php echo esc_js( $popupbgblur ); ?>" name="emailotpauthn_popupbgblur" id="emailotpauthn_popupbgblur" min="0" max="100"/> %</td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the blur effect for the box and background of the popup authentication dialog box.","email-otp-authenticator"); ?><br><?php esc_html_e("Put 0 to deactivate, max 100 %. The blur feature is not supported in older browsers.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding: 20px 0px 5px 5px;"><h3 style="margin:0px;"><?php esc_html_e("Gesture","email-otp-authenticator"); ?></h3></td>
@@ -1100,6 +1170,33 @@ details > p {
 								<tr valign="top">
 									<th width="40%" style="padding: 20px 0px 30px 20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_isoneinputbox" id="emailotpauthn_isoneinputbox" <?php checked(get_fix_option('emailotpauthn_isoneinputbox',0),1); ?> > <label for="emailotpauthn_isoneinputbox"><?php esc_html_e("Display single textbox for 6 digit OTP","email-otp-authenticator"); ?></label></div></th><td width="60%" style="padding: 15px 10px 30px 10px;"><?php esc_html_e("Enable this option to display single input box for 6 digit OTP in authentication dialog box.","email-otp-authenticator"); ?><br/><?php esc_html_e("Disable this option to display 6 separate input boxes for 6 digit OTP.","email-otp-authenticator"); ?></td>
 								</tr>
+								<tr valign="top">
+									<th width="40%" style="padding: 20px 0px 0px 20px;"><?php esc_html_e("Form Notes & Messages:","email-otp-authenticator"); ?></th><td width="60%" style="padding: 15px 10px 0px 10px;"><?php esc_html_e("These texts and messages are used in OTP authentication dialog boxes or other user interfaces.","email-otp-authenticator"); ?><br><?php esc_html_e("Modify the PHRASES to your preferred language or sentence if needed.","email-otp-authenticator"); ?></td>
+								</tr>
+								<tr valign="top">
+									<td width="100%" colspan="2" style="padding: 10px 30px 0px 20px;">
+									<style>.nmtbl{color:#000!important;display:block;height:400px!important;max-height:400px!important;overflow-y:scroll!important;border-spacing:0px;}.nmtr:nth-child(even){background-color:#dddddd;}.nmtr{height:20px;}.nmth{position:sticky;top:0;z-index:1;background:#bbb;}.nmtd{padding:2px 5px !important;}.nmtdf{width:4%;}.nmtds{width:40%;}.nmtdm{width:16%;}#nmbuttondiv{font-weight:bold;font-size:1em;display:inline-block;color:blue;border:1px solid #CCC;background:#ccf;box-shadow: 0 0 5px -1px rgba(0,0,0,0.2);cursor:pointer;vertical-align:middle;width:100%;padding:5px;text-align:center;}#nmbuttondiv:active{color:maroon;background:#f9f;box-shadow: 0 0 5px -1px rgba(0,0,0,0.6);}</style>
+									<table width="100%" border="1px solid #000000" class="nmtbl" id="notesmsgtable">
+										<tr class="nmtr"><th class="nmth nmtd nmtds">SL</th><th class="nmth nmtd nmtds">Module</th><th class="nmth nmtd nmtdm">Purpose</th><th class="nmth nmtd nmtds">Phrase</th></tr>
+										<?php 
+										global $formtexts;
+										if(isset($formtexts) && !empty($formtexts)){
+											for ($nodx = 0; $nodx <= count($formtexts); $nodx++) {
+												if(isset($formtexts[$nodx][0]) && !empty($formtexts[$nodx][0]) && isset($formtexts[$nodx][1]) && !empty($formtexts[$nodx][1]) && isset($formtexts[$nodx][2]) && !empty($formtexts[$nodx][2])){
+													?>
+													<tr class="nmtr"><td class="nmtd nmtdf"><?php echo str_pad($nodx,2,"0",STR_PAD_LEFT); ?></td><td class="nmtd nmtds"><?php echo $formtexts[$nodx][0]; ?></td><td class="nmtd nmtdm"><?php echo $formtexts[$nodx][1]; ?></td><td class="nmtd nmtds nmecells" contenteditable  oninput="changenmbutton()"><?php echo $formtexts[$nodx][2]; ?></td></tr>
+													<?php
+												}
+											}
+										}
+										?>
+									</table>
+									</td>
+								</tr>
+								<tr valign="top"><td width="100%" colspan="2" style="padding: 5px 40px 30px 20px;">
+									<input type="hidden" value="<?php echo esc_js( $formnoticentxt ); ?>" name="emailotpauthn_formnoticentxt" id="emailotpauthn_formnoticentxt" />
+									<div id="nmbuttondiv" onclick="modifynoticentext()">Modify Notes & Messages</div>
+								</td></tr>
 							</table></td></tr>
 							<tr class="tabcontent login"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">

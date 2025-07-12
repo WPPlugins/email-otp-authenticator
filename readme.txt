@@ -2,7 +2,7 @@
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, 2FA, Verify Users
 Tested up to: 6.8
-Stable tag: 6.1.1
+Stable tag: 6.2.0
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -52,12 +52,13 @@ The facilities of this plugin will put your website far ahead of everyone else. 
 * Allow specific email providers.
 
 **Operational Features :**
-* Manage complete form css.
+* Manage complete form CSS.
 * Customize email to send OTP.
 * Supportcode to change the language.
 * Generate OTP attempts log for review.
 * Customize popup and inline form layout.
 * Create Menus, Links or Buttons for popup.
+* Manage complete form template without CSS.
 * Use multiple inline & popup forms in one page.
 * Operate through Menu editor, Shortcode or HTMLcode.
 * Customize with our external functions and support code.
@@ -164,14 +165,22 @@ Installing the plugin:
 
 == Changelog ==
 
+= 6.2.0 =
+* Released on: 07-Jul-2025
+* Added: Editable form text and notes have been added to the template.
+* Added: Popup box and backdrop blur effect added to the template.
+* Added: OTP form border and color added to the template.
+* Rectified: Popup box z-index supremacy has been rectified in CSS.
+* Rectified: The OTP form checkbox text color has been rectified in CSS.
+
 = 6.1.1 =
 * Released on: 29-Jun-2025
 * Fixed: The mobile menu popup bug has been fixed.
 * Added: Autopopup type for popup box has been added.
 * Added: Show/Hide option for popup box close button has been added.
-* Added: Opecity for all colors has been added in the form template.
-* Added: Custom background color and opacity added for the popup box.
-* Improved: The Protected Roles in Class files has been improved.
+* Added: Opecity for all colors has been added in the template.
+* Added: Backdrop color and opacity has been added in the template.
+* Improved: The Protected Roles in the class files has been improved.
 
 = 6.0.1 =
 * Released on: 20-May-2025
@@ -409,6 +418,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 6.2.0 =
+Genuine modifications made in this version. Upgrade if required.
 
 = 6.1.1 =
 Major rectifications made in this version. Upgrade if required.

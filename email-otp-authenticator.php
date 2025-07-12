@@ -5,7 +5,7 @@
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Account with an OTP only. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
  * Tested up to: 6.8
- * Version: 6.1.1
+ * Version: 6.2.0
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -159,8 +159,13 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			register_setting('emailotpauthn', 'emailotpauthn_bodyxtstyle');
 			register_setting('emailotpauthn', 'emailotpauthn_bodybgcolor');
 			register_setting('emailotpauthn', 'emailotpauthn_poppbgcolor');
+			register_setting('emailotpauthn', 'emailotpauthn_poppboxblur');
+			register_setting('emailotpauthn', 'emailotpauthn_popupbgblur');
+			register_setting('emailotpauthn', 'emailotpauthn_frmbrdrwdth');
+			register_setting('emailotpauthn', 'emailotpauthn_frmbrdrcolr');
 			register_setting('emailotpauthn', 'emailotpauthn_isoneinputbox');
 			register_setting('emailotpauthn', 'emailotpauthn_iscornrstyl');
+			register_setting('emailotpauthn', 'emailotpauthn_formnoticentxt');
 			register_setting('emailotpauthn', 'emailotpauthn_logination');
 			register_setting('emailotpauthn', 'emailotpauthn_redirectaftrlogin');
 			register_setting('emailotpauthn', 'emailotpauthn_redirect_url');
