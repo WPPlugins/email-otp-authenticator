@@ -5,7 +5,7 @@
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Account with an OTP only. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
  * Tested up to: 6.8
- * Version: 6.2.0
+ * Version: 6.2.3
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -163,8 +163,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			register_setting('emailotpauthn', 'emailotpauthn_popupbgblur');
 			register_setting('emailotpauthn', 'emailotpauthn_frmbrdrwdth');
 			register_setting('emailotpauthn', 'emailotpauthn_frmbrdrcolr');
-			register_setting('emailotpauthn', 'emailotpauthn_isoneinputbox');
-			register_setting('emailotpauthn', 'emailotpauthn_iscornrstyl');
+			register_setting('emailotpauthn', 'emailotpauthn_frmtogglstyls');
 			register_setting('emailotpauthn', 'emailotpauthn_formnoticentxt');
 			register_setting('emailotpauthn', 'emailotpauthn_logination');
 			register_setting('emailotpauthn', 'emailotpauthn_redirectaftrlogin');
@@ -249,7 +248,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			add_submenu_page('email-otp-authenticator', __('Log Email OTP Authenticator', 'email-otp-authenticator'), __('Activity Log', 'email-otp-authenticator'), 'administrator','log-email-otp-authenticator', array(&$this, 'log_email_otp_authn'),2);
 			add_submenu_page('email-otp-authenticator', __('Snippets of Email OTP Authenticator', 'email-otp-authenticator'), __('Add Snippet', 'email-otp-authenticator'), 'administrator', 'snippets-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),3);
 			add_submenu_page('email-otp-authenticator', __('Switch Email OTP Authenticator', 'email-otp-authenticator'), __('Switch Plugin', 'email-otp-authenticator'), 'administrator','switch-email-otp-authenticator', array(&$this, 'switch_email_otp_authn'),4);
-			add_submenu_page('email-otp-authenticator', __('Upgrade Email OTP Authenticator', 'email-otp-authenticator'), __('<button onclick="window.open(\'https://eotpa.cs7.in/\', \'_blank\').focus();return false;" style="all:unset;text-decoration:none;color:#00ddff;">Upgrade Plugin</button>', 'email-otp-authenticator'), 'administrator', '#');
+			add_submenu_page('email-otp-authenticator', __('Upgrade Email OTP Authenticator', 'email-otp-authenticator'), __('<button onclick="window.open(\'https://eotpa.cs7.in/\', \'_blank\').focus();return false;" style="all:unset;text-decoration:none;color:#00ddff;">Official Website</button>', 'email-otp-authenticator'), 'administrator', '#');
 			
 			//add_options_page('Email OTP Authn Settings', 'Email OTP Authn', 'manage_options', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'));
 			//add_menu_page('Upgrage Email OTP Authn', 'Upgrage', 'administrator','upgrade-email-otp-authenticator', array(&$this, 'upgrade_email_otp_authn'));

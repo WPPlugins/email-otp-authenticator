@@ -23,42 +23,12 @@ if (!class_exists("emailotpauthnFront")) {
                 return;
             }
             //front-end hooks action
-			$this->emailotpauthn_formtexts();
+			emailotpauthn_formtexts();
             add_action("wp_footer", [&$this, "emailotpauthn_popup_html"]);
             add_action("wp_ajax_nopriv_emailotpauthnaction", [ &$this, "emailotpauthn_login_action", ]); // for logged-out users only.
             add_action("wp_enqueue_scripts", [ &$this, "emailotpauthn_enqueue_scripts_hooks", ],9999);
             add_shortcode("email_otp_authn", [&$this, "email_otp_authn_func"]);
         } // END public function __construct
-
-		public function emailotpauthn_formtexts(){
-			global $extrnlcvrbl,$formtexts;
-			if(!isset($formtexts) || empty($formtexts)) emailotpauthn_load_notesntexts();
-			$formnoticentxt = get_fix_option("emailotpauthn_formnoticentxt","not_initiated");
-			if(strcasecmp($formnoticentxt,"not_initiated")==0){
-				if(isset($formtexts) && !empty($formtexts)){
-					$newnoticentxt = "";
-					for ($nodx = 0; $nodx < count($formtexts); $nodx++) {
-						if(isset($formtexts[$nodx][2]) && !empty($formtexts[$nodx][2])){
-							if(!isset($extrnlcvrbl[$nodx]) || empty($extrnlcvrbl[$nodx])){
-								$extrnlcvrbl[$nodx] = $formtexts[$nodx][2];
-								$newnoticentxt .= $formtexts[$nodx][2] . "#-ntbreak-#";
-							}
-						}
-					}
-					$newnoticentxt = trim($newnoticentxt,"#-ntbreak-#");
-					update_option("emailotpauthn_formnoticentxt", $newnoticentxt);
-				}
-			} else {
-				$formnoticentxt = "#-ntbreak-#" . $formnoticentxt;
-				$savednoticentxt = explode("#-ntbreak-#",$formnoticentxt);
-				for ($nodx = 0; $nodx < count($savednoticentxt); $nodx++) {
-					if(isset($savednoticentxt[$nodx])){
-						$extrnlcvrbl[$nodx] = $savednoticentxt[$nodx];
-						$formtexts[$nodx][2] = $extrnlcvrbl[$nodx];
-					}
-				}
-			}
-		}
 
         public function email_otp_authn_func($atts)
         {
@@ -97,7 +67,11 @@ if (!class_exists("emailotpauthnFront")) {
 			//*/
 
 			global $extrnlcvrbl;
-			$isoneinputbox = get_fix_option("emailotpauthn_isoneinputbox",0);
+
+			$formtogglestyle = emailotpauthn_formtogglestyle();
+			$hideautofileml = emailotpauthn_validatevals($formtogglestyle["hideautofileml"],0);
+			$isoneinputbox = emailotpauthn_validatevals($formtogglestyle["isoneinputbox"],0);
+
 			$emailotpauthnscript = '';
 			if(!$isoneinputbox) {
 				$emailotpauthnscript = emailotpauthn_popup_extrnl_boxscript();
@@ -105,6 +79,7 @@ if (!class_exists("emailotpauthnFront")) {
 
 			$setextrnlvars = array(
 				"is_logged_in"=>0,
+				"hideautofileml"=>$hideautofileml,
 				"rgstrshowterms"=>0,
 				"logged_in_email"=>"",
 				"is_2fa_redirect"=>0,
@@ -131,7 +106,8 @@ if (!class_exists("emailotpauthnFront")) {
             wp_add_inline_script("emailotpauthn-inlinescript", $emailotpauthnscript);
 
             // CSS
-			$iscornrstyl = get_fix_option('emailotpauthn_iscornrstyl',0);
+			$iscornrstyl = emailotpauthn_validatevals($formtogglestyle["iscornrstyl"],0);
+			$isshortbuttons = emailotpauthn_validatevals($formtogglestyle["isshortbuttons"],0);
 			$headercolor = get_fix_option('emailotpauthn_headercolor','#881100');
 			$inptbxcolor = get_fix_option('emailotpauthn_inptbxcolor','#FFFFDD');
 			$buttoncolor = get_fix_option('emailotpauthn_buttoncolor','#772200');
@@ -164,6 +140,7 @@ if (!class_exists("emailotpauthnFront")) {
 			$setextrnlvars = array(
 				"isoneinputbox"=>$isoneinputbox,
 				"iscornrstyl"=>$iscornrstyl,
+				"isshortbuttons"=>$isshortbuttons,
 				"hedrxtstyle"=>$hedrxtstyle,
 				"headercolor"=>$headercolor,
 				"inptxtstyle"=>$inptxtstyle,
@@ -211,8 +188,10 @@ if (!class_exists("emailotpauthnFront")) {
 			$logged_in_boxtype = 'email';
 			$logged_in_message = '';
 
+			$formtogglestyle = emailotpauthn_formtogglestyle();
+			$isoneinputbox = emailotpauthn_validatevals($formtogglestyle["isoneinputbox"],0);
+
             $enableLogin = get_fix_option("emailotpauthn_enable",0);
-            $isoneinputbox = get_fix_option("emailotpauthn_isoneinputbox",0);
 			$setextrnlvars = array();
 			$formtype = "popup";
 			if(is_array($SortCodeVars)) $formtype = "inline";
@@ -460,6 +439,53 @@ if (!class_exists("emailotpauthnFront")) {
             }
         }
     }
+}
+
+function emailotpauthn_formtexts(){
+	global $extrnlcvrbl,$formtexts;
+	if(!isset($formtexts) || empty($formtexts)) emailotpauthn_load_notesntexts();
+	$formnoticentxt = get_fix_option("emailotpauthn_formnoticentxt","not_initiated");
+	if(strcasecmp($formnoticentxt,"not_initiated")==0){
+		if(isset($formtexts) && !empty($formtexts)){
+			$newnoticentxt = "";
+			$totalnodx = count($formtexts);
+			for ($nodx = 0; $nodx < $totalnodx; $nodx++) {
+				if(isset($formtexts[$nodx][2]) && !empty($formtexts[$nodx][2])){
+					if(!isset($extrnlcvrbl[$nodx]) || empty($extrnlcvrbl[$nodx])){
+						$extrnlcvrbl[$nodx] = $formtexts[$nodx][2];
+						$newnoticentxt .= $formtexts[$nodx][2] . "#-ntbreak-#";
+					}
+				}
+			}
+			$newnoticentxt = trim($newnoticentxt,"#-ntbreak-#");
+			update_option("emailotpauthn_formnoticentxt", $newnoticentxt);
+		}
+	} else {
+		$formnoticentxt = "#-ntbreak-#" . $formnoticentxt;
+		$savednoticentxt = explode("#-ntbreak-#",$formnoticentxt);
+		$totalnodx = count($savednoticentxt);
+		for ($nodx = 0; $nodx < $totalnodx; $nodx++) {
+			if(isset($savednoticentxt[$nodx])){
+				$extrnlcvrbl[$nodx] = $savednoticentxt[$nodx];
+				$formtexts[$nodx][2] = $extrnlcvrbl[$nodx];
+			}
+		}
+	}
+}
+function emailotpauthn_formtogglestyle(){
+	$defaultstyle = array("iscornrstyl"=>0,"isshortbuttons"=>0,"hideautofileml"=>0,"isoneinputbox"=>0);
+	$frmtogglstyls = get_fix_option('emailotpauthn_frmtogglstyls','not_initiated');
+	if(strcasecmp($frmtogglstyls,"not_initiated")==0){
+		$newnoticentxt = serialize($defaultstyle);
+		update_option("emailotpauthn_frmtogglstyls", $newnoticentxt);
+	} else {
+		$defaultstyle = unserialize($frmtogglstyls);
+	}
+	return $defaultstyle;
+}
+function emailotpauthn_validatevals($varobj,$dfltval=""){
+	$varobj = isset($varobj) ? (empty(trim($varobj)) ? $dfltval : $varobj) : $dfltval;
+	return $varobj;
 }
 function License_Allowed($getnum=false){
 	//"Lite";"Pro";"Prime";"Extreme";

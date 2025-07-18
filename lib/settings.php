@@ -200,8 +200,8 @@ details > p {
 				$popupbgblur = get_fix_option('emailotpauthn_popupbgblur',0);
 				$frmbrdrwdth = get_fix_option('emailotpauthn_frmbrdrwdth',0);
 				$frmbrdrcolr = get_fix_option('emailotpauthn_frmbrdrcolr','#ffffff');
+				$frmtogglstyls = get_fix_option('emailotpauthn_frmtogglstyls','not_initiated');
 				$formnoticentxt = get_fix_option('emailotpauthn_formnoticentxt','not_initiated');
-
 
 				$redirecturl = get_fix_option('emailotpauthn_redirect_url',"");
 				$redirect2faurl = get_fix_option('emailotpauthn_redirect2faurl',"");
@@ -312,6 +312,12 @@ details > p {
 					$frmbrdrwdth = 0;
 					update_option("emailotpauthn_frmbrdrwdth", $frmbrdrwdth);
 				}
+				
+				$formtogglestyle = emailotpauthn_formtogglestyle();
+				$iscornrstyl = emailotpauthn_validatevals($formtogglestyle["iscornrstyl"],0);
+				$isshortbuttons = emailotpauthn_validatevals($formtogglestyle["isshortbuttons"],0);
+				$hideautofileml = emailotpauthn_validatevals($formtogglestyle["hideautofileml"],0);
+				$isoneinputbox = emailotpauthn_validatevals($formtogglestyle["isoneinputbox"],0);
 
 				$isontokenaddon = "";
 				
@@ -396,13 +402,11 @@ details > p {
 				}
 				//*/// One Liner End Comment Here.
 				$PluginMode = '';
-				$UpgradeStr = '';
+				$UpgradeStr = 'Official Website';
 				if($isPrimeCopy) {
 					$PluginMode = ' <span style="color:'.$lkeycolor.';background-color:#00FFFF;">&nbsp;'.$lkeycopy.'&nbsp;</span>';
-					$UpgradeStr = '';
 				} elseif($isProCopy) {
 					$PluginMode = ' <span style="color:'.$lkeycolor.';background-color:#00FFFF;">&nbsp;'.$lkeycopy.'&nbsp;</span>';
-					$UpgradeStr = esc_html__("Upgrage to PRIME","email-otp-authenticator");
 				} else {
 					if(strcasecmp($lkeycopy, "Addon+")==0){
 						$isProCopy = true;
@@ -413,7 +417,6 @@ details > p {
 					} else {
 						$PluginMode = '';
 					}
-					$UpgradeStr = esc_html__("Upgrage to PRO / PRIME","email-otp-authenticator");
 				}
 				if($eotpa_spage == 0){
 					if($isProCopy) {
@@ -547,7 +550,7 @@ details > p {
 					if(msgflagnum == 6){
 						opensetting('', 'general');
 						warnmsgttl.innerText = "<?php esc_html_e("ADDON+PRIME SERVICE","email-otp-authenticator"); ?>";
-						warnmsgtxt.innerHTML = "<div style='text-align:left;background:#4d4d4d;text-shadow:none;padding:20px;display:inline-block;'><?php esc_html_e("Turn on the Addon+Prime service to use all PAID features in FREE.","email-otp-authenticator"); ?><br/><?php esc_html_e("The difference between these two plugins is as follows:","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: The class file is separate & stored on the plugin's server.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: The class file is included & stored on your website's server.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: The features are served through API.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: The features are served through the plugin's file.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: The process through API is relatively slow.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: The process through plugin's file is very fast.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: There is a limit of 12 OTPs per minute.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: There is no OTP Limit.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: Enjoy the free plugin or Addon+Prime service for LIFETIME.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID:","email-otp-authenticator"); ?> <a href='https://eotpa.cs7.in' target='_blank' style='text-decoration:none;color:#0099bb;'><?php $supporting_sentence = esc_html__("Upgrage to PRIME to enjoy the premium features. A supporting sentence.","email-otp-authenticator"); ?><?php echo esc_html( $UpgradeStr ); ?></a> <?php esc_html_e("to enjoy the premium features.","email-otp-authenticator"); ?></div>";
+						warnmsgtxt.innerHTML = "<div style='text-align:left;background:#4d4d4d;text-shadow:none;padding:20px;display:inline-block;'><?php esc_html_e("Turn on the Addon+Prime service to use all PAID features in FREE.","email-otp-authenticator"); ?><br/><?php esc_html_e("The difference between these two plugins is as follows:","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: The Addon file is separate & stored on the plugin's server.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: The Addon file is included & stored on your website's server.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: Addon features are served through API.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: Addon features are served through the plugin's file.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: There is a limit of 30 sufficient OTPs per minute.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: There is no OTP Limit for wide industrial or commercial use.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: Enjoy the free plugin or Addon+Prime service for LIFETIME.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID:","email-otp-authenticator"); ?> <?php esc_html_e("Visit the ","email-otp-authenticator"); ?> <a href='https://eotpa.cs7.in' target='_blank' style='text-decoration:none;color:#0099bb;'><?php $supporting_sentence = esc_html__("Visit the Official Website to enjoy the premium features. A supporting sentence.","email-otp-authenticator"); ?><?php echo esc_html( $UpgradeStr ); ?></a> <?php esc_html_e("to enjoy the premium features.","email-otp-authenticator"); ?></div>";
 					} else if(maintbl){
 						if(msgflagnum == 1){
 							warnmsgttl.innerText = "<?php esc_html_e("EMAIL ID IS INACTIVE","email-otp-authenticator"); ?>";
@@ -942,8 +945,11 @@ details > p {
 					if(getcolors.includes("rgba")) precount = 5; else precount = 4;
 					var bgcolors = getcolors.substring(precount, getcolors.length-1).replace(' ', '').split(',');
 					if(txcolors.length < 4 || isNaN(bgcolors[3])) bgcolors[3] = 1;
+					var eotpafontFamily = document.getElementById('eotpafontFamily');
+					var listeotpaff = document.getElementById('listeotpaff');
 
-					document.getElementById('eotpafontFamily').value = eotpapreview.style.fontFamily.replaceAll('"','');
+					eotpafontFamily.value = eotpapreview.style.fontFamily.replaceAll('"','');
+					listeotpaff.value = eotpafontFamily.value;
 					document.getElementById('eotpafontSize').value =  eotpapreview.style.fontSize.replace("px","");
 					document.getElementById('eotpafontWeight').value = eotpapreview.style.fontWeight;
 					document.getElementById('eotpafontltrgap').value = eotpapreview.style.letterSpacing.replace("px","");
@@ -999,6 +1005,15 @@ details > p {
 					nmbuttondiv.innerText = "Confirm The Changes";
 					nmbuttondiv.style.background = "#ffdd99";
 				}
+				function operateinputvals_a(){
+					var frmtogglstyls = document.getElementById('emailotpauthn_frmtogglstyls');
+					var iscornrstyl = document.getElementById('iscornrstyl');
+					var isshortbuttons = document.getElementById('isshortbuttons');
+					var hideautofileml = document.getElementById('hideautofileml');
+					var isoneinputbox = document.getElementById('isoneinputbox');
+					var checkkeyvals = {[iscornrstyl.id]:(iscornrstyl.checked?1:0),[isshortbuttons.id]:(isshortbuttons.checked?1:0),[hideautofileml.id]:(hideautofileml.checked?1:0),[isoneinputbox.id]:(isoneinputbox.checked?1:0)};
+					frmtogglstyls.value = php_serialize(checkkeyvals);
+				}
 				function modifynoticentext(){
 					var maintbl = document.getElementById('emailotpauthn_enable').checked;
 					if(maintbl){
@@ -1028,6 +1043,7 @@ details > p {
 					}
 					
 				}
+				function php_serialize(e){var i="";if("object"==typeof e){if(e instanceof Array){for(var a in i="a:",tmpstring="",count=0,e)tmpstring+=php_serialize(a),tmpstring+=php_serialize(e[a]),count++;i+=count+":{",i+=tmpstring,i+="}"}else if(e instanceof Object){for(var a in"[object Object]"==(classname=e.toString())&&(classname="StdClass"),i="a:",tmpstring="",count=0,e)tmpstring+=php_serialize(a),tmpstring+=php_serialize(e[a]),count++;i+=count+":{"+tmpstring+"}"}}else switch(typeof e){case"number":e-Math.floor(e)!=0?i+="d:"+e+";":i+="i:"+e+";";break;case"string":i+="s:"+e.length+':"'+e+'";';break;case"boolean":e?i+="b:1;":i+="b:0;"}return i}
 			</script>
 			<style>
 				.block { display: table; }
@@ -1109,7 +1125,8 @@ details > p {
 									<td width="50%" style="position:relative;font-size:1.2em;font-weight:600;padding:5px;text-align:right;"><div id="eotpatitle" data-boxid="0">Headers</div></td><td width="50%" style="padding:5px;text-align:right;"><button style="color:#000;height:20px;background-color:#0dfde4;border-color:#0dfde4;line-height:0px;cursor:pointer;" onclick="toggledsgnbox(0,'',true);return false;"><?php esc_html_e("Reset","email-otp-authenticator"); ?></button></td>
 									</tr>
 									<tr valign="top">
-									<td width="100%" class="font0cell" colspan="2"><?php esc_html_e("Family:","email-otp-authenticator"); ?> <select id="eotpafontFamily" style="max-width:100px;" class="fontbox" onchange="updatepreview()" onkeyup="updatepreview()">
+									<td width="100%" class="font0cell" colspan="2"><?php esc_html_e("Family:","email-otp-authenticator"); ?> <div style="display:inline-block;width:100px;height:25px;position:relative;vertical-align:middle;"><input id="eotpafontFamily" style="position:absolute;z-index:2;max-width:100px;left:0px;top:0px;" class="fontbox" onchange="updatepreview()" onkeyup="updatepreview()" onfocus="javascript:{document.getElementById('listeotpaff').showPicker();}" onmousedown="javascript:{document.getElementById('listeotpaff').showPicker();}">
+									<select id="listeotpaff" class="fontbox" style="position:absolute;z-index:1;max-width:100px;left:0px;top:0px;" onchange="javascript:{document.getElementById('eotpafontFamily').value=this.value;updatepreview();}">
 										<option value="Georgia, serif" style="font-family:Georgia, serif">Georgia</option>
 										<option value="Calibri, serif" style="font-family:Calibri, serif">Calibri</option>
 										<option value="Palatino Linotype, Book Antiqua, Palatino, serif" style="font-family:&quot;Palatino Linotype&quot;, &quot;Book Antiqua&quot;, Palatino, serif">Palatino</option>
@@ -1124,7 +1141,7 @@ details > p {
 										<option value="Verdana, Geneva, sans-serif" style="font-family:Verdana, Geneva, sans-serif">Verdana</option>
 										<option value="Courier New, Courier, monospace" style="font-family:&quot;Courier New&quot;, Courier, monospace">Courier</option>
 										<option value="Lucida Console, Monaco, monospace" style="font-family:&quot;Lucida Console&quot;, Monaco, monospace">Lucida Console</option>
-									</select>
+									</select></div>
 									</td>
 									</tr>
 									<tr valign="top">
@@ -1165,10 +1182,16 @@ details > p {
 									<td colspan="2" style="padding: 20px 0px 5px 5px;"><h3 style="margin:0px;"><?php esc_html_e("Gesture","email-otp-authenticator"); ?></h3></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_iscornrstyl" id="emailotpauthn_iscornrstyl" <?php checked(get_fix_option('emailotpauthn_iscornrstyl',0),1); ?> > <label for="emailotpauthn_iscornrstyl"><?php esc_html_e("Display Sharp Corners theme","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to display boxes and frames with sharp corner in authentication dialog box.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="iscornrstyl" onchange="operateinputvals_a()" <?php checked($iscornrstyl,1); ?> > <label for="iscornrstyl"><?php esc_html_e("Display Sharp Corners theme","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to display boxes and frames with sharp corner in authentication dialog box.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding: 20px 0px 30px 20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_isoneinputbox" id="emailotpauthn_isoneinputbox" <?php checked(get_fix_option('emailotpauthn_isoneinputbox',0),1); ?> > <label for="emailotpauthn_isoneinputbox"><?php esc_html_e("Display single textbox for 6 digit OTP","email-otp-authenticator"); ?></label></div></th><td width="60%" style="padding: 15px 10px 30px 10px;"><?php esc_html_e("Enable this option to display single input box for 6 digit OTP in authentication dialog box.","email-otp-authenticator"); ?><br/><?php esc_html_e("Disable this option to display 6 separate input boxes for 6 digit OTP.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="isshortbuttons" onchange="operateinputvals_a()" <?php checked($isshortbuttons,1); ?> > <label for="isshortbuttons"><?php esc_html_e("Display Short Width Buttons","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to display buttons with minimum width in the authentication dialog box.","email-otp-authenticator"); ?></td>
+								</tr>
+								<tr valign="top">
+									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="hideautofileml" onchange="operateinputvals_a()" <?php checked($hideautofileml,1); ?> > <label for="hideautofileml"><?php esc_html_e("Hide Autofill Email Checkbox","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to hide the 'Autofill my email' checkbox in the authentication dialog box.","email-otp-authenticator"); ?></td>
+								</tr>
+								<tr valign="top">
+									<th width="40%" style="padding: 20px 0px 30px 20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="isoneinputbox" onchange="operateinputvals_a()" <?php checked($isoneinputbox,1); ?> > <label for="isoneinputbox"><?php esc_html_e("Display single textbox for 6 digit OTP","email-otp-authenticator"); ?></label></div></th><td width="60%" style="padding: 15px 10px 30px 10px;"><?php esc_html_e("Enable this option to display single input box for 6 digit OTP in authentication dialog box.","email-otp-authenticator"); ?><br/><?php esc_html_e("Disable this option to display 6 separate input boxes for 6 digit OTP.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<th width="40%" style="padding: 20px 0px 0px 20px;"><?php esc_html_e("Form Notes & Messages:","email-otp-authenticator"); ?></th><td width="60%" style="padding: 15px 10px 0px 10px;"><?php esc_html_e("These texts and messages are used in OTP authentication dialog boxes or other user interfaces.","email-otp-authenticator"); ?><br><?php esc_html_e("Modify the PHRASES to your preferred language or sentence if needed.","email-otp-authenticator"); ?></td>
@@ -1177,9 +1200,10 @@ details > p {
 									<td width="100%" colspan="2" style="padding: 10px 30px 0px 20px;">
 									<style>.nmtbl{color:#000!important;display:block;height:400px!important;max-height:400px!important;overflow-y:scroll!important;border-spacing:0px;}.nmtr:nth-child(even){background-color:#dddddd;}.nmtr{height:20px;}.nmth{position:sticky;top:0;z-index:1;background:#bbb;}.nmtd{padding:2px 5px !important;}.nmtdf{width:4%;}.nmtds{width:40%;}.nmtdm{width:16%;}#nmbuttondiv{font-weight:bold;font-size:1em;display:inline-block;color:blue;border:1px solid #CCC;background:#ccf;box-shadow: 0 0 5px -1px rgba(0,0,0,0.2);cursor:pointer;vertical-align:middle;width:100%;padding:5px;text-align:center;}#nmbuttondiv:active{color:maroon;background:#f9f;box-shadow: 0 0 5px -1px rgba(0,0,0,0.6);}</style>
 									<table width="100%" border="1px solid #000000" class="nmtbl" id="notesmsgtable">
-										<tr class="nmtr"><th class="nmth nmtd nmtds">SL</th><th class="nmth nmtd nmtds">Module</th><th class="nmth nmtd nmtdm">Purpose</th><th class="nmth nmtd nmtds">Phrase</th></tr>
+										<tr class="nmtr"><th class="nmth nmtd nmtds">SL</th><th class="nmth nmtd nmtds">Module</th><th class="nmth nmtd nmtdm">Category</th><th class="nmth nmtd nmtds">Phrase</th></tr>
 										<?php 
 										global $formtexts;
+										emailotpauthn_formtexts();
 										if(isset($formtexts) && !empty($formtexts)){
 											for ($nodx = 0; $nodx <= count($formtexts); $nodx++) {
 												if(isset($formtexts[$nodx][0]) && !empty($formtexts[$nodx][0]) && isset($formtexts[$nodx][1]) && !empty($formtexts[$nodx][1]) && isset($formtexts[$nodx][2]) && !empty($formtexts[$nodx][2])){
@@ -1193,7 +1217,8 @@ details > p {
 									</table>
 									</td>
 								</tr>
-								<tr valign="top"><td width="100%" colspan="2" style="padding: 5px 40px 30px 20px;">
+								<tr valign="top"><td width="100%" colspan="2" style="padding: 10px 40px 30px 20px;">
+									<input type="hidden" value="<?php echo esc_js( $frmtogglstyls ); ?>" name="emailotpauthn_frmtogglstyls" id="emailotpauthn_frmtogglstyls" />
 									<input type="hidden" value="<?php echo esc_js( $formnoticentxt ); ?>" name="emailotpauthn_formnoticentxt" id="emailotpauthn_formnoticentxt" />
 									<div id="nmbuttondiv" onclick="modifynoticentext()">Modify Notes & Messages</div>
 								</td></tr>
@@ -1664,20 +1689,7 @@ details > p {
 				<?php } ?>
 				<h4 style="color:red;"><?php esc_html_e("Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.","email-otp-authenticator"); ?></h4>
 				<hr>
-				<?php if(!(!$isLiteCopy && $isExtremeCopy)) {  ?>
-				<h4 style="color:#2271b1;"><?php esc_html_e("Participate in plugin improvement","email-otp-authenticator"); ?>: <a href="mailto:Mr.Chandan.Shrivastava@gmail.com" target="_blank" style="text-decoration:none;color:blue;"><?php esc_html_e("Send an email","email-otp-authenticator"); ?></a> <?php esc_html_e("about a bug or rectification and get a free license upgrade.","email-otp-authenticator"); ?></h4>
-				<?php } 
-					// The lines between these two comments are used to display the request at the bottom of settings.
-					if($isLiteCopy) {
-					?><label style="color:#880000;"><b>A Request :</b> I need a tutorial video for this plugin version 6.0 or above. I will be really grateful to the creator for this.</label><br> <?php
-					}
-					// Remove the above lines of code between these two comments, if this request is not required to display.
-					if( empty($UpgradeStr) ) { ?>
-					<br><br>
-				<?php } else { ?>
-					<h4><a href="https://eotpa.cs7.in" target="_blank" style="text-decoration:none;color:#990000;"><?php echo esc_html( $UpgradeStr ); ?></a></h4>
-				<?php } ?>
-				<span style="color:black;"><?php esc_html_e("I’m happy to help if you need any further assistance.","email-otp-authenticator"); ?><br><?php esc_html_e("Developer","email-otp-authenticator"); ?>  : <a href="mailto:Mr.Chandan.Shrivastava@gmail.com" target="_blank" style="text-decoration:none;color:#000066;">Mr.Chandan.Shrivastava@gmail.com</a></span>
+				<h4 align="right">Visit the <a href="https://eotpa.cs7.in" target="_blank" style="text-decoration:none;color:#990000;"><?php echo esc_html( $UpgradeStr ); ?></a></h4>
 				<br/>
 			</div>
 		</div>

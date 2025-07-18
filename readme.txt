@@ -2,7 +2,7 @@
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, 2FA, Verify Users
 Tested up to: 6.8
-Stable tag: 6.2.0
+Stable tag: 6.2.3
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -164,6 +164,23 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 6.2.3 =
+* Released on: 17-Jul-2025
+* Fixed: Some bugs in form notes and messages has been fixed.
+* Added: Display Short Width Buttons has been added in Layout.
+* Added: Hide Autofill Email Checkbox has been added in Layout.
+* Added: Ability to put customized fonts has been added in Layout.
+* Added: Combine options value has been created to speedup the process.
+* Added: Multilingual phrases has been added in form notes and messages.
+* Improved: Form CSS script has been improved for better look.
+* Improved: 'Remember my email' has been improved to 'Autofill my email'.
+* Modified: Alignment of the 'Remember my email' has been modified.
+* Rectified: Upgrade notes has been rectified in settings.
+* Rectified: Addon service notes has been rectified in settings.
+* Rectified: Sub menu text has been rectified in dashboard menus.
+* Rectified: Clients bottom notes has been removed from settings.
+* Rectified: Some phrases in form notes and messages have been rectified.
 
 = 6.2.0 =
 * Released on: 07-Jul-2025
@@ -418,6 +435,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 6.2.3 =
+Genuine modifications made in this version. Upgrade if required.
 
 = 6.2.0 =
 Genuine modifications made in this version. Upgrade if required.
