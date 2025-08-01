@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Email OTP Authenticator package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Email OTP Authenticator 6.2.3\n"
+"Project-Id-Version: Email OTP Authenticator 6.2.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/email-otp-"
 "authenticator\n"
-"POT-Creation-Date: 2025-07-17 15:42:26+00:00\n"
+"POT-Creation-Date: 2025-07-31 08:35:51+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -13,89 +13,136 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 
-#: email-otp-authenticator.php:67 email-otp-authenticator.php:246
-msgid "Settings"
+#: email-otp-authenticator.php:69 lib/settings.php:1789
+msgid "WELCOME"
 msgstr ""
 
-#: email-otp-authenticator.php:83
-msgid "Data Attributes"
-msgstr ""
-
-#. #-#-#-#-#  email-otp-authenticator.pot (Email OTP Authenticator 6.2.3)  #-#-#-#-#
+#. #-#-#-#-#  email-otp-authenticator.pot (Email OTP Authenticator 6.2.4)  #-#-#-#-#
 #. Plugin Name of the plugin/theme
-#: email-otp-authenticator.php:245 email-otp-authenticator.php:246
-#: lib/emailotpauthn-external-class.php:27 lib/logbook.php:51
-#: lib/logbook.php:81
+#: email-otp-authenticator.php:69 email-otp-authenticator.php:300
+#: email-otp-authenticator.php:301 lib/emailotpauthn-external-class.php:27
+#: lib/logbook.php:51 lib/logbook.php:81
 msgid "Email OTP Authenticator"
 msgstr ""
 
-#: email-otp-authenticator.php:245
+#: email-otp-authenticator.php:69
+msgid "Test Page"
+msgstr ""
+
+#: email-otp-authenticator.php:69
+msgid "Click on %1$sThis Link%2$s to open the OTP popup."
+msgstr ""
+
+#: email-otp-authenticator.php:69
+msgid "This OTP popup is generated using the shortcode:"
+msgstr ""
+
+#: email-otp-authenticator.php:69
+msgid "This Link"
+msgstr ""
+
+#: email-otp-authenticator.php:69
+msgid "Below is the inline OTP form,"
+msgstr ""
+
+#: email-otp-authenticator.php:69
+msgid "This inline OTP form is generated using the shortcode:"
+msgstr ""
+
+#: email-otp-authenticator.php:69
+msgid ""
+"Log in as an admin to access the %1$sLayout tab%2$s to customize the "
+"template. And, visit the %1$sIntegration page%2$s for step-by-step "
+"instructions on using the menu or shortcode."
+msgstr ""
+
+#: email-otp-authenticator.php:69
+msgid "Thank you for choosing this advanced plugin."
+msgstr ""
+
+#: email-otp-authenticator.php:121 email-otp-authenticator.php:301
+msgid "Settings"
+msgstr ""
+
+#: email-otp-authenticator.php:137
+msgid "Data Attributes"
+msgstr ""
+
+#: email-otp-authenticator.php:300
 msgid "Email OTP Router"
 msgstr ""
 
-#: email-otp-authenticator.php:247
+#: email-otp-authenticator.php:302
 msgid "Integrate Email OTP Authenticator"
 msgstr ""
 
-#: email-otp-authenticator.php:247 lib/settings.php:1074
+#: email-otp-authenticator.php:302 lib/settings.php:1125
 msgid "Integration"
 msgstr ""
 
-#: email-otp-authenticator.php:248
+#: email-otp-authenticator.php:303
 msgid "Log Email OTP Authenticator"
 msgstr ""
 
-#: email-otp-authenticator.php:248
+#: email-otp-authenticator.php:303
 msgid "Activity Log"
 msgstr ""
 
-#: email-otp-authenticator.php:249
+#: email-otp-authenticator.php:304
 msgid "Snippets of Email OTP Authenticator"
 msgstr ""
 
-#: email-otp-authenticator.php:249
+#: email-otp-authenticator.php:304
 msgid "Add Snippet"
 msgstr ""
 
-#: email-otp-authenticator.php:250
+#: email-otp-authenticator.php:305
 msgid "Switch Email OTP Authenticator"
 msgstr ""
 
-#: email-otp-authenticator.php:250
+#: email-otp-authenticator.php:305
 msgid "Switch Plugin"
 msgstr ""
 
-#: email-otp-authenticator.php:251
+#: email-otp-authenticator.php:306
+msgid "Setup Email OTP Authenticator"
+msgstr ""
+
+#: email-otp-authenticator.php:306
+msgid "Set-up Wizard"
+msgstr ""
+
+#: email-otp-authenticator.php:307
 msgid "Upgrade Email OTP Authenticator"
 msgstr ""
 
-#: email-otp-authenticator.php:251
+#: email-otp-authenticator.php:307
 msgid ""
 "<button onclick=\"window.open('https://eotpa.cs7.in/', "
 "'_blank').focus();return false;\" style=\"all:unset;text-"
 "decoration:none;color:#00ddff;\">Official Website</button>"
 msgstr ""
 
-#: email-otp-authenticator.php:269 email-otp-authenticator.php:284
-#: email-otp-authenticator.php:299 email-otp-authenticator.php:311
+#: email-otp-authenticator.php:325 email-otp-authenticator.php:340
+#: email-otp-authenticator.php:355 email-otp-authenticator.php:367
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:14 lib/settings.php:1482
-#: lib/settings.php:1485
+#: lib/emailotpauthn-external-class.php:14 lib/settings.php:1533
+#: lib/settings.php:1536
 msgid "Authenticate with OTP"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:15 lib/settings.php:1589
-#: lib/settings.php:1590
+#: lib/emailotpauthn-external-class.php:15 lib/settings.php:1640
+#: lib/settings.php:1641
 msgid "OTP Verification"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:16 lib/settings.php:1591
+#: lib/emailotpauthn-external-class.php:16 lib/settings.php:1642
 msgid "Send OTP"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:17 lib/settings.php:1592
+#: lib/emailotpauthn-external-class.php:17 lib/settings.php:1643
 msgid "Verify OTP"
 msgstr ""
 
@@ -103,11 +150,11 @@ msgstr ""
 msgid "Wrong Action"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:19 lib/settings.php:1577
+#: lib/emailotpauthn-external-class.php:19 lib/settings.php:1628
 msgid "Enter your email to get the OTP"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:20 lib/settings.php:1575
+#: lib/emailotpauthn-external-class.php:20 lib/settings.php:1626
 msgid "Get verification OTP at your email"
 msgstr ""
 
@@ -119,7 +166,7 @@ msgstr ""
 msgid "You have received new OTP to login at "
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:23 lib/settings.php:515
+#: lib/emailotpauthn-external-class.php:23 lib/settings.php:553
 msgid "We have received a one time password request."
 msgstr ""
 
@@ -165,7 +212,7 @@ msgstr ""
 
 #: lib/emailotpauthn-external-class.php:35
 msgid ""
-"Request has been rejected due to security! Please contact to administrator."
+"Request has been rejected due to security! Please contact administrator."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:36
@@ -181,7 +228,7 @@ msgid "SEND FROM email id is INACTIVE."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:39
-msgid "Email does not matched."
+msgid "Email does not match."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:40
@@ -197,7 +244,7 @@ msgid "Unable to send email. Check SMTP or else."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:43
-msgid "Out of Email Limit!, contact to website administrator to reset."
+msgid "Out of Email Limit!, contact website administrator to reset."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:44
@@ -213,7 +260,7 @@ msgid " minutes."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:47
-msgid "OTP has sent on your email."
+msgid "OTP sent to your email."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:48
@@ -221,7 +268,7 @@ msgid "OTP does not exist. Retry with new OTP."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:49
-msgid "User does not matched."
+msgid "User does not match."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:50
@@ -269,7 +316,7 @@ msgid "Registered but Login failed. Try to Login."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:61
-msgid "You are not agree with our terms."
+msgid "You did not agree with our terms."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:62
@@ -297,7 +344,7 @@ msgid "Wrong OTP Attempts Crossed."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:68
-msgid "OTP does not matched."
+msgid "OTP does not match."
 msgstr ""
 
 #: lib/emailotpauthn-external-class.php:69
@@ -316,11 +363,11 @@ msgstr ""
 msgid "Invalid OTP"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:73 lib/settings.php:1581
+#: lib/emailotpauthn-external-class.php:73 lib/settings.php:1632
 msgid "Agree to the"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:74 lib/settings.php:1581
+#: lib/emailotpauthn-external-class.php:74 lib/settings.php:1632
 msgid "terms of use"
 msgstr ""
 
@@ -328,11 +375,15 @@ msgstr ""
 msgid "Autofill my email"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:76
+#: lib/emailotpauthn-external-class.php:76 lib/settings.php:1826
+#: lib/settings.php:1844 lib/settings.php:1869 lib/settings.php:1891
+#: lib/settings.php:1909 lib/settings.php:1924 lib/settings.php:1951
+#: lib/settings.php:1970 lib/settings.php:1988 lib/settings.php:2017
+#: lib/settings.php:2033
 msgid "Back"
 msgstr ""
 
-#: lib/emailotpauthn-external-class.php:77 lib/settings.php:1586
+#: lib/emailotpauthn-external-class.php:77 lib/settings.php:1637
 msgid "Enter 6 digit code sent to your email"
 msgstr ""
 
@@ -356,7 +407,7 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: lib/logbook.php:54 lib/settings.php:1072
+#: lib/logbook.php:54 lib/settings.php:1123
 msgid "Email"
 msgstr ""
 
@@ -372,1843 +423,2130 @@ msgstr ""
 msgid "There is No Log Available."
 msgstr ""
 
-#: lib/settings.php:154
+#: lib/settings.php:198
 msgid "Email OTP Authn Settings"
 msgstr ""
 
-#: lib/settings.php:154
+#: lib/settings.php:198
 msgid "If you have any technical issues with this plugin,"
 msgstr ""
 
-#: lib/settings.php:154
+#: lib/settings.php:198
 msgid "switch to another version."
 msgstr ""
 
-#: lib/settings.php:512
+#: lib/settings.php:198
+msgid "Launch the setup wizard or watch the tutorials. A supporting sentence."
+msgstr ""
+
+#: lib/settings.php:198
+msgid "Launch the"
+msgstr ""
+
+#: lib/settings.php:198
+msgid "setup wizard"
+msgstr ""
+
+#: lib/settings.php:198
+msgid "or watch the"
+msgstr ""
+
+#: lib/settings.php:198
+msgid "tutorials"
+msgstr ""
+
+#: lib/settings.php:550
 msgid "Hi"
 msgstr ""
 
-#: lib/settings.php:512
+#: lib/settings.php:550
 msgid "check your OTP here."
 msgstr ""
 
-#: lib/settings.php:516
+#: lib/settings.php:554
 msgid "Your new OTP is"
 msgstr ""
 
-#: lib/settings.php:517
+#: lib/settings.php:555
 msgid "Website:"
 msgstr ""
 
-#: lib/settings.php:525
+#: lib/settings.php:563
 msgid "More than ONE plugin is installed."
 msgstr ""
 
-#: lib/settings.php:525
+#: lib/settings.php:563
 msgid "Deactivate and Delete Extra Email OTP Authenticator Plugins."
 msgstr ""
 
-#: lib/settings.php:552
+#: lib/settings.php:591
 msgid "ADDON+PRIME SERVICE"
 msgstr ""
 
-#: lib/settings.php:553
-msgid "Turn on the Addon+Prime service to use all PAID features in FREE."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "The difference between these two plugins is as follows:"
-msgstr ""
-
-#: lib/settings.php:553
-msgid "FREE: The Addon file is separate & stored on the plugin's server."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "PAID: The Addon file is included & stored on your website's server."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "FREE: Addon features are served through API."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "PAID: Addon features are served through the plugin's file."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "FREE: There is a limit of 30 sufficient OTPs per minute."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "PAID: There is no OTP Limit for wide industrial or commercial use."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "FREE: Enjoy the free plugin or Addon+Prime service for LIFETIME."
-msgstr ""
-
-#: lib/settings.php:553
-msgid "PAID:"
-msgstr ""
-
-#: lib/settings.php:553
-msgid "Visit the "
-msgstr ""
-
-#: lib/settings.php:553
+#: lib/settings.php:592
 msgid ""
-"Visit the Official Website to enjoy the premium features. A supporting "
-"sentence."
+"All available features are free for Lifetime%1$swithout any limitation or "
+"dependency."
 msgstr ""
 
-#: lib/settings.php:553
-msgid "to enjoy the premium features."
+#: lib/settings.php:592
+msgid ""
+"Even, all paid features are also available and%1$sfree for Lifetime with a "
+"minimal Limitation."
 msgstr ""
 
-#: lib/settings.php:556
+#: lib/settings.php:592
+msgid ""
+"You can Turn on this Addon+Prime service%1$sto unlock and use all PAID "
+"features for FREE."
+msgstr ""
+
+#: lib/settings.php:592
+msgid ""
+"The Addon file is hosted on the plugin's server and%1$sserved with a Limit "
+"of 30 sufficient OTPs per minute."
+msgstr ""
+
+#: lib/settings.php:592
+msgid ""
+"While a Paid License, the Addon file is hosted on your%1$sown server and "
+"served without any OTP Limitations."
+msgstr ""
+
+#: lib/settings.php:592
+msgid ""
+"This option allows you to access both CORE and PAID%1$sfeatures for "
+"LIFETIME, completely free of charge."
+msgstr ""
+
+#: lib/settings.php:595
 msgid "EMAIL ID IS INACTIVE"
 msgstr ""
 
-#: lib/settings.php:557
+#: lib/settings.php:596
 msgid "Open the EMAIL tab, and validate the SEND FROM email id."
 msgstr ""
 
-#: lib/settings.php:559
+#: lib/settings.php:598
 msgid "SAVE SETTING BEFORE ACTIVATION"
 msgstr ""
 
-#: lib/settings.php:560
+#: lib/settings.php:599
 msgid "Save the active settings, then validate the SEND FROM email id."
 msgstr ""
 
-#: lib/settings.php:562
+#: lib/settings.php:601
 msgid "EMAIL ID IS INVALID"
 msgstr ""
 
-#: lib/settings.php:563
+#: lib/settings.php:602
 msgid "Put the correct email id, then validate the SEND FROM email id."
 msgstr ""
 
-#: lib/settings.php:565
+#: lib/settings.php:604
 msgid "ACTIVATE WITH LICENSE KEY"
 msgstr ""
 
-#: lib/settings.php:566 lib/settings.php:569
+#: lib/settings.php:605 lib/settings.php:608
 msgid "Open INTEGRATION tab, Click on The Exalter Option,"
 msgstr ""
 
-#: lib/settings.php:566
+#: lib/settings.php:605
 msgid "Put the License Key, and Activate this plugin."
 msgstr ""
 
-#: lib/settings.php:568
+#: lib/settings.php:607
 msgid "ACTIVATE WITH DEMO LICENSE KEY"
 msgstr ""
 
-#: lib/settings.php:569
+#: lib/settings.php:608
 msgid "Put the License Key as:"
 msgstr ""
 
-#: lib/settings.php:569
+#: lib/settings.php:608
 msgid "Not_Required"
 msgstr ""
 
-#: lib/settings.php:569
+#: lib/settings.php:608
 msgid "and Activate this plugin."
 msgstr ""
 
-#: lib/settings.php:569
+#: lib/settings.php:608
 msgid ""
 "However, you can deactivate the Addon+Prime service to use the running "
 "License key."
 msgstr ""
 
-#: lib/settings.php:571
+#: lib/settings.php:610
 msgid "PANEL IS INACTIVE"
 msgstr ""
 
-#: lib/settings.php:572
+#: lib/settings.php:611
 msgid "Activate the panel to proceed."
 msgstr ""
 
-#: lib/settings.php:575
+#: lib/settings.php:614
 msgid "SETTING IS INACTIVE"
 msgstr ""
 
-#: lib/settings.php:576
+#: lib/settings.php:615
 msgid "Activate the Email OTP Authenticator to proceed."
 msgstr ""
 
-#: lib/settings.php:720
+#: lib/settings.php:759
 msgid "Are you ready to replace your CSS Script.?"
 msgstr ""
 
-#: lib/settings.php:725
+#: lib/settings.php:764
 msgid "Display the OTP popup once to load the internal CSS script."
 msgstr ""
 
-#: lib/settings.php:1063
+#: lib/settings.php:1114
 msgid "Enable Email OTP Authenticator"
 msgstr ""
 
-#: lib/settings.php:1063
-msgid "Watch this setup instruction video. A supporting sentence."
-msgstr ""
-
-#: lib/settings.php:1063
-msgid "Watch this"
-msgstr ""
-
-#: lib/settings.php:1063
-msgid "setup video"
-msgstr ""
-
-#: lib/settings.php:1063
-msgid "and"
-msgstr ""
-
-#: lib/settings.php:1063
-msgid "tutorials"
-msgstr ""
-
-#: lib/settings.php:1063
+#: lib/settings.php:1114
 msgid "Activate Addon+Prime Service."
 msgstr ""
 
-#: lib/settings.php:1063
+#: lib/settings.php:1114
 msgid "What is Addon+Prime Service ?"
 msgstr ""
 
-#: lib/settings.php:1072
+#: lib/settings.php:1123
 msgid "General"
 msgstr ""
 
-#: lib/settings.php:1072
+#: lib/settings.php:1123
 msgid "Layout"
 msgstr ""
 
-#: lib/settings.php:1072
+#: lib/settings.php:1123
 msgid "Login"
 msgstr ""
 
-#: lib/settings.php:1072
+#: lib/settings.php:1123
 msgid "Ratify User"
 msgstr ""
 
-#: lib/settings.php:1072
+#: lib/settings.php:1123
 msgid "Register"
 msgstr ""
 
-#: lib/settings.php:1072
+#: lib/settings.php:1123
 msgid "Ratify Guest"
 msgstr ""
 
-#: lib/settings.php:1076
+#: lib/settings.php:1127
 msgid "Snippets"
 msgstr ""
 
-#: lib/settings.php:1082
+#: lib/settings.php:1133
 msgid "Automate"
 msgstr ""
 
-#: lib/settings.php:1085
+#: lib/settings.php:1136
 msgid "Send Max"
 msgstr ""
 
-#: lib/settings.php:1085
+#: lib/settings.php:1136
 msgid "Times"
 msgstr ""
 
-#: lib/settings.php:1085
+#: lib/settings.php:1136
 msgid ""
 "Maximum number of attempts to send email with OTP within the period "
 "described in minutes below. Put 0 for unlimited, max 99 times."
 msgstr ""
 
-#: lib/settings.php:1088
+#: lib/settings.php:1139
 msgid "Within"
 msgstr ""
 
-#: lib/settings.php:1088 lib/settings.php:1091 lib/settings.php:1269
-#: lib/settings.php:1329
+#: lib/settings.php:1139 lib/settings.php:1142 lib/settings.php:1320
+#: lib/settings.php:1380
 msgid "Minutes"
 msgstr ""
 
-#: lib/settings.php:1088
+#: lib/settings.php:1139
 msgid ""
 "The amount of time, in minutes. After this time the above OTP sending limit "
 "will be reset at 0 to restart the counting. Put 0 for lifetime, max 1440 "
 "minutes."
 msgstr ""
 
-#: lib/settings.php:1091 lib/settings.php:1269 lib/settings.php:1329
+#: lib/settings.php:1142 lib/settings.php:1320 lib/settings.php:1380
 msgid "Valid for"
 msgstr ""
 
-#: lib/settings.php:1091
+#: lib/settings.php:1142
 msgid ""
 "The amount of time, in minutes. After this period, the OTP will be expired. "
 "Put 0 for lifetime, max 1440 minutes."
 msgstr ""
 
-#: lib/settings.php:1094
+#: lib/settings.php:1145
 msgid "Retry Limit"
 msgstr ""
 
-#: lib/settings.php:1094
+#: lib/settings.php:1145
 msgid "Attempts"
 msgstr ""
 
-#: lib/settings.php:1094
+#: lib/settings.php:1145
 msgid ""
 "Maximum number of attempts to enter wrong digits for one received OTP. Put 0 "
 "for unlimited, max 99 times."
 msgstr ""
 
-#: lib/settings.php:1097
+#: lib/settings.php:1148
 msgid "Regulate"
 msgstr ""
 
-#: lib/settings.php:1100
+#: lib/settings.php:1151
 msgid "Two-factor authentication (2FA)"
 msgstr ""
 
-#: lib/settings.php:1100
+#: lib/settings.php:1151
 msgid ""
 "Enable this option to activate the OTP verification service after password "
 "authentication for Login and Registration."
 msgstr ""
 
-#: lib/settings.php:1103 lib/settings.php:1236 lib/settings.php:1254
-#: lib/settings.php:1260 lib/settings.php:1305 lib/settings.php:1320
+#: lib/settings.php:1154 lib/settings.php:1287 lib/settings.php:1305
+#: lib/settings.php:1311 lib/settings.php:1356 lib/settings.php:1371
 msgid "Redirect URL"
 msgstr ""
 
-#: lib/settings.php:1103
+#: lib/settings.php:1154
 msgid "After Login or Registration for 2FA"
 msgstr ""
 
-#: lib/settings.php:1103
+#: lib/settings.php:1154
 msgid ""
 "Define URL to redirect users for 2FA OTP verification after successful "
 "loging or registration."
 msgstr ""
 
-#: lib/settings.php:1103
+#: lib/settings.php:1154
 msgid ""
 "Enter 'http://SelfHost' here to redirect to the same page after the password "
 "validation."
 msgstr ""
 
-#: lib/settings.php:1103
+#: lib/settings.php:1154
 msgid "Insert the 2FA ShortCode"
 msgstr ""
 
-#: lib/settings.php:1103
+#: lib/settings.php:1154
 msgid "as described in INTEGRATION page to apply these settings."
 msgstr ""
 
-#: lib/settings.php:1106
+#: lib/settings.php:1157
 msgid "Apply the 2FA to admins"
 msgstr ""
 
-#: lib/settings.php:1106
+#: lib/settings.php:1157
 msgid ""
 "Enable this option to apply the 2FA OTP verification service to the "
 "WordPress adminstrators as well."
 msgstr ""
 
-#: lib/settings.php:1106
+#: lib/settings.php:1157
 msgid "Beware :"
 msgstr ""
 
-#: lib/settings.php:1106
+#: lib/settings.php:1157
 msgid ""
 "By enabling this, website admins may be blocked outside the WordPress "
 "dashboard."
 msgstr ""
 
-#: lib/settings.php:1109
+#: lib/settings.php:1160
 msgid "Generate OTP Attempts Log"
 msgstr ""
 
-#: lib/settings.php:1109
+#: lib/settings.php:1160
 msgid ""
 "Enable this option to generate the OTP attempts detiail and create the log "
 "to review."
 msgstr ""
 
-#: lib/settings.php:1109
+#: lib/settings.php:1160
 msgid "See the available Log. A supporting sentence."
 msgstr ""
 
-#: lib/settings.php:1109
+#: lib/settings.php:1160
 msgid "See the"
 msgstr ""
 
-#: lib/settings.php:1109
+#: lib/settings.php:1160
 msgid "available Log"
 msgstr ""
 
-#: lib/settings.php:1112
+#: lib/settings.php:1163
 msgid "Wipe in 2 days. A supporting sentence."
 msgstr ""
 
-#: lib/settings.php:1112
+#: lib/settings.php:1163
 msgid "Wipe in"
 msgstr ""
 
-#: lib/settings.php:1112
+#: lib/settings.php:1163
 msgid "Days"
 msgstr ""
 
-#: lib/settings.php:1112
+#: lib/settings.php:1163
 msgid ""
 "The duration, in days. After this period, log details and scrap left by "
 "Guest Users in the incomplete process of OTP verification will be wiped out "
 "from the database. Put 0 to deactivate, max 99 days."
 msgstr ""
 
-#: lib/settings.php:1117
+#: lib/settings.php:1168
 msgid "Template"
 msgstr ""
 
-#: lib/settings.php:1122
+#: lib/settings.php:1173
 msgid "Headers"
 msgstr ""
 
-#: lib/settings.php:1122 lib/settings.php:1163 lib/settings.php:1166
-#: lib/settings.php:1169
+#: lib/settings.php:1173 lib/settings.php:1214 lib/settings.php:1217
+#: lib/settings.php:1220
 msgid "Sample Text"
 msgstr ""
 
-#: lib/settings.php:1125
+#: lib/settings.php:1176
 msgid "Reset"
 msgstr ""
 
-#: lib/settings.php:1128
+#: lib/settings.php:1179
 msgid "Family:"
 msgstr ""
 
-#: lib/settings.php:1148
+#: lib/settings.php:1199
 msgid "Size:"
 msgstr ""
 
-#: lib/settings.php:1148
+#: lib/settings.php:1199
 msgid "Weight:"
 msgstr ""
 
-#: lib/settings.php:1151
+#: lib/settings.php:1202
 msgid "Ltr Gap:"
 msgstr ""
 
-#: lib/settings.php:1151
+#: lib/settings.php:1202
 msgid "Wrd Gap:"
 msgstr ""
 
-#: lib/settings.php:1154
+#: lib/settings.php:1205
 msgid "Text:"
 msgstr ""
 
-#: lib/settings.php:1154
+#: lib/settings.php:1205
 msgid "Back:"
 msgstr ""
 
-#: lib/settings.php:1157 lib/settings.php:1176
+#: lib/settings.php:1208 lib/settings.php:1227
 msgid "Opacity:"
 msgstr ""
 
-#: lib/settings.php:1160
+#: lib/settings.php:1211
 msgid ""
 "Set the title bar background color and font style of the authentication "
 "dialog box."
 msgstr ""
 
-#: lib/settings.php:1163
+#: lib/settings.php:1214
 msgid "Inputs"
 msgstr ""
 
-#: lib/settings.php:1163
+#: lib/settings.php:1214
 msgid ""
 "Set the input box background color and font style of the authentication "
 "dialog box."
 msgstr ""
 
-#: lib/settings.php:1166
+#: lib/settings.php:1217
 msgid "Buttons"
 msgstr ""
 
-#: lib/settings.php:1166
+#: lib/settings.php:1217
 msgid ""
 "Set the button background color and font style of the authentication dialog "
 "box."
 msgstr ""
 
-#: lib/settings.php:1169
+#: lib/settings.php:1220
 msgid "Body"
 msgstr ""
 
-#: lib/settings.php:1169
+#: lib/settings.php:1220
 msgid ""
 "Set the body background color and font style of the authentication dialog "
 "box."
 msgstr ""
 
-#: lib/settings.php:1173
+#: lib/settings.php:1224
 msgid "Border"
 msgstr ""
 
-#: lib/settings.php:1173 lib/settings.php:1176
+#: lib/settings.php:1224 lib/settings.php:1227
 msgid "Color:"
 msgstr ""
 
-#: lib/settings.php:1173
+#: lib/settings.php:1224
 msgid "Width:"
 msgstr ""
 
-#: lib/settings.php:1173
+#: lib/settings.php:1224
 msgid "Set the form border color and width of the authentication dialog box."
 msgstr ""
 
-#: lib/settings.php:1173
+#: lib/settings.php:1224
 msgid "Put width 0 to remove the border, and max 50 px."
 msgstr ""
 
-#: lib/settings.php:1176
+#: lib/settings.php:1227
 msgid "Backdrop"
 msgstr ""
 
-#: lib/settings.php:1176
+#: lib/settings.php:1227
 msgid ""
 "Set the back layer color and opacity of the popup authentication dialog box."
 msgstr ""
 
-#: lib/settings.php:1179
+#: lib/settings.php:1230
 msgid "Blur"
 msgstr ""
 
-#: lib/settings.php:1179
+#: lib/settings.php:1230
 msgid "Form:"
 msgstr ""
 
-#: lib/settings.php:1179
+#: lib/settings.php:1230
 msgid "Backdrop:"
 msgstr ""
 
-#: lib/settings.php:1179
+#: lib/settings.php:1230
 msgid ""
 "Set the blur effect for the box and background of the popup authentication "
 "dialog box."
 msgstr ""
 
-#: lib/settings.php:1179
+#: lib/settings.php:1230
 msgid ""
 "Put 0 to deactivate, max 100 %. The blur feature is not supported in older "
 "browsers."
 msgstr ""
 
-#: lib/settings.php:1182
+#: lib/settings.php:1233
 msgid "Gesture"
 msgstr ""
 
-#: lib/settings.php:1185
+#: lib/settings.php:1236
 msgid "Display Sharp Corners theme"
 msgstr ""
 
-#: lib/settings.php:1185
+#: lib/settings.php:1236
 msgid ""
 "Enable this option to display boxes and frames with sharp corner in "
 "authentication dialog box."
 msgstr ""
 
-#: lib/settings.php:1188
+#: lib/settings.php:1239
 msgid "Display Short Width Buttons"
 msgstr ""
 
-#: lib/settings.php:1188
+#: lib/settings.php:1239
 msgid ""
 "Enable this option to display buttons with minimum width in the "
 "authentication dialog box."
 msgstr ""
 
-#: lib/settings.php:1191
+#: lib/settings.php:1242
 msgid "Hide Autofill Email Checkbox"
 msgstr ""
 
-#: lib/settings.php:1191
+#: lib/settings.php:1242
 msgid ""
 "Enable this option to hide the 'Autofill my email' checkbox in the "
 "authentication dialog box."
 msgstr ""
 
-#: lib/settings.php:1194
+#: lib/settings.php:1245
 msgid "Display single textbox for 6 digit OTP"
 msgstr ""
 
-#: lib/settings.php:1194
+#: lib/settings.php:1245
 msgid ""
 "Enable this option to display single input box for 6 digit OTP in "
 "authentication dialog box."
 msgstr ""
 
-#: lib/settings.php:1194
+#: lib/settings.php:1245
 msgid "Disable this option to display 6 separate input boxes for 6 digit OTP."
 msgstr ""
 
-#: lib/settings.php:1197
+#: lib/settings.php:1248
 msgid "Form Notes & Messages:"
 msgstr ""
 
-#: lib/settings.php:1197
+#: lib/settings.php:1248
 msgid ""
 "These texts and messages are used in OTP authentication dialog boxes or "
 "other user interfaces."
 msgstr ""
 
-#: lib/settings.php:1197
+#: lib/settings.php:1248
 msgid "Modify the PHRASES to your preferred language or sentence if needed."
 msgstr ""
 
-#: lib/settings.php:1228
-msgid "Activate Login Panel"
+#: lib/settings.php:1279
+msgid "Login Panel"
 msgstr ""
 
-#: lib/settings.php:1228
+#: lib/settings.php:1279
 msgid ""
 "For Registered Users Only. Activate to allow users to login only with OTP."
 msgstr ""
 
-#: lib/settings.php:1233
+#: lib/settings.php:1284
 msgid "Redirect users after successful Log in."
 msgstr ""
 
-#: lib/settings.php:1233
+#: lib/settings.php:1284
 msgid ""
 "Enable this option to redirect users to the URL defined below after "
 "successful log-in."
 msgstr ""
 
-#: lib/settings.php:1236
+#: lib/settings.php:1287
 msgid "After Login"
 msgstr ""
 
-#: lib/settings.php:1236
+#: lib/settings.php:1287
 msgid "Define url to redirect after logged in with OTP verification."
 msgstr ""
 
-#: lib/settings.php:1243
-msgid "Activate User Verification Panel"
+#: lib/settings.php:1294
+msgid "User Verification Panel"
 msgstr ""
 
-#: lib/settings.php:1243
+#: lib/settings.php:1294
 msgid ""
 "For Registered Users Only. Activate to verify users to access any "
 "permissible data even without login."
 msgstr ""
 
-#: lib/settings.php:1248
+#: lib/settings.php:1299
 msgid "Ask users to re-enter their email ID."
 msgstr ""
 
-#: lib/settings.php:1248
+#: lib/settings.php:1299
 msgid ""
 "Enable this option to ask logged in users to enter their email ID to verify. "
 "Disable this option to auto-fill logged in user email ID that are unable to "
 "be viewed or edited."
 msgstr ""
 
-#: lib/settings.php:1251
+#: lib/settings.php:1302
 msgid "Log out the user with wrong OTP."
 msgstr ""
 
-#: lib/settings.php:1251
+#: lib/settings.php:1302
 msgid ""
 "Enable this option to log out and redirect the logged in users to the URL "
 "defined below after the number of incorrect OTP attempts is exceeded."
 msgstr ""
 
-#: lib/settings.php:1254
+#: lib/settings.php:1305
 msgid "After Logout"
 msgstr ""
 
-#: lib/settings.php:1254
+#: lib/settings.php:1305
 msgid ""
 "Define url to redirect after logged out when wrong OTP attempts exceeded."
 msgstr ""
 
-#: lib/settings.php:1257
+#: lib/settings.php:1308
 msgid "Redirect users after verification"
 msgstr ""
 
-#: lib/settings.php:1257
+#: lib/settings.php:1308
 msgid ""
 "Enable this option to redirect the users to the URL defined below after "
 "successful OTP verification."
 msgstr ""
 
-#: lib/settings.php:1260 lib/settings.php:1320
+#: lib/settings.php:1311 lib/settings.php:1371
 msgid "After Verification"
 msgstr ""
 
-#: lib/settings.php:1260
+#: lib/settings.php:1311
 msgid "Define the URL to redirect users after successful OTP verification."
 msgstr ""
 
-#: lib/settings.php:1260 lib/settings.php:1320
+#: lib/settings.php:1311 lib/settings.php:1371
 msgid "Home page can not be Locked."
 msgstr ""
 
-#: lib/settings.php:1263 lib/settings.php:1323
+#: lib/settings.php:1314 lib/settings.php:1374
 msgid "Lock the redirected URL with token key"
 msgstr ""
 
-#: lib/settings.php:1263
+#: lib/settings.php:1314
 msgid ""
 "Enable this option to add a token key to the above redirected URL to "
 "identify the members on your page and Lock the page for non-registered or "
 "non-verified users."
 msgstr ""
 
-#: lib/settings.php:1263 lib/settings.php:1323
+#: lib/settings.php:1314 lib/settings.php:1374
 msgid "Admin can not be Locked."
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid "URL List to Lock"
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid "enter comma, separated URLs"
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid ""
 "Define the comma(,) separated URLs here to Lock the pages with the above "
 "redirected URL."
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid ""
 "The valid token key will be included in the COOKIES for these locked URLs on "
 "your pages."
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid ""
 "The part of URL as https://, http://, www. and URL parameters will be "
 "ignored here."
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid "You can use %1$s wildcards %2$s (see email tab) as %1$s ? * %2$s here."
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326 lib/settings.php:1357
-#: lib/settings.php:1371
+#: lib/settings.php:1317 lib/settings.php:1377 lib/settings.php:1408
+#: lib/settings.php:1422
 msgid "etc."
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid "The text 'Login' cannot be filtered by wildcards."
 msgstr ""
 
-#: lib/settings.php:1266 lib/settings.php:1326
+#: lib/settings.php:1317 lib/settings.php:1377
 msgid "Use addon support code for other customization."
 msgstr ""
 
-#: lib/settings.php:1269
+#: lib/settings.php:1320
 msgid "Valid for 5 minutes. A supporting sentence."
 msgstr ""
 
-#: lib/settings.php:1269 lib/settings.php:1329
+#: lib/settings.php:1320 lib/settings.php:1380
 msgid ""
 "The amount of time, in minutes. After this period, the token key will be "
 "expired and the URL/page can not be re-visited or reload with the same token "
 "key. Put 0 for lifetime, max 1440 minutes."
 msgstr ""
 
-#: lib/settings.php:1272 lib/settings.php:1332
+#: lib/settings.php:1323 lib/settings.php:1383
 msgid "Exclude the Logged in users."
 msgstr ""
 
-#: lib/settings.php:1272 lib/settings.php:1332
+#: lib/settings.php:1323 lib/settings.php:1383
 msgid "Enable this option to unlock the Locked URLs/pages for Logged in users."
 msgstr ""
 
-#: lib/settings.php:1275
+#: lib/settings.php:1326
 msgid "URL to divert %1$s the members with invalid token key %2$s"
 msgstr ""
 
-#: lib/settings.php:1275 lib/settings.php:1335
+#: lib/settings.php:1326 lib/settings.php:1386
 msgid ""
 "Define the url to divert the users visited the above redirected URL with "
 "invalid token key."
 msgstr ""
 
-#: lib/settings.php:1275 lib/settings.php:1335
+#: lib/settings.php:1326 lib/settings.php:1386
 msgid ""
 "Leave blank to divert to the home page. Don't put any of the above Locked "
 "URLs here."
 msgstr ""
 
-#: lib/settings.php:1282
-msgid "Activate Registration Panel"
+#: lib/settings.php:1333
+msgid "Registration Panel"
 msgstr ""
 
-#: lib/settings.php:1282
+#: lib/settings.php:1333
 msgid ""
 "For Guest Users Only. Activate to allow guests to register, only with the "
 "email and OTP."
 msgstr ""
 
-#: lib/settings.php:1287
+#: lib/settings.php:1338
 msgid "Generate username based on the user email."
 msgstr ""
 
-#: lib/settings.php:1287
+#: lib/settings.php:1338
 msgid ""
 "Enable this option to generate username from the word available before '@' "
 "in user email."
 msgstr ""
 
-#: lib/settings.php:1287
+#: lib/settings.php:1338
 msgid ""
 "Disable this option to use the full email address as the username for new "
 "registration."
 msgstr ""
 
-#: lib/settings.php:1290
+#: lib/settings.php:1341
 msgid "Default Role"
 msgstr ""
 
-#: lib/settings.php:1290
+#: lib/settings.php:1341
 msgid ""
 "Select the detault role when the user registered with this plugin. All "
 "existing roles are listed here except Administrator, Editor, Author, "
 "Contributor and Shop Manager."
 msgstr ""
 
-#: lib/settings.php:1293
+#: lib/settings.php:1344
 msgid "Show 'Agree to the terms of use' checkbox."
 msgstr ""
 
-#: lib/settings.php:1293
+#: lib/settings.php:1344
 msgid ""
 "Enable this option to show checkbox in the OTP popup to users to accept the "
 "terms of use before registration."
 msgstr ""
 
-#: lib/settings.php:1296
+#: lib/settings.php:1347
 msgid "The URL %1$s to connect the link with terms of use. %2$s"
 msgstr ""
 
-#: lib/settings.php:1296
+#: lib/settings.php:1347
 msgid ""
 "Define the URL to add the link with the Terms of Use text in the OTP popup."
 msgstr ""
 
-#: lib/settings.php:1299
+#: lib/settings.php:1350
 msgid "Log in after successful Registration."
 msgstr ""
 
-#: lib/settings.php:1299
+#: lib/settings.php:1350
 msgid "Enable this option to login the users after successful registration."
 msgstr ""
 
-#: lib/settings.php:1302
+#: lib/settings.php:1353
 msgid "Redirect after successful Registration."
 msgstr ""
 
-#: lib/settings.php:1302
+#: lib/settings.php:1353
 msgid ""
 "Enable this option to redirect users to the URL defined below after "
 "successful registration."
 msgstr ""
 
-#: lib/settings.php:1305
+#: lib/settings.php:1356
 msgid "After Registration"
 msgstr ""
 
-#: lib/settings.php:1305
+#: lib/settings.php:1356
 msgid "Define url to redirect after registration with OTP verification."
 msgstr ""
 
-#: lib/settings.php:1312
-msgid "Activate Guest Verification Panel"
+#: lib/settings.php:1363
+msgid "Guest Verification Panel"
 msgstr ""
 
-#: lib/settings.php:1312
+#: lib/settings.php:1363
 msgid ""
 "For Guest Users Only. Activate to verify users to access any permissible "
 "data without registration."
 msgstr ""
 
-#: lib/settings.php:1317
+#: lib/settings.php:1368
 msgid "Redirect guests after verification"
 msgstr ""
 
-#: lib/settings.php:1317
+#: lib/settings.php:1368
 msgid ""
 "Enable this option to redirect guest users to the URL defined below after "
 "successful OTP verification."
 msgstr ""
 
-#: lib/settings.php:1320
+#: lib/settings.php:1371
 msgid "Define the URL to redirect guests after successful OTP verification."
 msgstr ""
 
-#: lib/settings.php:1323
+#: lib/settings.php:1374
 msgid ""
 "Enable this option to add a token key to the above redirected URL to "
 "identify the guest users on your page and Lock the page for registered or "
 "non-verified users."
 msgstr ""
 
-#: lib/settings.php:1335
+#: lib/settings.php:1386
 msgid "URL to divert %1$s the visitors with invalid token key %2$s"
 msgstr ""
 
-#: lib/settings.php:1343
+#: lib/settings.php:1394
 msgid "Turn on The Token Key Addon"
 msgstr ""
 
-#: lib/settings.php:1343
+#: lib/settings.php:1394
 msgid ""
 "This is an auto enable option to turn on this %1$s *Powered by Addon %2$s "
 "feature."
 msgstr ""
 
-#: lib/settings.php:1343
+#: lib/settings.php:1394
 msgid ""
 "Visit the plugin website to get the addon and activate it. A supporting "
 "sentence."
 msgstr ""
 
-#: lib/settings.php:1343
+#: lib/settings.php:1394
 msgid "Visit the"
 msgstr ""
 
-#: lib/settings.php:1343
+#: lib/settings.php:1394
 msgid "plugin website"
 msgstr ""
 
-#: lib/settings.php:1343
+#: lib/settings.php:1394
 msgid "to get the addon and activate it."
 msgstr ""
 
-#: lib/settings.php:1348
-msgid "Activate Email Panel"
+#: lib/settings.php:1399
+msgid "Email Panel"
 msgstr ""
 
-#: lib/settings.php:1348
+#: lib/settings.php:1399
 msgid "Activate this panel to edit and implement these email settings."
 msgstr ""
 
-#: lib/settings.php:1354
+#: lib/settings.php:1405
 msgid "Block disposable email providers domain"
 msgstr ""
 
-#: lib/settings.php:1354
+#: lib/settings.php:1405
 msgid ""
 "Enable this option to block all disposable/temporary/unwanted email "
 "providers domains. Don't use it with 'Allow specific email providers' "
 "facility available below."
 msgstr ""
 
-#: lib/settings.php:1354
+#: lib/settings.php:1405
 msgid "This domains list may be helpful. A supporting sentence."
 msgstr ""
 
-#: lib/settings.php:1354
+#: lib/settings.php:1405
 msgid "This"
 msgstr ""
 
-#: lib/settings.php:1354
+#: lib/settings.php:1405
 msgid "domains list"
 msgstr ""
 
-#: lib/settings.php:1354
+#: lib/settings.php:1405
 msgid "may be helpful."
 msgstr ""
 
-#: lib/settings.php:1357
+#: lib/settings.php:1408
 msgid "Domain List to block"
 msgstr ""
 
-#: lib/settings.php:1357 lib/settings.php:1371
+#: lib/settings.php:1408 lib/settings.php:1422
 msgid "enter comma, separated domains"
 msgstr ""
 
-#: lib/settings.php:1357 lib/settings.php:1371
+#: lib/settings.php:1408 lib/settings.php:1422
 msgid "Define the email providers domains in this box,"
 msgstr ""
 
-#: lib/settings.php:1357
+#: lib/settings.php:1408
 msgid ""
 "separated with comma(,) including wildcards as ? * here, if required. A "
 "supporting sentence."
 msgstr ""
 
-#: lib/settings.php:1357 lib/settings.php:1371
+#: lib/settings.php:1408 lib/settings.php:1422
 msgid "separated with comma(,) including"
 msgstr ""
 
-#: lib/settings.php:1357 lib/settings.php:1371 lib/settings.php:1377
+#: lib/settings.php:1408 lib/settings.php:1422 lib/settings.php:1428
 msgid "wildcards"
 msgstr ""
 
-#: lib/settings.php:1357 lib/settings.php:1371 lib/settings.php:1377
+#: lib/settings.php:1408 lib/settings.php:1422 lib/settings.php:1428
 msgid "as"
 msgstr ""
 
-#: lib/settings.php:1357 lib/settings.php:1371
+#: lib/settings.php:1408 lib/settings.php:1422
 msgid "here, if required."
 msgstr ""
 
-#: lib/settings.php:1360
+#: lib/settings.php:1411
 msgid "Wildcard"
 msgstr ""
 
-#: lib/settings.php:1360
+#: lib/settings.php:1411
 msgid "Description"
 msgstr ""
 
-#: lib/settings.php:1361
+#: lib/settings.php:1412
 msgid "Question mark will match any single character."
 msgstr ""
 
-#: lib/settings.php:1361
+#: lib/settings.php:1412
 msgid ""
 "For example, pattern 'mail?.com' will match 'mail1.com' and 'mailA.com', but "
 "will not match 'mail10.com'."
 msgstr ""
 
-#: lib/settings.php:1362
+#: lib/settings.php:1413
 msgid "Asterisk will match zero or more characters."
 msgstr ""
 
-#: lib/settings.php:1362
+#: lib/settings.php:1413
 msgid ""
 "For example, pattern 'mail*.com' will match 'mail.com' and 'mailbar.com'."
 msgstr ""
 
-#: lib/settings.php:1363
+#: lib/settings.php:1414
 msgid ""
 "Square brackets are used to create ranges of ASCII codepoints or sets of "
 "characters."
 msgstr ""
 
-#: lib/settings.php:1363
+#: lib/settings.php:1414
 msgid ""
 "For example, pattern 'mail[45].com' will match 'mail4.com' and 'mail5.com', "
 "but will not match 'mailg.com' or 'mail7.com'."
 msgstr ""
 
-#: lib/settings.php:1363
+#: lib/settings.php:1414
 msgid "Well known ranges are [0-9], [a-z] and [A-Z]."
 msgstr ""
 
-#: lib/settings.php:1363
+#: lib/settings.php:1414
 msgid ""
 "Multiple sets and ranges can be used at the same time. For example, [0-9a-"
 "zABC]."
 msgstr ""
 
-#: lib/settings.php:1364
+#: lib/settings.php:1415
 msgid ""
 "Exclamation mark is used to negate characters within square brackets. For "
 "example, [!A-Z]*.org will match 'dmail.org', but will not match 'Dmail.org'."
 msgstr ""
 
-#: lib/settings.php:1365
+#: lib/settings.php:1416
 msgid ""
 "Backslash is used to escape special characters. For example, 'Mail\\?' will "
 "match 'Mail?', but will not match 'Mails'."
 msgstr ""
 
-#: lib/settings.php:1368
+#: lib/settings.php:1419
 msgid "Allow only specific email providers domain"
 msgstr ""
 
-#: lib/settings.php:1368
+#: lib/settings.php:1419
 msgid ""
 "Enable this option to allow only some vaid/specific/selected email providers "
 "domains. Don't use it with 'Block disposable email providers' facility "
 "available above."
 msgstr ""
 
-#: lib/settings.php:1371
+#: lib/settings.php:1422
 msgid "Domain List to allow"
 msgstr ""
 
-#: lib/settings.php:1374
+#: lib/settings.php:1425
 msgid "Block specific email addresses"
 msgstr ""
 
-#: lib/settings.php:1374
+#: lib/settings.php:1425
 msgid ""
 "Enable this option to block any fake/malicious/unwanted email addresses from "
 "all activities through the features of this plugin."
 msgstr ""
 
-#: lib/settings.php:1377
+#: lib/settings.php:1428
 msgid "Email List to block"
 msgstr ""
 
-#: lib/settings.php:1377
+#: lib/settings.php:1428
 msgid "(enter comma, separated emails)"
 msgstr ""
 
-#: lib/settings.php:1377
+#: lib/settings.php:1428
 msgid ""
 "Define the email addresses in this box, separated with comma(,) including"
 msgstr ""
 
-#: lib/settings.php:1377
+#: lib/settings.php:1428
 msgid "here, if required"
 msgstr ""
 
-#: lib/settings.php:1377
+#: lib/settings.php:1428
 msgid "etc"
 msgstr ""
 
-#: lib/settings.php:1380
+#: lib/settings.php:1431
 msgid "BEWARE"
 msgstr ""
 
-#: lib/settings.php:1380
+#: lib/settings.php:1431
 msgid ""
 "Use wildcards very carefully, as matching with them may block even "
 "legitimate domains and emails."
 msgstr ""
 
-#: lib/settings.php:1381
+#: lib/settings.php:1432
 msgid "NOTE"
 msgstr ""
 
-#: lib/settings.php:1381
+#: lib/settings.php:1432
 msgid ""
 "Email will be sent to blocked/rejected email addresses to avoid operational "
 "delays, but the OTP will not be verified."
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid "Before validating it"
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid ""
 "Setup your WordPress Email SMTP to send emails from this email id. A "
 "supporting sentence."
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid "Setup your"
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid "WordPress Email SMTP"
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid "to send emails from this email id."
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid "Send From"
 msgstr ""
 
-#: lib/settings.php:1389 lib/settings.php:1542
+#: lib/settings.php:1440 lib/settings.php:1593
 msgid "Active"
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid "Inactive"
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440
 msgid "inValidate"
 msgstr ""
 
-#: lib/settings.php:1389
+#: lib/settings.php:1440 lib/settings.php:1903
 msgid "Validate"
 msgstr ""
 
-#: lib/settings.php:1394
+#: lib/settings.php:1445
 msgid "Customize Email to send OTP"
 msgstr ""
 
-#: lib/settings.php:1394
+#: lib/settings.php:1445
 msgid ""
 "Enable this option to customize the email to send OTP with these available "
 "email fields."
 msgstr ""
 
-#: lib/settings.php:1394
+#: lib/settings.php:1445
 msgid "Copy and Paste"
 msgstr ""
 
-#: lib/settings.php:1394
+#: lib/settings.php:1445
 msgid "these email fields in your custom email as required."
 msgstr ""
 
-#: lib/settings.php:1399
+#: lib/settings.php:1450
 msgid "Email Subject"
 msgstr ""
 
-#: lib/settings.php:1402
+#: lib/settings.php:1453
 msgid "Email Body"
 msgstr ""
 
-#: lib/settings.php:1411
+#: lib/settings.php:1462
 msgid "Email Fields"
 msgstr ""
 
-#: lib/settings.php:1411
+#: lib/settings.php:1462
 msgid "Field Value"
 msgstr ""
 
-#: lib/settings.php:1413
+#: lib/settings.php:1464
 msgid "User's Username"
 msgstr ""
 
-#: lib/settings.php:1415
+#: lib/settings.php:1466
 msgid "User's First Name"
 msgstr ""
 
-#: lib/settings.php:1417
+#: lib/settings.php:1468
 msgid "User's Last Name"
 msgstr ""
 
-#: lib/settings.php:1419
+#: lib/settings.php:1470
 msgid "User's Email Address"
 msgstr ""
 
-#: lib/settings.php:1421
+#: lib/settings.php:1472
 msgid "Wordpress Admin Email"
 msgstr ""
 
-#: lib/settings.php:1423
+#: lib/settings.php:1474
 msgid "Wordpress Site Name"
 msgstr ""
 
-#: lib/settings.php:1425
+#: lib/settings.php:1476
 msgid "Wordpress Site URL"
 msgstr ""
 
-#: lib/settings.php:1427
+#: lib/settings.php:1478
 msgid "Generated OTP Code"
 msgstr ""
 
-#: lib/settings.php:1429
+#: lib/settings.php:1480
 msgid "OTP Send at x times"
 msgstr ""
 
-#: lib/settings.php:1431
+#: lib/settings.php:1482
 msgid "Reset time in minutes"
 msgstr ""
 
-#: lib/settings.php:1433
+#: lib/settings.php:1484
 msgid "Valid for in minutes"
 msgstr ""
 
-#: lib/settings.php:1435
+#: lib/settings.php:1486
 msgid "Maximum incorrect attempts"
 msgstr ""
 
-#: lib/settings.php:1449
+#: lib/settings.php:1500
 msgid "Primary Options"
 msgstr ""
 
-#: lib/settings.php:1454 lib/settings.php:1479
+#: lib/settings.php:1505 lib/settings.php:1530
 msgid "Create Menu"
 msgstr ""
 
-#: lib/settings.php:1454
+#: lib/settings.php:1505
 msgid "Go to"
 msgstr ""
 
-#: lib/settings.php:1454
+#: lib/settings.php:1505
 msgid "Click on %1$s Custom Links %2$s"
 msgstr ""
 
-#: lib/settings.php:1454
+#: lib/settings.php:1505
 msgid "Put # in %1$s URL %2$s and any title in %1$s Link Text %2$s"
 msgstr ""
 
-#: lib/settings.php:1454
+#: lib/settings.php:1505
 msgid "Click on %1$s Add to Menu %2$s"
 msgstr ""
 
-#: lib/settings.php:1454 lib/settings.php:1479
+#: lib/settings.php:1505 lib/settings.php:1530
 msgid "Open the %1$s Screen Option %2$s available at the top"
 msgstr ""
 
-#: lib/settings.php:1454
+#: lib/settings.php:1505
 msgid "Tickout the %1$s CSS Classes %2$s option"
 msgstr ""
 
-#: lib/settings.php:1454
+#: lib/settings.php:1505
 msgid ""
 "Put the %1$s emailotpauthn-popup %2$s in your menu %1$s CSS Classes %2$s "
 "textbox"
 msgstr ""
 
-#: lib/settings.php:1454 lib/settings.php:1479
+#: lib/settings.php:1505 lib/settings.php:1530
 msgid "Click on %1$s Save Menu %2$s button, and DONE."
 msgstr ""
 
-#: lib/settings.php:1457 lib/settings.php:1482
+#: lib/settings.php:1508 lib/settings.php:1533
 msgid "HTMLcode"
 msgstr ""
 
-#: lib/settings.php:1457 lib/settings.php:1482
+#: lib/settings.php:1508 lib/settings.php:1533
 msgid "using this class you can add OTP Authenticator popup on your website"
 msgstr ""
 
-#: lib/settings.php:1457 lib/settings.php:1482
+#: lib/settings.php:1508 lib/settings.php:1533
 msgid "Exmaple"
 msgstr ""
 
-#: lib/settings.php:1460 lib/settings.php:1485
+#: lib/settings.php:1511 lib/settings.php:1536
 msgid "Shortcode"
 msgstr ""
 
-#: lib/settings.php:1460
+#: lib/settings.php:1511
 msgid "Login with OTP"
 msgstr ""
 
-#: lib/settings.php:1460
+#: lib/settings.php:1511
 msgid ""
 "Use this shortcode at anywhare required to display the popup link in your "
 "WordPress."
 msgstr ""
 
-#: lib/settings.php:1461
+#: lib/settings.php:1512
 msgid "Use these attributes in the ShortCode:"
 msgstr ""
 
-#: lib/settings.php:1463
+#: lib/settings.php:1514
 msgid ""
 "Use it to define the email pop-up link text. Max: 250 Letters. Default : "
 "'Authenticate with OTP'"
 msgstr ""
 
-#: lib/settings.php:1464
+#: lib/settings.php:1515
 msgid ""
 "Use it to define the form appearance. Values : 'inline', 'popup' or "
 "'autopopup'. Default : 'popup'."
 msgstr ""
 
-#: lib/settings.php:1474
+#: lib/settings.php:1525
 msgid "Advance Options"
 msgstr ""
 
-#: lib/settings.php:1479
+#: lib/settings.php:1530
 msgid "Follow the above steps to create menu"
 msgstr ""
 
-#: lib/settings.php:1479
+#: lib/settings.php:1530
 msgid "Tickout the %1$s Data Attributes %2$s option"
 msgstr ""
 
-#: lib/settings.php:1479
+#: lib/settings.php:1530
 msgid ""
 "Put the required attributes in your menu %1$s textbox (with %2$s data- %3$s "
 "prefix and format as described there) %4$s"
 msgstr ""
 
-#: lib/settings.php:1482
+#: lib/settings.php:1533
 msgid "Login / Register"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "To display the link for popup :"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "Any text to display the link"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "To display the inline form :"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "To display the popup for 2FA :"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "To display the inline form for 2FA :"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "Sample for using the attributes with custom values :"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "Login/Register"
 msgstr ""
 
-#: lib/settings.php:1485
+#: lib/settings.php:1536
 msgid "Send The OTP"
 msgstr ""
 
-#: lib/settings.php:1489
+#: lib/settings.php:1540
 msgid "These 6 actions are available to execute"
 msgstr ""
 
-#: lib/settings.php:1491
+#: lib/settings.php:1542
 msgid "Use this action to login the registered users (members)."
 msgstr ""
 
-#: lib/settings.php:1492
+#: lib/settings.php:1543
 msgid "Use this action to register the guest users (guests)."
 msgstr ""
 
-#: lib/settings.php:1493
+#: lib/settings.php:1544
 msgid "Use this action to login the members and register the guests."
 msgstr ""
 
-#: lib/settings.php:1494
+#: lib/settings.php:1545
 msgid "Use this action to approve members even without logging in."
 msgstr ""
 
-#: lib/settings.php:1495
+#: lib/settings.php:1546
 msgid "Use this action to approve guests without registration."
 msgstr ""
 
-#: lib/settings.php:1496
+#: lib/settings.php:1547
 msgid ""
 "Use this action to approve both guests and members without login or "
 "registration."
 msgstr ""
 
-#: lib/settings.php:1498
+#: lib/settings.php:1549
 msgid "These 2 attributes are available for effects"
 msgstr ""
 
-#: lib/settings.php:1500
+#: lib/settings.php:1551
 msgid ""
 "Use it to define the email pop-up link text (without html tags). Max: 250 "
 "Letters. Default : 'Authenticate with OTP'"
 msgstr ""
 
-#: lib/settings.php:1501
+#: lib/settings.php:1552
 msgid ""
 "Use it to define form appearance. Values : 'inline', 'popup' or 'autopopup'. "
 "Default : 'popup'."
 msgstr ""
 
-#: lib/settings.php:1503
+#: lib/settings.php:1554
 msgid "These 6 data-attributes are available to customize the form"
 msgstr ""
 
-#: lib/settings.php:1503
+#: lib/settings.php:1554
 msgid "use 'data-' prefix in HTMLcode & Menus"
 msgstr ""
 
-#: lib/settings.php:1505
+#: lib/settings.php:1556
 msgid ""
 "Use it to define Email OTP Action as described above. Default : 'login' [for "
 "logged out users] and 'verify_user' [for logged in users]"
 msgstr ""
 
-#: lib/settings.php:1506
+#: lib/settings.php:1557
 msgid ""
 "Use it to define the email pop-up box title. Max: 30 Letters, Default : 'OTP "
 "Verification'."
 msgstr ""
 
-#: lib/settings.php:1507
+#: lib/settings.php:1558
 msgid ""
 "Use it to define the OTP pop-up box title. Max: 30 Letters, Default : 'OTP "
 "Verification'."
 msgstr ""
 
-#: lib/settings.php:1508
+#: lib/settings.php:1559
 msgid ""
 "Use it to define the email pop-up box button caption. Max: 15 Letters, "
 "Default : 'Send OTP'."
 msgstr ""
 
-#: lib/settings.php:1509
+#: lib/settings.php:1560
 msgid ""
 "Use it to define the OTP pop-up box button caption. Max: 15 Letters, "
 "Default : 'Verify OTP'."
 msgstr ""
 
-#: lib/settings.php:1510
+#: lib/settings.php:1561
 msgid ""
 "Use it to show or hide the OTP pop-up close button. Values : 'show' or "
 "'hide'. Default : 'show'."
 msgstr ""
 
-#: lib/settings.php:1512
+#: lib/settings.php:1563
 msgid "NOTE :"
 msgstr ""
 
-#: lib/settings.php:1512
+#: lib/settings.php:1563
 msgid ""
 "The primary %1$s emerge_action %2$s attribute is required to process any "
 "other attributes."
 msgstr ""
 
-#: lib/settings.php:1512
+#: lib/settings.php:1563
 msgid ""
 "Insert the 2FA shortcode on any page or in the same login or registration "
 "page as per convenience."
 msgstr ""
 
-#: lib/settings.php:1514
+#: lib/settings.php:1565
 msgid "Rules for Logged In Users:"
 msgstr ""
 
-#: lib/settings.php:1516
+#: lib/settings.php:1567
 msgid "Only two actions 'verify user' and 'verify all' are allowed here."
 msgstr ""
 
-#: lib/settings.php:1517 lib/settings.php:1525
+#: lib/settings.php:1568 lib/settings.php:1576
 msgid "If the action is written incorrectly then the process will be aborted."
 msgstr ""
 
-#: lib/settings.php:1518
+#: lib/settings.php:1569
 msgid ""
 "If the action is not found then default action 'verify_user' will be "
 "activated."
 msgstr ""
 
-#: lib/settings.php:1519
+#: lib/settings.php:1570
 msgid ""
 "The popup link will be hidden if the action is other than 'verify_user' or "
 "'verify_all'."
 msgstr ""
 
-#: lib/settings.php:1522
+#: lib/settings.php:1573
 msgid "Rules for Logged Out Users:"
 msgstr ""
 
-#: lib/settings.php:1524
+#: lib/settings.php:1575
 msgid "All six actions are allowed here."
 msgstr ""
 
-#: lib/settings.php:1526
+#: lib/settings.php:1577
 msgid ""
 "If the action is not found then default action 'Login' will be activated."
 msgstr ""
 
-#: lib/settings.php:1536
+#: lib/settings.php:1587
 msgid "The Exalter Option"
 msgstr ""
 
-#: lib/settings.php:1542
+#: lib/settings.php:1593
 msgid "License Key"
 msgstr ""
 
-#: lib/settings.php:1542
+#: lib/settings.php:1593
 msgid "Version:"
 msgstr ""
 
-#: lib/settings.php:1542
+#: lib/settings.php:1593
 msgid "ACTIVATE"
 msgstr ""
 
-#: lib/settings.php:1542
+#: lib/settings.php:1593
 msgid ""
 "Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to "
 "easy unauthorized access to your entire website."
 msgstr ""
 
-#: lib/settings.php:1552
+#: lib/settings.php:1603
 msgid "JS Support Code"
 msgstr ""
 
-#: lib/settings.php:1553
+#: lib/settings.php:1604
 msgid "For Multilanguage"
 msgstr ""
 
-#: lib/settings.php:1553
+#: lib/settings.php:1604
 msgid ""
 "You can change the Text or Language of the popup elements with this support "
 "code."
 msgstr ""
 
-#: lib/settings.php:1554
+#: lib/settings.php:1605
 msgid ""
 "Modify all %1$s innerHTML %2$s values in this JavaScript as per your "
 "requirement,"
 msgstr ""
 
-#: lib/settings.php:1555
+#: lib/settings.php:1606
 msgid ""
 "And insert it in the required page in header or elsewhere through "
 "function.php"
 msgstr ""
 
-#: lib/settings.php:1558
+#: lib/settings.php:1609
 msgid "Element details are available in commnets here."
 msgstr ""
 
-#: lib/settings.php:1560
+#: lib/settings.php:1611
 msgid "Displayed title in the header of email popup."
 msgstr ""
 
-#: lib/settings.php:1561
+#: lib/settings.php:1612
 msgid "Displayed message above the email text box."
 msgstr ""
 
-#: lib/settings.php:1562
+#: lib/settings.php:1613
 msgid "Displayed text in the button of email popup."
 msgstr ""
 
-#: lib/settings.php:1563
+#: lib/settings.php:1614
 msgid "Displayed text after I argee checkbox."
 msgstr ""
 
-#: lib/settings.php:1564
+#: lib/settings.php:1615
 msgid "Displayed text after remember email checkbox."
 msgstr ""
 
-#: lib/settings.php:1565
+#: lib/settings.php:1616
 msgid "Displayed title in the header of OTP popup."
 msgstr ""
 
-#: lib/settings.php:1566
+#: lib/settings.php:1617
 msgid "Displayed back button in the header of OTP popup."
 msgstr ""
 
-#: lib/settings.php:1567
+#: lib/settings.php:1618
 msgid "Displayed message above the OTP text box."
 msgstr ""
 
-#: lib/settings.php:1568
+#: lib/settings.php:1619
 msgid "Displayed text in the button of OTP popup."
 msgstr ""
 
-#: lib/settings.php:1569
+#: lib/settings.php:1620
 msgid "Set the flag value as current user is logged out."
 msgstr ""
 
-#: lib/settings.php:1571
+#: lib/settings.php:1622
 msgid "Check if current user is logged in or out."
 msgstr ""
 
-#: lib/settings.php:1573
+#: lib/settings.php:1624
 msgid "Default innerHTML of these elements are as follows"
 msgstr ""
 
-#: lib/settings.php:1575
+#: lib/settings.php:1626
 msgid "for logged-in users"
 msgstr ""
 
-#: lib/settings.php:1577
+#: lib/settings.php:1628
 msgid "for logged-out users"
 msgstr ""
 
-#: lib/settings.php:1580
+#: lib/settings.php:1631
 msgid "put the URL of your terms_of_use here."
 msgstr ""
 
-#: lib/settings.php:1584
+#: lib/settings.php:1635
 msgid "Remember my email"
 msgstr ""
 
-#: lib/settings.php:1588
+#: lib/settings.php:1639
 msgid "this_code_is_important"
 msgstr ""
 
-#: lib/settings.php:1588
+#: lib/settings.php:1639
 msgid ""
 "Use this line as it is, to prevent the JS code conflict for these four "
 "elements below."
 msgstr ""
 
-#: lib/settings.php:1601
+#: lib/settings.php:1652
 msgid "External Functions"
 msgstr ""
 
-#: lib/settings.php:1602
+#: lib/settings.php:1653
 msgid ""
 "Use this function in client side javascript to operate the process after "
 "successful/failure OTP authentication attempt."
 msgstr ""
 
-#: lib/settings.php:1604 lib/settings.php:1614 lib/settings.php:1619
-#: lib/settings.php:1629
+#: lib/settings.php:1655 lib/settings.php:1665 lib/settings.php:1670
+#: lib/settings.php:1680
 msgid "Just to Test"
 msgstr ""
 
-#: lib/settings.php:1605 lib/settings.php:1620
+#: lib/settings.php:1656 lib/settings.php:1671
 msgid "Where the values of these variables are described as"
 msgstr ""
 
-#: lib/settings.php:1606 lib/settings.php:1621
+#: lib/settings.php:1657 lib/settings.php:1672
 msgid "for failure attempt."
 msgstr ""
 
-#: lib/settings.php:1607 lib/settings.php:1622
+#: lib/settings.php:1658 lib/settings.php:1673
 msgid "for email sent."
 msgstr ""
 
-#: lib/settings.php:1608 lib/settings.php:1623
+#: lib/settings.php:1659 lib/settings.php:1674
 msgid "for member/guest verified."
 msgstr ""
 
-#: lib/settings.php:1609 lib/settings.php:1624
+#: lib/settings.php:1660 lib/settings.php:1675
 msgid "for member logged in."
 msgstr ""
 
-#: lib/settings.php:1610 lib/settings.php:1625
+#: lib/settings.php:1661 lib/settings.php:1676
 msgid "for guest registered."
 msgstr ""
 
-#: lib/settings.php:1611 lib/settings.php:1626
+#: lib/settings.php:1662 lib/settings.php:1677
 msgid "The applied email ID."
 msgstr ""
 
-#: lib/settings.php:1612 lib/settings.php:1627
+#: lib/settings.php:1663 lib/settings.php:1678
 msgid ""
 "If need to operate the internal process and messages, use %1$s "
 "%3$sresponse_code %2$s and %1$s %3$sresponse_message%2$s."
 msgstr ""
 
-#: lib/settings.php:1616
+#: lib/settings.php:1667
 msgid ""
 "Use this %1$s add_action %2$s in your theme function.php file to hook any "
 "function with successful/failure OTP authentication attempt."
 msgstr ""
 
-#: lib/settings.php:1639
+#: lib/settings.php:1690
 msgid "External CSS Script"
 msgstr ""
 
-#: lib/settings.php:1644
+#: lib/settings.php:1695
 msgid "Append External CSS Script"
 msgstr ""
 
-#: lib/settings.php:1644
+#: lib/settings.php:1695
 msgid ""
 "Enable this option to append this external CSS script with the internal CSS "
 "script."
 msgstr ""
 
-#: lib/settings.php:1647
+#: lib/settings.php:1698
 msgid "Replace Internal CSS Script"
 msgstr ""
 
-#: lib/settings.php:1647
+#: lib/settings.php:1698
 msgid ""
 "Enable this option to replace the internal CSS script with this external CSS "
 "script."
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid "External CSS"
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid ""
 "Click here to view the internal CSS script here. Always Beautify to edit and "
 "Minify to save. A supporting sentence."
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid "Click here"
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid "to view the internal CSS script here. Always"
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid "Beautify"
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid "to edit and"
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid "Minify"
 msgstr ""
 
-#: lib/settings.php:1650
+#: lib/settings.php:1701
 msgid "to save."
 msgstr ""
 
-#: lib/settings.php:1657
+#: lib/settings.php:1708
 msgid "Addon Support Code"
 msgstr ""
 
-#: lib/settings.php:1658
+#: lib/settings.php:1709
 msgid ""
 "Use this %1$s php code %2$sin your related page or theme function.php file "
 "to operate any further operation."
 msgstr ""
 
-#: lib/settings.php:1658
+#: lib/settings.php:1709
 msgid ""
 "You can attach the Token parameters with the links not available in the page "
 "but used in any script."
 msgstr ""
 
-#: lib/settings.php:1659
+#: lib/settings.php:1710
 msgid "Get the 'eotpatid' parameter from URL."
 msgstr ""
 
-#: lib/settings.php:1660
+#: lib/settings.php:1711
 msgid "Get the 'eotpatkey' parameter from URL."
 msgstr ""
 
-#: lib/settings.php:1661
+#: lib/settings.php:1712
 msgid "Get the 'eotpatuser' parameter from URL."
 msgstr ""
 
-#: lib/settings.php:1662
+#: lib/settings.php:1713
 msgid "Validate all token parameters."
 msgstr ""
 
-#: lib/settings.php:1663
+#: lib/settings.php:1714
 msgid "If this value is 1 then visitor is a registered user."
 msgstr ""
 
-#: lib/settings.php:1664
+#: lib/settings.php:1715
 msgid "Retrive the user details from the user id available in 'eotpatid'."
 msgstr ""
 
-#: lib/settings.php:1665
+#: lib/settings.php:1716
 msgid "Else the value is simply encrypted email id of the guest user."
 msgstr ""
 
-#: lib/settings.php:1666
+#: lib/settings.php:1717
 msgid "Retrive the guest email id available in 'eotpatuser'."
 msgstr ""
 
-#: lib/settings.php:1669
+#: lib/settings.php:1720
 msgid "Create URL parameter string with tokens to attach with required links."
 msgstr ""
 
-#: lib/settings.php:1678
+#: lib/settings.php:1729
 msgid "Reset to Defaults"
 msgstr ""
 
-#: lib/settings.php:1688
+#: lib/settings.php:1739
 msgid ""
 "This plugin and license key is valid for lifetime for one domain at a time "
 "only."
 msgstr ""
 
-#: lib/settings.php:1688
+#: lib/settings.php:1739
 msgid ""
 "However you can use this plugin and license key in another domain for three "
 "months at no cost."
 msgstr ""
 
-#: lib/settings.php:1690
+#: lib/settings.php:1741
 msgid ""
 "Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to "
 "easy unauthorized access to your sensitive website data."
+msgstr ""
+
+#: lib/settings.php:1755
+msgid ""
+"%1$sThe test page link could not be located due to an unknown issue.%2$s "
+"Please search for the test page manually under 'All Pages'."
+msgstr ""
+
+#: lib/settings.php:1757
+msgid "Test Page Link:"
+msgstr ""
+
+#: lib/settings.php:1765
+msgid "OTP ROUTER SETUP"
+msgstr ""
+
+#: lib/settings.php:1768
+msgid "Step"
+msgstr ""
+
+#: lib/settings.php:1771
+msgid "Welcome"
+msgstr ""
+
+#: lib/settings.php:1772
+msgid "Activate Settings"
+msgstr ""
+
+#: lib/settings.php:1773
+msgid "Enable Email Panel"
+msgstr ""
+
+#: lib/settings.php:1774 lib/settings.php:1780 lib/settings.php:1832
+#: lib/settings.php:1958
+msgid "Save The Changes"
+msgstr ""
+
+#: lib/settings.php:1775
+msgid "Setup The SMTP"
+msgstr ""
+
+#: lib/settings.php:1776
+msgid "Put Sender Email"
+msgstr ""
+
+#: lib/settings.php:1777 lib/settings.php:1897
+msgid "Validate The Email"
+msgstr ""
+
+#: lib/settings.php:1778
+msgid "Activate Login Panel"
+msgstr ""
+
+#: lib/settings.php:1779
+msgid "Manage Redirection"
+msgstr ""
+
+#: lib/settings.php:1781
+msgid "Generate Test Page"
+msgstr ""
+
+#: lib/settings.php:1782 lib/settings.php:1994
+msgid "Verify The Setup"
+msgstr ""
+
+#: lib/settings.php:1783
+msgid "Finish The Setup"
+msgstr ""
+
+#: lib/settings.php:1792
+msgid "Welcome to the Email OTP Authenticator Setup Wizard !"
+msgstr ""
+
+#: lib/settings.php:1795
+msgid ""
+"I will guide you through each step needed to get this plugin fully set up on "
+"your site."
+msgstr ""
+
+#: lib/settings.php:1798
+msgid "Continue"
+msgstr ""
+
+#: lib/settings.php:1798
+msgid "Start%1$sNow"
+msgstr ""
+
+#: lib/settings.php:1803
+msgid "Activate The Settings"
+msgstr ""
+
+#: lib/settings.php:1806
+msgid ""
+"Activate the plugin dashboard to enable system configurations and your "
+"customized preferences."
+msgstr ""
+
+#: lib/settings.php:1809
+msgid "Activate"
+msgstr ""
+
+#: lib/settings.php:1812 lib/settings.php:1827 lib/settings.php:1845
+#: lib/settings.php:1870 lib/settings.php:1892 lib/settings.php:1910
+#: lib/settings.php:1925 lib/settings.php:1952 lib/settings.php:1971
+#: lib/settings.php:1989 lib/settings.php:2018
+msgid "Next Step"
+msgstr ""
+
+#: lib/settings.php:1817
+msgid "Turn on the Email Panel"
+msgstr ""
+
+#: lib/settings.php:1820
+msgid "Turn on the Email Panel to configure and apply your email settings."
+msgstr ""
+
+#: lib/settings.php:1823 lib/settings.php:1921 lib/settings.php:1936
+msgid "Turn On"
+msgstr ""
+
+#: lib/settings.php:1835 lib/settings.php:1961
+msgid "Now apply and save the changes you have made."
+msgstr ""
+
+#: lib/settings.php:1838 lib/settings.php:1964
+msgid "Save"
+msgstr ""
+
+#: lib/settings.php:1850
+msgid "Setup Your WordPress SMTP"
+msgstr ""
+
+#: lib/settings.php:1853
+msgid "Configure the SMTP settings to send emails from your website."
+msgstr ""
+
+#: lib/settings.php:1857 lib/settings.php:2001
+msgid "Before moving to the next step:"
+msgstr ""
+
+#: lib/settings.php:1858
+msgid "Close this Wizard."
+msgstr ""
+
+#: lib/settings.php:1859
+msgid "Setup SMTP using any plugin or custom settings to send emails."
+msgstr ""
+
+#: lib/settings.php:1860
+msgid "Use proper sender email address in SMTP (required in next step)."
+msgstr ""
+
+#: lib/settings.php:1861
+msgid "Test email sending and delivery to ensure correct SMTP setup."
+msgstr ""
+
+#: lib/settings.php:1862
+msgid "Reopen this wizard and proceed to the next step."
+msgstr ""
+
+#: lib/settings.php:1866
+msgid ""
+"You can search online for guides on how to set up %1$sWordPress Email "
+"SMTP%2$s and follow the steps to complete the configuration."
+msgstr ""
+
+#: lib/settings.php:1871
+msgid "Close"
+msgstr ""
+
+#: lib/settings.php:1876
+msgid "Provide the sender email"
+msgstr ""
+
+#: lib/settings.php:1879
+msgid "This plugin requires a valid email address to send emails."
+msgstr ""
+
+#: lib/settings.php:1882
+msgid ""
+"Provide the sender email address that is configured with your SMTP to send "
+"outgoing emails."
+msgstr ""
+
+#: lib/settings.php:1887
+msgid "Sender Email Address"
+msgstr ""
+
+#: lib/settings.php:1900
+msgid ""
+"To ensure proper email delivery, validate and apply the sender email address."
+msgstr ""
+
+#: lib/settings.php:1915
+msgid "Activate the Login Panel"
+msgstr ""
+
+#: lib/settings.php:1918
+msgid ""
+"Activate the Login Panel to configure login settings and allow users to "
+"login with an OTP."
+msgstr ""
+
+#: lib/settings.php:1930
+msgid "Manage The Redirection"
+msgstr ""
+
+#: lib/settings.php:1930
+msgid "(optional)"
+msgstr ""
+
+#: lib/settings.php:1933
+msgid ""
+"Turn on the option below to redirect users to a specified URL after a "
+"successful login."
+msgstr ""
+
+#: lib/settings.php:1939
+msgid ""
+"Enter a specific URL below to redirect users after successful login with OTP."
+msgstr ""
+
+#: lib/settings.php:1944
+msgid "Redirection URL"
+msgstr ""
+
+#: lib/settings.php:1948
+msgid "If you skip, users will be redirected to the same page."
+msgstr ""
+
+#: lib/settings.php:1953
+msgid "Skip"
+msgstr ""
+
+#: lib/settings.php:1976
+msgid "Generate A Test Page"
+msgstr ""
+
+#: lib/settings.php:1979
+msgid ""
+"Click the button below to create a test page with the default theme and "
+"settings to test the OTP login."
+msgstr ""
+
+#: lib/settings.php:1982
+msgid "Generate"
+msgstr ""
+
+#: lib/settings.php:1997
+msgid "Verify proper functionality after completing the configuration."
+msgstr ""
+
+#: lib/settings.php:2002
+msgid "Copy the test page link below."
+msgstr ""
+
+#: lib/settings.php:2003
+msgid "Open the link on another device or browser."
+msgstr ""
+
+#: lib/settings.php:2004
+msgid "Visite the test page as a visitor (without logging in)."
+msgstr ""
+
+#: lib/settings.php:2005
+msgid "Login with an email id that is already registered on this website."
+msgstr ""
+
+#: lib/settings.php:2006
+msgid "Logout and close the testing page after successful OTP login."
+msgstr ""
+
+#: lib/settings.php:2007
+msgid "Revisit this wizard and proceed to the next step."
+msgstr ""
+
+#: lib/settings.php:2014
+msgid ""
+"A successful OTP login test confirms that the initial setup is complete."
+msgstr ""
+
+#: lib/settings.php:2014
+msgid ""
+"If you encounter any warning or error messages, watch this %1$sSetup "
+"Video%2$s for manual setup instructions and review your settings accordingly."
+msgstr ""
+
+#: lib/settings.php:2027
+msgid "Congratulations!"
+msgstr ""
+
+#: lib/settings.php:2030
+msgid "Integration completed successfully."
+msgstr ""
+
+#: lib/settings.php:2030
+msgid "Now customize the settings to suit your requirements."
+msgstr ""
+
+#: lib/settings.php:2030
+msgid "Visit the %1$sintegration%2$s page to implement the shortcode or menu."
+msgstr ""
+
+#: lib/settings.php:2034
+msgid "Finish"
 msgstr ""
 
 #: lib/wp_autoupdate.php:158

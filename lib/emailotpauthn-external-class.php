@@ -182,6 +182,8 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 		function srvrvls(clntvls){
 			if(clntvls=="hideautofileml")
 				clntvls = "'.esc_html($getextrnlvars["hideautofileml"]).'";
+			else if(clntvls=="admin_url")
+				clntvls = "'.admin_url('admin-ajax.php').'";
 '.(($getextrnlvars["extrnlsection"]>1)?'
 			else if(clntvls=="is_logged_in")
 				clntvls = "'.esc_html($getextrnlvars["is_logged_in"]).'";
@@ -193,8 +195,6 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 ':'').(($getextrnlvars["extrnlsection"]>1)?'
 			else if(clntvls=="logged_in_email")
 				clntvls = "'.esc_html($getextrnlvars["logged_in_email"]).'";
-			else if(clntvls=="admin_url")
-				clntvls = "'.admin_url('admin-ajax.php').'";
 ':'').'
 			else
 				clntvls = "";
@@ -277,7 +277,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 				window.localStorage.setItem("emailotpauthnemail" + myhostnem,emailid);
 				window.localStorage.setItem("emailotpauthncheck" + myhostnem,"checked");
 			}
-			var post_url = '.(($getextrnlvars["extrnlsection"]>1)?'srvrvls("admin_url")':'"'.admin_url("admin-ajax.php").'"').'; //get form action url - http://localhost/wp/wp-admin/admin-ajax.php
+			var post_url = srvrvls("admin_url"); //get form action url - http://localhost/wp/wp-admin/admin-ajax.php
 			var request_method = $(pelm).find(formid).attr("method"); //get form GET/POST method
 '.(($getextrnlvars["extrnlsection"]>1)?'
 			var urlqueryString = window.location.search;
@@ -395,7 +395,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 ':'').'
 			var form_data = $(pelm).find(formid).serialize()+ "&action=emailotpauthnaction&validateotp=1" + '.(($getextrnlvars["extrnlsection"]>1)?'urlqueryString':'""').';
 			$(pelm).find(formid+" #submitotp #email_otp").val("");
-			var post_url = '.(($getextrnlvars["extrnlsection"]>1)?'srvrvls("admin_url")':'"'.admin_url("admin-ajax.php").'"').';
+			var post_url = srvrvls("admin_url");
 			jQuery.ajax({
 				url : post_url,
 				type: "POST",

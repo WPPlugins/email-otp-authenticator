@@ -1,4 +1,27 @@
 <style>
+form
+{
+	color: #333333;
+}
+
+.setupnotice
+{
+	line-height: 32px;
+	left: 36px;
+	color: white!important;
+	top: 527px;
+	font-family: arial;
+	font-size: 17px!important;
+	font-weight: 500!important;
+	width: 137px;
+	height: 30px;
+	border-radius: 4px;
+	background-color: #00cccc;
+	text-indent: 30px;
+	padding: 4px 12px;
+	box-shadow: 0 1px 6px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.24);
+}
+
 .tab {
   background-color: inherit;
   padding:0px !important;
@@ -9,14 +32,15 @@
 
 .tab h1 {
 	margin-bottom:5px;
+	color: #fff;
 }
 
 .tab:hover {
-  background-color: #FF8855;
+  background-color: #448855;
 }
 
 .activetab {
-  background-color: #FF6644 !important;
+  background-color: #446644 !important;
 }
 
 .tabcontent {
@@ -29,8 +53,8 @@
 	width: 100%;
 	padding-left: 7px;
 	padding-right: 7px;
-	background-color: #FFEEDD;
-	border: 1px solid #FF0000;
+	background-color: #ddffff;
+	border: 1px solid #440000;
 	border-top: 0;
 }
 
@@ -91,12 +115,12 @@ details > p {
 }
 
 .checkbox-wrapper-2 .ikxBAC:hover {
-    background-color: #666666;
+    background-color: #555555;
     transition-duration: 0s;
 }
 
 .checkbox-wrapper-2 .ikxBAC:checked {
-    background-color: #ff5555;
+    background-color: #007777;
 }
 
 .checkbox-wrapper-2 .ikxBAC:checked::after {
@@ -106,11 +130,11 @@ details > p {
 
 .checkbox-wrapper-2 :focus:not(.focus-visible) {
     outline: 0!important;
-	outline-color: #ff5555!important;
+	outline-color: #007777!important;
 }
 
 .checkbox-wrapper-2 .ikxBAC:checked:hover {
-    background-color: #ff1111;
+    background-color: #003333;
 }
 
 </style>
@@ -118,6 +142,8 @@ details > p {
 <?php
 	$copytype = sprintf("%s/copytype.php", dirname(__FILE__));
 	include($copytype);
+	global $eotpasettings;
+	emailotpauthn_settingsdetails();
 	function get_roles_list($selrole) {
 		global $wp_roles;
 		$all_roles = $wp_roles->roles;
@@ -149,9 +175,27 @@ details > p {
 		wp_cache_delete( 'plugins', 'plugins' );
 		//wpfc_clear_all_cache(true);
 	}
+
+	$eotpa_spage = 0;
+	$eotpa_pspage = isset( $_GET[ 'page' ] ) ? $_GET[ 'page' ] : '';
+	if(strcmp($eotpa_pspage,'integrate-email-otp-authenticator')==0)
+		$eotpa_spage = 1;
+	elseif(strcmp($eotpa_pspage,'snippets-email-otp-authenticator')==0)
+		$eotpa_spage = 2;
+	elseif(strcmp($eotpa_pspage,'setupwizard-email-otp-authenticator')==0)
+		$eotpa_spage = 3;
+	
+	$setupwizardstep = emailotpauthn_validsetting($eotpasettings["setupwizardstep"],0);
+	if($eotpa_spage == 0){
+		$issetupfinish = isset( $_GET[ 'setupfinish' ] ) ? $_GET[ 'setupfinish' ] : 0;
+		if($issetupfinish == 1 && $setupwizardstep != 12) {
+			$setupwizardstep = 12;
+			emailotpauthn_settingsdetails("setupwizardstep:12");
+		}
+	}
 	?>
 	<h2></h2>
-    <h2 style="display:inline-block;float:left;font-size:23px;font-weight:400;"><?php esc_html_e("Email OTP Authn Settings","email-otp-authenticator"); ?></h2><p style="display:inline-block;float:right;margin-top:25px;"><?php esc_html_e("If you have any technical issues with this plugin,","email-otp-authenticator"); ?> <a href="admin.php?page=switch-email-otp-authenticator" style="text-decoration:none;color:blue;"><?php esc_html_e("switch to another version.","email-otp-authenticator"); ?></a></p>
+    <h2 style="display:inline-block;float:left;font-size:23px;font-weight:400;"><?php esc_html_e("Email OTP Authn Settings","email-otp-authenticator"); ?></h2><p style="display:inline-block;float:right;text-align:right;margin-top:25px;"><?php esc_html_e("If you have any technical issues with this plugin,","email-otp-authenticator"); ?> <a href="admin.php?page=switch-email-otp-authenticator" style="text-decoration:none;color:blue;"><?php esc_html_e("switch to another version.","email-otp-authenticator"); ?></a><?php if($eotpa_spage != 3){ ?><br><br><span id="setupnotice" class="" style="color:#009999;"><?php $supporting_sentence = esc_html__("Launch the setup wizard or watch the tutorials. A supporting sentence.","email-otp-authenticator"); ?><?php esc_html_e("Launch the","email-otp-authenticator"); ?> <a href="admin.php?page=setupwizard-email-otp-authenticator" style="color:#000999;text-decoration:none;"><?php esc_html_e("setup wizard","email-otp-authenticator"); ?></a> <?php esc_html_e("or watch the","email-otp-authenticator"); ?> <a href="https://www.youtube.com/playlist?list=PLejxSgaAF5HT237fJbvbmG-_GcIdZLtiF" target="_blank"style="color:#000999;text-decoration:none;"><?php esc_html_e("tutorials","email-otp-authenticator"); ?></a>.</span><?php } ?></p>
     <form method="post" action="options.php" onsubmit="return detect_error();" id="emailotpauthn-option-form"> 
       <?php settings_fields('emailotpauthn'); ?>
         <div class="emailotpauthn-setting">
@@ -200,7 +244,7 @@ details > p {
 				$popupbgblur = get_fix_option('emailotpauthn_popupbgblur',0);
 				$frmbrdrwdth = get_fix_option('emailotpauthn_frmbrdrwdth',0);
 				$frmbrdrcolr = get_fix_option('emailotpauthn_frmbrdrcolr','#ffffff');
-				$frmtogglstyls = get_fix_option('emailotpauthn_frmtogglstyls','not_initiated');
+				$settingsdetls = get_fix_option('emailotpauthn_settingsdetls','not_initiated');
 				$formnoticentxt = get_fix_option('emailotpauthn_formnoticentxt','not_initiated');
 
 				$redirecturl = get_fix_option('emailotpauthn_redirect_url',"");
@@ -313,11 +357,10 @@ details > p {
 					update_option("emailotpauthn_frmbrdrwdth", $frmbrdrwdth);
 				}
 				
-				$formtogglestyle = emailotpauthn_formtogglestyle();
-				$iscornrstyl = emailotpauthn_validatevals($formtogglestyle["iscornrstyl"],0);
-				$isshortbuttons = emailotpauthn_validatevals($formtogglestyle["isshortbuttons"],0);
-				$hideautofileml = emailotpauthn_validatevals($formtogglestyle["hideautofileml"],0);
-				$isoneinputbox = emailotpauthn_validatevals($formtogglestyle["isoneinputbox"],0);
+				$iscornrstyl = emailotpauthn_validsetting($eotpasettings["iscornrstyl"],0);
+				$isshortbuttons = emailotpauthn_validsetting($eotpasettings["isshortbuttons"],0);
+				$hideautofileml = emailotpauthn_validsetting($eotpasettings["hideautofileml"],0);
+				$isoneinputbox = emailotpauthn_validsetting($eotpasettings["isoneinputbox"],0);
 
 				$isontokenaddon = "";
 				
@@ -335,13 +378,6 @@ details > p {
 				if($isactvfrmmail == 0){
 					update_option("emailotpauthn_isactvfrmmail", $isactvfrmmail);
 				}
-
-				$eotpa_spage = 0;
-				$eotpa_pspage = isset( $_GET[ 'page' ] ) ? $_GET[ 'page' ] : '';
-				if(strcmp($eotpa_pspage,'integrate-email-otp-authenticator')==0)
-					$eotpa_spage = 1;
-				elseif(strcmp($eotpa_pspage,'snippets-email-otp-authenticator')==0)
-					$eotpa_spage = 2;
 				
 				$licensekey = EMAILOTPAUTHN_PLUGIN_LICENSE;
 				$lkeycolor = "#C0C0C0";
@@ -428,6 +464,8 @@ details > p {
 					?><style> .integration {display: table-row;} </style><?php
 				} elseif($eotpa_spage == 2){
 					?><style> .snippets {display: table-row;} </style><?php
+				} elseif($eotpa_spage == 3){
+					?><style> #div-emailotpauthn-general {display:none;} #div-emailotpauthn-setupwizard {display:block!important;} </style><?php
 				}
 				if(! $isProCopy) {
 					$this->load_custom_assets(); //Rating-Request
@@ -540,6 +578,7 @@ details > p {
 					alert(document.getElementById("emailotpauthn_sendfromcmail").value);
                     */
 					putexternalcss();
+					operatesettingsinputvals();
 					return true;
 				}
 				function disablednote(msgflagnum = 0){
@@ -550,7 +589,7 @@ details > p {
 					if(msgflagnum == 6){
 						opensetting('', 'general');
 						warnmsgttl.innerText = "<?php esc_html_e("ADDON+PRIME SERVICE","email-otp-authenticator"); ?>";
-						warnmsgtxt.innerHTML = "<div style='text-align:left;background:#4d4d4d;text-shadow:none;padding:20px;display:inline-block;'><?php esc_html_e("Turn on the Addon+Prime service to use all PAID features in FREE.","email-otp-authenticator"); ?><br/><?php esc_html_e("The difference between these two plugins is as follows:","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: The Addon file is separate & stored on the plugin's server.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: The Addon file is included & stored on your website's server.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: Addon features are served through API.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: Addon features are served through the plugin's file.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: There is a limit of 30 sufficient OTPs per minute.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID: There is no OTP Limit for wide industrial or commercial use.","email-otp-authenticator"); ?><br/><br/><?php esc_html_e("FREE: Enjoy the free plugin or Addon+Prime service for LIFETIME.","email-otp-authenticator"); ?><br/><?php esc_html_e("PAID:","email-otp-authenticator"); ?> <?php esc_html_e("Visit the ","email-otp-authenticator"); ?> <a href='https://eotpa.cs7.in' target='_blank' style='text-decoration:none;color:#0099bb;'><?php $supporting_sentence = esc_html__("Visit the Official Website to enjoy the premium features. A supporting sentence.","email-otp-authenticator"); ?><?php echo esc_html( $UpgradeStr ); ?></a> <?php esc_html_e("to enjoy the premium features.","email-otp-authenticator"); ?></div>";
+						warnmsgtxt.innerHTML = "<div style='text-align:left;background:#4d4d4d;text-shadow:none;padding:20px;display:inline-block;'><?php printf( esc_html__("All available features are free for Lifetime%1\$swithout any limitation or dependency.","email-otp-authenticator"),"<br>"); ?><br><br><?php printf( esc_html__("Even, all paid features are also available and%1\$sfree for Lifetime with a minimal Limitation.","email-otp-authenticator"),"<br>"); ?><br><br><?php printf( esc_html__("You can Turn on this Addon+Prime service%1\$sto unlock and use all PAID features for FREE.","email-otp-authenticator"),"<br>"); ?><br><br><?php printf( esc_html__("The Addon file is hosted on the plugin's server and%1\$sserved with a Limit of 30 sufficient OTPs per minute.","email-otp-authenticator"),"<br>"); ?><br><br><?php printf( esc_html__("While a Paid License, the Addon file is hosted on your%1\$sown server and served without any OTP Limitations.","email-otp-authenticator"),"<br>"); ?><br><br><?php printf( esc_html__("This option allows you to access both CORE and PAID%1\$sfeatures for LIFETIME, completely free of charge.","email-otp-authenticator"),"<br>"); ?></div>";
 					} else if(maintbl){
 						if(msgflagnum == 1){
 							warnmsgttl.innerText = "<?php esc_html_e("EMAIL ID IS INACTIVE","email-otp-authenticator"); ?>";
@@ -789,7 +828,12 @@ details > p {
 				function setupelmns(elemid="",tblid=""){
 					if(elemid==""){
 						var maintbl = document.getElementById('emailotpauthn_enable').checked;
-						if(maintbl) activedeactivesection('emailotpauthn_enable','emailotpauthn_table');
+						if(maintbl) {
+							activedeactivesection('emailotpauthn_enable','emailotpauthn_table');
+						} else {
+							var setupnotice = document.getElementById('setupnotice');
+							if(!setupnotice.classList.contains('setupnotice')) setupnotice.classList.add('setupnotice');
+						}
 						activedeactivesection('emailotpauthn_authentication','authentication_table');
 						activedeactivesection('emailotpauthn_rgstrauthnticn','rgstrauthnticn_table');
 						activedeactivesection('emailotpauthn_guestauthnticn','guestauthnticn_table');
@@ -1005,14 +1049,21 @@ details > p {
 					nmbuttondiv.innerText = "Confirm The Changes";
 					nmbuttondiv.style.background = "#ffdd99";
 				}
-				function operateinputvals_a(){
-					var frmtogglstyls = document.getElementById('emailotpauthn_frmtogglstyls');
+				function operatesettingsinputvals(){
+					var settingsdetls = document.getElementById('emailotpauthn_settingsdetls');
 					var iscornrstyl = document.getElementById('iscornrstyl');
 					var isshortbuttons = document.getElementById('isshortbuttons');
 					var hideautofileml = document.getElementById('hideautofileml');
 					var isoneinputbox = document.getElementById('isoneinputbox');
-					var checkkeyvals = {[iscornrstyl.id]:(iscornrstyl.checked?1:0),[isshortbuttons.id]:(isshortbuttons.checked?1:0),[hideautofileml.id]:(hideautofileml.checked?1:0),[isoneinputbox.id]:(isoneinputbox.checked?1:0)};
-					frmtogglstyls.value = php_serialize(checkkeyvals);
+					var setupwizardstep = document.getElementById('setupwizardstep');
+					var checkkeyvals = {
+						[iscornrstyl.id]:(iscornrstyl.checked?1:0),
+						[isshortbuttons.id]:(isshortbuttons.checked?1:0),
+						[hideautofileml.id]:(hideautofileml.checked?1:0),
+						[isoneinputbox.id]:(isoneinputbox.checked?1:0),
+						[setupwizardstep.id]:(setupwizardstep.value),
+						};
+					settingsdetls.value = php_serialize(checkkeyvals);
 				}
 				function modifynoticentext(){
 					var maintbl = document.getElementById('emailotpauthn_enable').checked;
@@ -1027,7 +1078,7 @@ details > p {
 							}
 							document.getElementById('emailotpauthn_formnoticentxt').value = notesmsgtexts;
 							nmbuttondiv.innerText = "Save The Changes";
-							nmbuttondiv.style.background = "#99ffff";
+							nmbuttondiv.style.background = "#00ffff";
 						} else if(nmbuttondiv.innerText.toUpperCase() == "Save The Changes".toUpperCase()){
 							nmbuttondiv.disabled = true;
 							nmbuttondiv.innerText = "Modifing...";
@@ -1060,20 +1111,20 @@ details > p {
 				<tr>
 				<td style="vertical-align:top;"><table width="100%">
 					<tr valign="top">
-						<th><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_fix_option('emailotpauthn_enable',0),1); ?> /> <label for="emailotpauthn_enable"><?php esc_html_e("Enable Email OTP Authenticator","email-otp-authenticator"); ?><?php echo $PluginMode; ?></label></div><div style="margin-left:40px;color:#009999;"><?php $supporting_sentence = esc_html__("Watch this setup instruction video. A supporting sentence.","email-otp-authenticator"); ?><?php esc_html_e("Watch this","email-otp-authenticator"); ?> <a href="https://youtu.be/6CdEEWjDP6c" target="_blank"style="color:#000999;font-size:small;text-decoration:none;"><?php esc_html_e("setup video","email-otp-authenticator"); ?></a> <?php esc_html_e("and","email-otp-authenticator"); ?> <a href="https://www.youtube.com/playlist?list=PLejxSgaAF5HT237fJbvbmG-_GcIdZLtiF" target="_blank"style="color:#000999;font-size:small;text-decoration:none;"><?php esc_html_e("tutorials","email-otp-authenticator"); ?></a></div></th><th style="text-align:right;"><?php if($showextremedemo && (! $isExtremeCopy || $isLiteCopy)) echo '<div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_extremedemo" id="emailotpauthn_extremedemo" ' . checked(get_fix_option('emailotpauthn_extremedemo',0),1,false) . ' > <label for="emailotpauthn_extremedemo" style="color:#666666;">'.esc_html__("Activate Addon+Prime Service.","email-otp-authenticator").'</label></div><label style="color:#009999;font-size:small;cursor:pointer;" onclick="disablednote(6);">'.esc_html__("What is Addon+Prime Service ?","email-otp-authenticator").'</label>'; ?></th>
+						<th><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns()" name="emailotpauthn_enable" id="emailotpauthn_enable" <?php checked(get_fix_option('emailotpauthn_enable',0),1); ?> /> <label for="emailotpauthn_enable"><?php esc_html_e("Enable Email OTP Authenticator","email-otp-authenticator"); ?><?php echo $PluginMode; ?></label></div></th><th style="text-align:right;"><?php if($eotpa_spage == 0 && $showextremedemo && (! $isExtremeCopy || $isLiteCopy)) echo '<div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_extremedemo" id="emailotpauthn_extremedemo" ' . checked(get_fix_option('emailotpauthn_extremedemo',0),1,false) . ' > <label for="emailotpauthn_extremedemo" style="color:#666666;">'.esc_html__("Activate Addon+Prime Service.","email-otp-authenticator").'</label></div><label style="color:#009999;font-size:small;cursor:pointer;" onclick="disablednote(6);">'.esc_html__("What is Addon+Prime Service ?","email-otp-authenticator").'</label>'; ?></th>
 					</tr>
 					<tr valign="top">
 						<td style="position:relative;" colspan="2">
 						<div id="warnmsgdiv" align="center" style="position:absolute;width:100%;height:100%;color:white;background-color:rgba(0,0,0,0.6);display:none;z-index:99;left:0%;top:0%;text-shadow: 2px 0 #000, -2px 0 #000, 0 2px #000, 0 -2px #000, 1px 1px #000, -1px -1px #000, 1px -1px #000, -1px 1px #000;" onclick="hidethis(this)"><h1 id="warnmsgttl" style="color:white;margin-top:100px;"></h1><br><big id="warnmsgtxt"></big></div>
 						<table id="emailotpauthn_table" width="100%">
-							<tr valign="top" style="background-color:#FF7788;">
+							<tr valign="top" style="background-color:#447788;">
 								<td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table width="100%">
 								<?php if($eotpa_spage == 0){ ?> 
-									<tr><td class="tab <?php if($isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'general')" style="background-color:#FF9988;"><h1><?php esc_html_e("General","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'layout')" style="background-color:#FF9988;"><h1><?php esc_html_e("Layout","email-otp-authenticator"); ?></h1></td><td class="tab <?php if(! $isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'login')" style="background-color:#FF9988;"><h1><?php esc_html_e("Login","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'verify')" style="background-color:#FF9988;"><h1><?php esc_html_e("Ratify User","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'register')" style="background-color:#FF9988;"><h1><?php esc_html_e("Register","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'vguest')" style="background-color:#FF9988;"><h1><?php esc_html_e("Ratify Guest","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'email')" style="background-color:#FF9988;"><h1><?php esc_html_e("Email","email-otp-authenticator"); ?></h1></td></tr>
+									<tr><td class="tab <?php if($isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'general')" style="background-color:#449988;"><h1><?php esc_html_e("General","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'layout')" style="background-color:#449988;"><h1><?php esc_html_e("Layout","email-otp-authenticator"); ?></h1></td><td class="tab <?php if(! $isProCopy) echo 'activetab'; ?>" onclick="opensetting(this, 'login')" style="background-color:#449988;"><h1><?php esc_html_e("Login","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'verify')" style="background-color:#449988;"><h1><?php esc_html_e("Ratify User","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'register')" style="background-color:#449988;"><h1><?php esc_html_e("Register","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'vguest')" style="background-color:#449988;"><h1><?php esc_html_e("Ratify Guest","email-otp-authenticator"); ?></h1></td><td class="tab" onclick="opensetting(this, 'email')" style="background-color:#449988;"><h1><?php esc_html_e("Email","email-otp-authenticator"); ?></h1></td></tr>
 								<?php } elseif($eotpa_spage == 1){ ?>
-									<tr><td class="tab activetab" onclick="opensetting(this, 'integration')" style="background-color:#FF9988;"><h1><?php esc_html_e("Integration","email-otp-authenticator"); ?></h1></td></tr>
+									<tr><td class="tab activetab" onclick="opensetting(this, 'integration')" style="background-color:#449988;"><h1><?php esc_html_e("Integration","email-otp-authenticator"); ?></h1></td></tr>
 								<?php } elseif($eotpa_spage == 2){ ?>
-									<tr><td class="tab activetab" onclick="opensetting(this, 'snippets')" style="background-color:#FF9988;"><h1><?php esc_html_e("Snippets","email-otp-authenticator"); ?></h1></td></tr>
+									<tr><td class="tab activetab" onclick="opensetting(this, 'snippets')" style="background-color:#449988;"><h1><?php esc_html_e("Snippets","email-otp-authenticator"); ?></h1></td></tr>
 								<?php } ?> 
 								</table></td>
 							</tr>
@@ -1120,7 +1171,7 @@ details > p {
 								<td width="100%" style="position:relative;padding:0;" colspan="2"><table width="100%" border="0" style="table-layout:fixed;min-height:220px;">
 									<tr valign="top">
 										<td width="9%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Headers","email-otp-authenticator"); ?></td><td width="12%" class="smpltxttd"><div id="eotpapreview0" class="sampletxt" onclick="toggledsgnbox(0,'Headers')" data-eotpabgcolor="<?php echo esc_js( $headercolor ); ?>" data-eotpatxtstyl="<?php echo esc_js( $hedrxtstyle ); ?>"><?php esc_html_e("Sample Text","email-otp-authenticator"); ?></div><input type="hidden" value="<?php echo esc_js( $headercolor ); ?>" name="emailotpauthn_headercolor" id="emailotpauthn_headercolor" /><input type="hidden" value="<?php echo esc_js( $hedrxtstyle ); ?>" name="emailotpauthn_hedrxtstyle" id="emailotpauthn_hedrxtstyle" /></td><td width="16%" rowspan="4" style="padding:0px;">
-									<table id="eotpadsgnbox" width="100%" style="background-color:#ddffff;table-layout:fixed;padding:0px;border:1px solid #00bbbb;border-collapse:collapse;display:none;">
+									<table id="eotpadsgnbox" width="100%" style="background-color:#ccffff;table-layout:fixed;padding:0px;border:1px solid #00bbbb;border-collapse:collapse;display:none;">
 									<tr valign="top">
 									<td width="50%" style="position:relative;font-size:1.2em;font-weight:600;padding:5px;text-align:right;"><div id="eotpatitle" data-boxid="0">Headers</div></td><td width="50%" style="padding:5px;text-align:right;"><button style="color:#000;height:20px;background-color:#0dfde4;border-color:#0dfde4;line-height:0px;cursor:pointer;" onclick="toggledsgnbox(0,'',true);return false;"><?php esc_html_e("Reset","email-otp-authenticator"); ?></button></td>
 									</tr>
@@ -1182,16 +1233,16 @@ details > p {
 									<td colspan="2" style="padding: 20px 0px 5px 5px;"><h3 style="margin:0px;"><?php esc_html_e("Gesture","email-otp-authenticator"); ?></h3></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="iscornrstyl" onchange="operateinputvals_a()" <?php checked($iscornrstyl,1); ?> > <label for="iscornrstyl"><?php esc_html_e("Display Sharp Corners theme","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to display boxes and frames with sharp corner in authentication dialog box.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="iscornrstyl" <?php checked($iscornrstyl,1); ?> > <label for="iscornrstyl"><?php esc_html_e("Display Sharp Corners theme","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to display boxes and frames with sharp corner in authentication dialog box.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="isshortbuttons" onchange="operateinputvals_a()" <?php checked($isshortbuttons,1); ?> > <label for="isshortbuttons"><?php esc_html_e("Display Short Width Buttons","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to display buttons with minimum width in the authentication dialog box.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="isshortbuttons" <?php checked($isshortbuttons,1); ?> > <label for="isshortbuttons"><?php esc_html_e("Display Short Width Buttons","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to display buttons with minimum width in the authentication dialog box.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="hideautofileml" onchange="operateinputvals_a()" <?php checked($hideautofileml,1); ?> > <label for="hideautofileml"><?php esc_html_e("Hide Autofill Email Checkbox","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to hide the 'Autofill my email' checkbox in the authentication dialog box.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding-left:20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="hideautofileml" <?php checked($hideautofileml,1); ?> > <label for="hideautofileml"><?php esc_html_e("Hide Autofill Email Checkbox","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to hide the 'Autofill my email' checkbox in the authentication dialog box.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding: 20px 0px 30px 20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="isoneinputbox" onchange="operateinputvals_a()" <?php checked($isoneinputbox,1); ?> > <label for="isoneinputbox"><?php esc_html_e("Display single textbox for 6 digit OTP","email-otp-authenticator"); ?></label></div></th><td width="60%" style="padding: 15px 10px 30px 10px;"><?php esc_html_e("Enable this option to display single input box for 6 digit OTP in authentication dialog box.","email-otp-authenticator"); ?><br/><?php esc_html_e("Disable this option to display 6 separate input boxes for 6 digit OTP.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding: 20px 0px 30px 20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" id="isoneinputbox" <?php checked($isoneinputbox,1); ?> > <label for="isoneinputbox"><?php esc_html_e("Display single textbox for 6 digit OTP","email-otp-authenticator"); ?></label></div></th><td width="60%" style="padding: 15px 10px 30px 10px;"><?php esc_html_e("Enable this option to display single input box for 6 digit OTP in authentication dialog box.","email-otp-authenticator"); ?><br/><?php esc_html_e("Disable this option to display 6 separate input boxes for 6 digit OTP.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<th width="40%" style="padding: 20px 0px 0px 20px;"><?php esc_html_e("Form Notes & Messages:","email-otp-authenticator"); ?></th><td width="60%" style="padding: 15px 10px 0px 10px;"><?php esc_html_e("These texts and messages are used in OTP authentication dialog boxes or other user interfaces.","email-otp-authenticator"); ?><br><?php esc_html_e("Modify the PHRASES to your preferred language or sentence if needed.","email-otp-authenticator"); ?></td>
@@ -1218,14 +1269,14 @@ details > p {
 									</td>
 								</tr>
 								<tr valign="top"><td width="100%" colspan="2" style="padding: 10px 40px 30px 20px;">
-									<input type="hidden" value="<?php echo esc_js( $frmtogglstyls ); ?>" name="emailotpauthn_frmtogglstyls" id="emailotpauthn_frmtogglstyls" />
+									<input type="hidden" value="<?php echo esc_js( $settingsdetls ); ?>" name="emailotpauthn_settingsdetls" id="emailotpauthn_settingsdetls" />
 									<input type="hidden" value="<?php echo esc_js( $formnoticentxt ); ?>" name="emailotpauthn_formnoticentxt" id="emailotpauthn_formnoticentxt" />
 									<div id="nmbuttondiv" onclick="modifynoticentext()">Modify Notes & Messages</div>
 								</td></tr>
 							</table></td></tr>
 							<tr class="tabcontent login"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%" ><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_logination','logination_table')" name="emailotpauthn_logination" id="emailotpauthn_logination" <?php checked(get_fix_option('emailotpauthn_logination',0),1); ?> /> <label for="emailotpauthn_logination"><?php esc_html_e("Activate Login Panel","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("For Registered Users Only. Activate to allow users to login only with OTP.","email-otp-authenticator"); ?></td>
+									<th width="40%" ><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_logination','logination_table')" name="emailotpauthn_logination" id="emailotpauthn_logination" <?php checked(get_fix_option('emailotpauthn_logination',0),1); ?> /> <label for="emailotpauthn_logination"><?php esc_html_e("Login Panel","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("For Registered Users Only. Activate to allow users to login only with OTP.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="logination_table" width="100%">
@@ -1240,7 +1291,7 @@ details > p {
 							</table></td></tr>
 							<tr class="tabcontent verify"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_authentication','authentication_table')" name="emailotpauthn_authentication" id="emailotpauthn_authentication" <?php checked(( ! $isProCopy ) ? 0 : get_fix_option('emailotpauthn_authentication',0),1); ?> /> <label for="emailotpauthn_authentication"><?php esc_html_e("Activate User Verification Panel","email-otp-authenticator"); ?></label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></div></th><td width="60%"><?php esc_html_e("For Registered Users Only. Activate to verify users to access any permissible data even without login.","email-otp-authenticator"); ?></td>
+									<th width="40%"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_authentication','authentication_table')" name="emailotpauthn_authentication" id="emailotpauthn_authentication" <?php checked(( ! $isProCopy ) ? 0 : get_fix_option('emailotpauthn_authentication',0),1); ?> /> <label for="emailotpauthn_authentication"><?php esc_html_e("User Verification Panel","email-otp-authenticator"); ?></label><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></div></th><td width="60%"><?php esc_html_e("For Registered Users Only. Activate to verify users to access any permissible data even without login.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="authentication_table" width="100%">
@@ -1279,7 +1330,7 @@ details > p {
 							</table></td></tr>
 							<tr class="tabcontent register"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%" ><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_rgstrauthnticn','rgstrauthnticn_table')" name="emailotpauthn_rgstrauthnticn" id="emailotpauthn_rgstrauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_fix_option('emailotpauthn_rgstrauthnticn',0),1); ?> /> <label for="emailotpauthn_rgstrauthnticn"><?php esc_html_e("Activate Registration Panel","email-otp-authenticator"); ?></label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></div></th><td width="60%"><?php esc_html_e("For Guest Users Only. Activate to allow guests to register, only with the email and OTP.","email-otp-authenticator"); ?></td>
+									<th width="40%" ><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_rgstrauthnticn','rgstrauthnticn_table')" name="emailotpauthn_rgstrauthnticn" id="emailotpauthn_rgstrauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_fix_option('emailotpauthn_rgstrauthnticn',0),1); ?> /> <label for="emailotpauthn_rgstrauthnticn"><?php esc_html_e("Registration Panel","email-otp-authenticator"); ?></label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></div></th><td width="60%"><?php esc_html_e("For Guest Users Only. Activate to allow guests to register, only with the email and OTP.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="rgstrauthnticn_table" width="100%">
@@ -1309,7 +1360,7 @@ details > p {
 							</table></td></tr>
 							<tr class="tabcontent vguest"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%" ><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_guestauthnticn','guestauthnticn_table')" name="emailotpauthn_guestauthnticn" id="emailotpauthn_guestauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_fix_option('emailotpauthn_guestauthnticn',0),1); ?> /> <label for="emailotpauthn_guestauthnticn"><?php esc_html_e("Activate Guest Verification Panel","email-otp-authenticator"); ?></label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></div></th><td width="60%"><?php esc_html_e("For Guest Users Only. Activate to verify users to access any permissible data without registration.","email-otp-authenticator"); ?></td>
+									<th width="40%" ><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_guestauthnticn','guestauthnticn_table')" name="emailotpauthn_guestauthnticn" id="emailotpauthn_guestauthnticn" <?php checked(( ! $isPrimeCopy ) ? 0 : get_fix_option('emailotpauthn_guestauthnticn',0),1); ?> /> <label for="emailotpauthn_guestauthnticn"><?php esc_html_e("Guest Verification Panel","email-otp-authenticator"); ?></label><?php if(! $isPrimeCopy) echo '<sup style="color:crimson;"> Prime</sup>'; ?></div></th><td width="60%"><?php esc_html_e("For Guest Users Only. Activate to verify users to access any permissible data without registration.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2"><table style="margin-left:20px;margin-tops:-40px;" id="guestauthnticn_table" width="100%">
@@ -1337,7 +1388,7 @@ details > p {
 									</table></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2"><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;"></td>
+									<td colspan="2"><hr style="height:2px;border-width:0;color:#449988;background-color:#449988;"></td>
 								</tr>
 								<tr valign="top">
 									<th width="40%"><div class="checkbox-wrapper-2" style="margin-left:20px;"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_isontokenaddon" id="emailotpauthn_isontokenaddon" <?php echo esc_html($isontokenaddon); ?> onchange="tokenaddonchanged()"> <label for="emailotpauthn_isontokenaddon"><?php esc_html_e("Turn on The Token Key Addon","email-otp-authenticator"); ?></label><sup style="color:#770044;"> P. A.*</sup></div></th><td width="60%"><?php printf( esc_html__("This is an auto enable option to turn on this %1\$s *Powered by Addon %2\$s feature.","email-otp-authenticator"),'<strong style="color:#770044;">','</strong>'); ?><br><?php $supporting_sentence = esc_html__("Visit the plugin website to get the addon and activate it. A supporting sentence.","email-otp-authenticator"); ?><?php esc_html_e("Visit the","email-otp-authenticator"); ?> <a href="https://eotpa.cs7.in/#purchase" target="_blank" style="text-decoration:none;color:#990000;"><?php esc_html_e("plugin website","email-otp-authenticator"); ?></a> <?php esc_html_e("to get the addon and activate it.","email-otp-authenticator"); ?><br>&nbsp;</td>
@@ -1345,7 +1396,7 @@ details > p {
 							</table></td></tr>
 							<tr class="tabcontent email"><td width="100%" colspan="2" style="padding:0px 0px 0px 0;"><table class="paneltable">
 								<tr valign="top">
-									<th width="40%"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_emailsettings','emailsettings_table')" name="emailotpauthn_emailsettings" id="emailotpauthn_emailsettings" <?php checked(get_fix_option('emailotpauthn_emailsettings',0),1); ?> /> <label for="emailotpauthn_emailsettings"><?php esc_html_e("Activate Email Panel","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Activate this panel to edit and implement these email settings.","email-otp-authenticator"); ?></td>
+									<th width="40%"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" onchange="setupelmns('emailotpauthn_emailsettings','emailsettings_table')" name="emailotpauthn_emailsettings" id="emailotpauthn_emailsettings" <?php checked(get_fix_option('emailotpauthn_emailsettings',0),1); ?> /> <label for="emailotpauthn_emailsettings"><?php esc_html_e("Email Panel","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Activate this panel to edit and implement these email settings.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top"><td colspan="2"><table id="emailsettings_table" width="100%">
 								<tr valign="top">
@@ -1385,8 +1436,8 @@ details > p {
 									</td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2"><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-bottom:20px;">
-									<div style="margin-left:20px;"><p style="margin-bottom:10px;"><b><?php esc_html_e("Before validating it","email-otp-authenticator"); ?> :</b> <?php $supporting_sentence = esc_html__("Setup your WordPress Email SMTP to send emails from this email id. A supporting sentence.","email-otp-authenticator"); ?><?php esc_html_e("Setup your","email-otp-authenticator"); ?> <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;"><?php esc_html_e("WordPress Email SMTP","email-otp-authenticator"); ?></a> <?php esc_html_e("to send emails from this email id.","email-otp-authenticator"); ?></p><label for="emailotpauthn_sendfromemail"><strong><?php esc_html_e("Send From","email-otp-authenticator"); ?> : </strong></label><input type="text" value="<?php echo esc_html( $sendfromemail ); ?>" name="emailotpauthn_sendfromemail" id="emailotpauthn_sendfromemail" onkeyup="readytovalidate();" onchange="readytovalidate();" size="40"/> <strong id="isactvfrmmail" style="font-weight:bold;color:<?php echo ($isactvfrmmail ? "#22bb00" : "#FF0000"); ?>;" class="wp-exclude-emoji"><?php echo ($isactvfrmmail ? " &#10004; &nbsp;&nbsp;".esc_html__("Active","email-otp-authenticator") : " &#10008; &nbsp;&nbsp;".esc_html__("Inactive","email-otp-authenticator")); ?></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" id="activatefromemail" onclick="actvtfromemail();" style="background:#aa3300;border-color:#aa3300;letter-spacing:1px;font-weight:450;"><?php echo esc_html($isactvfrmmail ? esc_html__("inValidate","email-otp-authenticator") : esc_html__("Validate","email-otp-authenticator")); ?></button><input type="hidden" value="<?php echo esc_js( $isactvfrmmail ); ?>" name="emailotpauthn_isactvfrmmail" id="emailotpauthn_isactvfrmmail"/><input type="hidden" value="<?php echo esc_html( $sendfromcmail ); ?>" name="emailotpauthn_sendfromcmail" id="emailotpauthn_sendfromcmail"/><input type="hidden" value="<?php echo esc_html( $isaddonfilplcd ); ?>" name="emailotpauthn_isaddonfilplcd" id="emailotpauthn_isaddonfilplcd"/><input type="hidden" value="<?php echo esc_html( $otplogedpostid ); ?>" name="emailotpauthn_otplogedpostid" id="emailotpauthn_otplogedpostid"/></div><hr style="height:2px;border-width:0;color:#FF9988;background-color:#FF9988;margin-top:25px;">
+									<td colspan="2"><hr style="height:2px;border-width:0;color:#449988;background-color:#449988;margin-bottom:20px;">
+									<div style="margin-left:20px;"><p style="margin-bottom:10px;"><b><?php esc_html_e("Before validating it","email-otp-authenticator"); ?> :</b> <?php $supporting_sentence = esc_html__("Setup your WordPress Email SMTP to send emails from this email id. A supporting sentence.","email-otp-authenticator"); ?><?php esc_html_e("Setup your","email-otp-authenticator"); ?> <a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;"><?php esc_html_e("WordPress Email SMTP","email-otp-authenticator"); ?></a> <?php esc_html_e("to send emails from this email id.","email-otp-authenticator"); ?></p><label for="emailotpauthn_sendfromemail"><strong><?php esc_html_e("Send From","email-otp-authenticator"); ?> : </strong></label><input type="text" value="<?php echo esc_html( $sendfromemail ); ?>" name="emailotpauthn_sendfromemail" id="emailotpauthn_sendfromemail" onkeyup="readytovalidate();" onchange="readytovalidate();" size="40"/> <strong id="isactvfrmmail" style="font-weight:bold;color:<?php echo ($isactvfrmmail ? "#22bb00" : "#FF0000"); ?>;" class="wp-exclude-emoji"><?php echo ($isactvfrmmail ? " &#10004; &nbsp;&nbsp;".esc_html__("Active","email-otp-authenticator") : " &#10008; &nbsp;&nbsp;".esc_html__("Inactive","email-otp-authenticator")); ?></strong>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<button type="button" class="button button-primary" id="activatefromemail" onclick="actvtfromemail();" style="background:#aa3300;border-color:#aa3300;letter-spacing:1px;font-weight:450;"><?php echo esc_html($isactvfrmmail ? esc_html__("inValidate","email-otp-authenticator") : esc_html__("Validate","email-otp-authenticator")); ?></button><input type="hidden" value="<?php echo esc_js( $isactvfrmmail ); ?>" name="emailotpauthn_isactvfrmmail" id="emailotpauthn_isactvfrmmail"/><input type="hidden" value="<?php echo esc_html( $sendfromcmail ); ?>" name="emailotpauthn_sendfromcmail" id="emailotpauthn_sendfromcmail"/><input type="hidden" value="<?php echo esc_html( $isaddonfilplcd ); ?>" name="emailotpauthn_isaddonfilplcd" id="emailotpauthn_isaddonfilplcd"/><input type="hidden" value="<?php echo esc_html( $otplogedpostid ); ?>" name="emailotpauthn_otplogedpostid" id="emailotpauthn_otplogedpostid"/></div><hr style="height:2px;border-width:0;color:#449988;background-color:#449988;margin-top:25px;">
 									</td>
 								</tr>
 								<tr valign="top">
@@ -1467,7 +1518,7 @@ details > p {
 									</tr>
 								</table></td></tr>
 								<tr valign="top">
-									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson;margin-bottom:0px;"></td>
+									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;background-color:#005555;margin-bottom:0px;"></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;">
@@ -1529,7 +1580,7 @@ details > p {
 								</tr>
 								</table></td></tr>
 								<tr valign="top">
-									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson;margin-bottom:0px;"></td>
+									<td colspan="2" style="padding-top:0px;"><hr style="height:2px;border-width:0;background-color:#005555;margin-bottom:0px;"></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;">
@@ -1553,49 +1604,49 @@ details > p {
 									// <b><?php esc_html_e("For Multilanguage","email-otp-authenticator"); ?>:</b> <?php esc_html_e("You can change the Text or Language of the popup elements with this support code.","email-otp-authenticator"); ?><br/>
 									// <?php printf( esc_html__("Modify all %1\$s innerHTML %2\$s values in this JavaScript as per your requirement,","email-otp-authenticator"),"<b>","</b>"); ?><br/>
 									// <?php esc_html_e("And insert it in the required page in header or elsewhere through function.php","email-otp-authenticator"); ?><br/>
-									​<div style="background-color:#FFEEAA;">window.onload = ModifyLabelsString ( );</div>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">function <strong>ModifyLabelsString</strong> ( ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;">window.onload = ModifyLabelsString ( );</div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">function <strong>ModifyLabelsString</strong> ( ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;const email_otp_authn_box = document.getElementById ( "emailotpauthnBox" );</span>​<span style="display:inline-block;float:right;">// <?php esc_html_e("Element details are available in commnets here.","email-otp-authenticator"); ?></span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;if ( email_otp_authn_box != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;if ( email_otp_authn_box != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const email_header = document.getElementById ( "emailotpauthn_header_submit" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed title in the header of email popup.","email-otp-authenticator"); ?></span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const email_message = document.getElementById ( "email_message" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed message above the email text box.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const email_message = document.getElementById ( "email_message" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed message above the email text box.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const button_submit = document.getElementById ( "generateOtp" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed text in the button of email popup.","email-otp-authenticator"); ?></span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const terms_of_use = document.getElementById ( "terms_of_use" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed text after I argee checkbox.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const terms_of_use = document.getElementById ( "terms_of_use" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed text after I argee checkbox.","email-otp-authenticator"); ?></span></div>
 									​<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const remember_email = document.getElementById ( "remember_email" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed text after remember email checkbox.","email-otp-authenticator"); ?></span>
-									<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const otp_header = document.getElementById ( "emailotpauthn_header_verify" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed title in the header of OTP popup.","email-otp-authenticator"); ?></span></div>
+									<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const otp_header = document.getElementById ( "emailotpauthn_header_verify" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed title in the header of OTP popup.","email-otp-authenticator"); ?></span></div>
 									​<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const button_back = document.getElementById ( "back_buton" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed back button in the header of OTP popup.","email-otp-authenticator"); ?></span>
-									<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const otp_message = document.getElementById ( "otp_message" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed message above the OTP text box.","email-otp-authenticator"); ?></span></div>
+									<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const otp_message = document.getElementById ( "otp_message" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed message above the OTP text box.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;const button_verify = document.getElementById ( "submitOtp" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Displayed text in the button of OTP popup.","email-otp-authenticator"); ?></span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var isUserLoggedin = 0;</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Set the flag value as current user is logged out.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var isUserLoggedin = 0;</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Set the flag value as current user is logged out.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( typeof srvrvls === "function" ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isUserLoggedin = srvrvls ( "is_logged_in" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Check if current user is logged in or out.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;isUserLoggedin = srvrvls ( "is_logged_in" );</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("Check if current user is logged in or out.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>​<span style="display:inline-block;float:right;">// <?php esc_html_e("Default innerHTML of these elements are as follows","email-otp-authenticator"); ?>:</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>​<span style="display:inline-block;float:right;">// <?php esc_html_e("Default innerHTML of these elements are as follows","email-otp-authenticator"); ?>:</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( isUserLoggedin ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_message.innerHTML = "<?php esc_html_e("Get verification OTP at your email","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("for logged-in users","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_message.innerHTML = "<?php esc_html_e("Get verification OTP at your email","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("for logged-in users","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;} else {</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_message.innerHTML = "<?php esc_html_e("Enter your email to get the OTP","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("for logged-out users","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_message.innerHTML = "<?php esc_html_e("Enter your email to get the OTP","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("for logged-out users","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( terms_of_use != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( terms_of_use != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;var terms_of_use_URL = "https://myweb.site/terms+of+use";</span>​<span style="display:inline-block;float:right;"> // <?php esc_html_e("put the URL of your terms_of_use here.","email-otp-authenticator"); ?></span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terms_of_use.innerHTML = "<?php esc_html_e("Agree to the","email-otp-authenticator"); ?> &lt;a href="' + terms_of_use_URL + '" target="_blank" style="text-decoration:none;"&gt;<?php esc_html_e("terms of use","email-otp-authenticator"); ?>&lt;/a&gt;.';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;terms_of_use.innerHTML = "<?php esc_html_e("Agree to the","email-otp-authenticator"); ?> &lt;a href="' + terms_of_use_URL + '" target="_blank" style="text-decoration:none;"&gt;<?php esc_html_e("terms of use","email-otp-authenticator"); ?>&lt;/a&gt;.';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( remember_email != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;if ( remember_email != null ) {</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;remember_email.innerHTML = "<?php esc_html_e("Remember my email","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span><br/></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span><br/></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otp_message.innerHTML = "<?php esc_html_e("Enter 6 digit code sent to your email","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_back.innerHTML = '< Back';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_header.className = "<?php esc_html_e("this_code_is_important","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">// <?php esc_html_e("Use this line as it is, to prevent the JS code conflict for these four elements below.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_back.innerHTML = '< Back';</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_header.className = "<?php esc_html_e("this_code_is_important","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">// <?php esc_html_e("Use this line as it is, to prevent the JS code conflict for these four elements below.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;email_header.innerHTML = "<?php esc_html_e("OTP Verification","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otp_header.innerHTML = "<?php esc_html_e("OTP Verification","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;otp_header.innerHTML = "<?php esc_html_e("OTP Verification","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_submit.value = "<?php esc_html_e("Send OTP","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_verify.value = "<?php esc_html_e("Verify OTP","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;button_verify.value = "<?php esc_html_e("Verify OTP","email-otp-authenticator"); ?>";</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;">​<span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									​<div style="background-color:#44EEAA;">​<span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									*/</p></div></details></article></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
+									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;background-color:#005555;"></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;"><article><details><summary><?php esc_html_e("External Functions","email-otp-authenticator"); ?><?php if(! $isProCopy) echo '<sup style="font-size:small;color:red;"> Pro</sup>'; ?></summary><div style="margin-left:25px;"><p>/*<br/>
@@ -1632,7 +1683,7 @@ details > p {
 									*/</p></div></details></article></td>
 								</tr>
 								<tr valign="top">
-									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
+									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;background-color:#005555;"></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;">
@@ -1651,22 +1702,22 @@ details > p {
 									</tr>
 								</tbody></table></td></tr>
 								<tr valign="top">
-									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;color:crimson;background-color:crimson"></td>
+									<td colspan="2" style="padding-top:0px;padding-bottom:10px;"><hr style="height:2px;border-width:0;background-color:#005555;"></td>
 								</tr>
 								<tr valign="top">
 									<td colspan="2" style="padding-top:0px;"><article><details><summary><?php esc_html_e("Addon Support Code","email-otp-authenticator"); ?> <sup style="font-size:small;color:#770044;"> P. A.*</sup></summary><div style="margin-left:25px;"><p>/*<br/>
 									// <?php printf( esc_html__("Use this %1\$s php code %2\$sin your related page or theme function.php file to operate any further operation.","email-otp-authenticator"),"<strong>","</strong>"); ?><br/>// <?php esc_html_e("You can attach the Token parameters with the links not available in the page but used in any script.","email-otp-authenticator"); ?><br/>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">$eotpaTokenId = isset( $_GET[ 'eotpatid' ] ) ? $_GET[ 'eotpatid' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Get the 'eotpatid' parameter from URL.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">$eotpaTokenId = isset( $_GET[ 'eotpatid' ] ) ? $_GET[ 'eotpatid' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Get the 'eotpatid' parameter from URL.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">$eotpaTokenKey = isset( $_GET[ 'eotpatkey' ] ) ? $_GET[ 'eotpatkey' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Get the 'eotpatkey' parameter from URL.","email-otp-authenticator"); ?></span>
-									<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">$eotpaTokenUser = isset( $_GET[ 'eotpatuser' ] ) ? $_GET[ 'eotpatuser' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Get the 'eotpatuser' parameter from URL.","email-otp-authenticator"); ?></span></div>
+									<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">$eotpaTokenUser = isset( $_GET[ 'eotpatuser' ] ) ? $_GET[ 'eotpatuser' ] : '';</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Get the 'eotpatuser' parameter from URL.","email-otp-authenticator"); ?></span></div>
 									​<span style="display:inline-block;float:left;">if ( ! empty( $eotpaTokenId ) && ! empty( $eotpaTokenKey ) && ! empty( $eotpaTokenUser ) ) {​</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Validate all token parameters.","email-otp-authenticator"); ?></span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;if ( strcmp( $eotpaTokenUser, '1' ) == 0 ) {</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("If this value is 1 then visitor is a registered user.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;if ( strcmp( $eotpaTokenUser, '1' ) == 0 ) {</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("If this value is 1 then visitor is a registered user.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ExistingTokenUser = get_user_by( 'id', hex2bin( $eotpaTokenId ) );</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Retrive the user details from the user id available in 'eotpatid'.","email-otp-authenticator"); ?></span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;} else {</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Else the value is simply encrypted email id of the guest user.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;} else {</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Else the value is simply encrypted email id of the guest user.","email-otp-authenticator"); ?></span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;$ExistingTokenUser = hex2bin( $eotpaTokenUser );</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Retrive the guest email id available in 'eotpatuser'.","email-otp-authenticator"); ?></span>
-									<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
+									<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;}</span>​<span style="display:inline-block;float:right;">&nbsp;</span></div>
 									<span style="display:inline-block;float:left;">&nbsp;&nbsp;&nbsp;&nbsp;$urlTokenParams = "eotpatid=" . $eotpaTokenId . "&eotpatkey=" . $eotpaTokenKey . "&eotpatuser=" . $eotpaTokenUser;</span>​<span style="display:inline-block;float:right;">&nbsp;</span>
-									​<div style="background-color:#FFEEAA;"><span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Create URL parameter string with tokens to attach with required links.","email-otp-authenticator"); ?></span></div>
+									​<div style="background-color:#44EEAA;"><span style="display:inline-block;float:left;">}</span>​<span style="display:inline-block;float:right;">&nbsp;&nbsp;// <?php esc_html_e("Create URL parameter string with tokens to attach with required links.","email-otp-authenticator"); ?></span></div>
 									*/</p></div></details></article><br/></td>
 								</tr>
 							</table></td></tr>
@@ -1683,14 +1734,1072 @@ details > p {
 					
 					</tr>
 				</table>
-				<hr>
 				<?php if(!$isLiteCopy) {  ?>
+				<hr>
 				<h4 style="color:#000066;"><?php esc_html_e("This plugin and license key is valid for lifetime for one domain at a time only.","email-otp-authenticator"); ?><br><?php esc_html_e("However you can use this plugin and license key in another domain for three months at no cost.","email-otp-authenticator"); ?></h4>
 				<?php } ?>
-				<h4 style="color:red;"><?php esc_html_e("Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.","email-otp-authenticator"); ?></h4>
+				<?php /*<h4 style="color:red;"><?php esc_html_e("Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.","email-otp-authenticator"); ?></h4>*/ ?>
 				<hr>
-				<h4 align="right">Visit the <a href="https://eotpa.cs7.in" target="_blank" style="text-decoration:none;color:#990000;"><?php echo esc_html( $UpgradeStr ); ?></a></h4>
+				<h4 align="right">Visit : <a href="https://eotpa.cs7.in" target="_blank" style="text-decoration:none;color:#990000;"><?php echo esc_html( $UpgradeStr ); ?></a></h4>
 				<br/>
+			</div>
+			<div style="display:none;" id="div-emailotpauthn-setupwizard">
+			<?php if($eotpa_spage == 3){
+				$eotpa_testpage_path = "";
+				$eotpa_testpage_slug = EMAILOTPAUTHN_TESTPAGE_SLUG;
+				$eotpa_testpage = get_page_by_path( $eotpa_testpage_slug );
+				if(isset($eotpa_testpage) && !empty($eotpa_testpage)){
+					$eotpa_testpage_path = get_permalink($eotpa_testpage);
+					if(!isset($eotpa_testpage_path) || empty($eotpa_testpage_path)) $eotpa_testpage_path = "";
+				}
+				$eotpa_testpage_err = sprintf( esc_html__("%1\$sThe test page link could not be located due to an unknown issue.%2\$s Please search for the test page manually under 'All Pages'.","email-otp-authenticator"),'<b>','</b>');
+				//$eotpa_testpage_str = '<b>'. esc_html__("Test Page Link:","email-otp-authenticator") . '</b> <a id="eotpatpl" href="'. esc_url( $eotpa_testpage_path ) .'" target="_blank" style="text-decoration:none;font-weight:bold;">'. esc_url( $eotpa_testpage_path ) .'</a>';
+				$eotpa_testpage_str = '<b>'. esc_html__("Test Page Link:","email-otp-authenticator") . '</b>';
+			?>
+				<div class="eotpaw_parent_container">
+				<div class="eotpaw_container">
+					<div class="eotpaw_card">
+						<div class="eotpaw_form">
+							<div class="eotpaw_left-side">
+								<div class="eotpaw_left-heading">
+									<h3><?php esc_html_e("OTP ROUTER SETUP","email-otp-authenticator"); ?></h3>
+								</div>
+								<div style="margin-top:10px!important;" class="eotpaw_steps-content">
+									<h3><?php esc_html_e("Step","email-otp-authenticator"); ?> <span class="eotpaw_step-number">0</span></h3>
+								</div>
+								<ul class="eotpaw_progress-bar">
+									<li class="eotpaw_active"><?php esc_html_e("Welcome","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Activate Settings","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Enable Email Panel","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Save The Changes","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Setup The SMTP","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Put Sender Email","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Validate The Email","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Activate Login Panel","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Manage Redirection","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Save The Changes","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Generate Test Page","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Verify The Setup","email-otp-authenticator"); ?></li>
+									<li><?php esc_html_e("Finish The Setup","email-otp-authenticator"); ?></li>
+								</ul>
+							</div>
+							<div class="eotpaw_right-side">
+								<div class="eotpaw_main eotpaw_active">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("WELCOME","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Welcome to the Email OTP Authenticator Setup Wizard !","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("I will guide you through each step needed to get this plugin fully set up on your site.","email-otp-authenticator"); ?></p>
+									</div>
+									<div style="margin-top:50px!important;" class="eotpaw_input-text">
+										<button class="eotpaw_button" onclick="eotpawf_startnow(this,<?php echo esc_js( $setupwizardstep ); ?>)" role="button"><?php if($setupwizardstep > 0) esc_html_e("Continue","email-otp-authenticator"); else printf( esc_html__("Start%1\$sNow","email-otp-authenticator"),"&nbsp;&nbsp;"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Activate The Settings","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Activate the plugin dashboard to enable system configurations and your customized preferences.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" onclick="eotpawf_activatemain(this)" role="button" <?php if(get_fix_option('emailotpauthn_enable',0) > 0) echo "disabled"; ?>><?php esc_html_e("Activate","email-otp-authenticator"); ?></button>
+									</div>
+									<div class="eotpaw_buttons">
+										<button type="button" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Turn on the Email Panel","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Turn on the Email Panel to configure and apply your email settings.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" onclick="eotpawf_activateemail(this)" role="button" <?php if(get_fix_option('emailotpauthn_emailsettings',0) > 0) echo "disabled"; ?>><?php esc_html_e("Turn On","email-otp-authenticator"); ?></button>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Save The Changes","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Now apply and save the changes you have made.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" onclick="eotpawf_savechanges(this,1)" role="button" <?php if(get_fix_option('emailotpauthn_enable',0) > 0 && get_fix_option('emailotpauthn_emailsettings',0) > 0) echo "disabled"; ?>><?php esc_html_e("Save","email-otp-authenticator"); ?></button>
+									</div>
+									<div class="eotpaw_input-text" style="margin-top:40px!important;">
+										<h1 class="waitnotice2" style="display:none;position:absolute;">Processing...</h1>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div style="padding-top:20px!important;" class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Setup Your WordPress SMTP","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p style="font-weight:bold;"><?php esc_html_e("Configure the SMTP settings to send emails from your website.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<ul style="list-style-type:circle;margin-left:20px;">
+										<b style="margin-left:-20px;"><?php esc_html_e("Before moving to the next step:","email-otp-authenticator"); ?></b>
+										<li><?php esc_html_e("Close this Wizard.","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Setup SMTP using any plugin or custom settings to send emails.","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Use proper sender email address in SMTP (required in next step).","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Test email sending and delivery to ensure correct SMTP setup.","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Reopen this wizard and proceed to the next step.","email-otp-authenticator"); ?></li>
+										</ul>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php printf( esc_html__("You can search online for guides on how to set up %1\$sWordPress Email SMTP%2\$s and follow the steps to complete the configuration.","email-otp-authenticator"),'<a href="https://www.google.com/search?q=how+to+setup+WordPress+email+SMTP" target="_blank" style="text-decoration:none;font-weight:bold;">','</a>'); ?></p>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_close_button"><?php esc_html_e("Close","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Provide the sender email","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p style="font-weight:bold;"><?php esc_html_e("This plugin requires a valid email address to send emails.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Provide the sender email address that is configured with your SMTP to send outgoing emails.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<div class="eotpaw_input-div">
+											<span id="eotpaw_senderemail" class="eotpaw_spaninput" contentEditable="<?php if($isactvfrmmail) echo "false"; else echo "true"; ?>" require emailtype><?php echo esc_html( $sendfromemail ); ?></span>
+											<span class="eotpaw_spanspan"><?php esc_html_e("Sender Email Address","email-otp-authenticator"); ?></span>
+										</div>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Validate The Email","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("To ensure proper email delivery, validate and apply the sender email address.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" onclick="eotpawf_savechanges(this,2)" role="button" <?php if($isactvfrmmail) echo "disabled"; ?>><?php esc_html_e("Validate","email-otp-authenticator"); ?></button>
+									</div>
+									<div class="eotpaw_input-text" style="margin-top:40px!important;">
+										<h1 class="waitnotice2" style="display:none;position:absolute;">Processing...</h1>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Activate the Login Panel","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Activate the Login Panel to configure login settings and allow users to login with an OTP.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" onclick="eotpawf_activatelogin(this)" role="button" <?php if(get_fix_option('emailotpauthn_logination',0) > 0) echo "disabled"; ?>><?php esc_html_e("Turn On","email-otp-authenticator"); ?></button>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div style="padding-top:10px!important;" class="eotpaw_main eotpaw_lowgap">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Manage The Redirection","email-otp-authenticator"); ?> <span style="font-size:small;"><?php esc_html_e("(optional)","email-otp-authenticator"); ?></span></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Turn on the option below to redirect users to a specified URL after a successful login.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" id="eotpawfredirectbtn" onclick="eotpawf_activateredirection(this)" role="button" <?php if(get_fix_option('emailotpauthn_redirectaftrlogin',0) > 0) echo "disabled"; ?>><?php esc_html_e("Turn On","email-otp-authenticator"); ?></button>
+									</div>
+									<div style="margin-top:40px!important;" class="eotpaw_input-text">
+										<p><?php esc_html_e("Enter a specific URL below to redirect users after successful login with OTP.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<div class="eotpaw_input-div">
+											<span class="eotpaw_spaninput" id="eotpawfredirecturl" contentEditable="<?php if(empty($redirecturl)) echo "true"; else echo "false"; ?>" require><?php echo esc_url( $redirecturl ); ?></span>
+											<span class="eotpaw_spanspan"><?php esc_html_e("Redirection URL","email-otp-authenticator"); ?></span>
+										</div>
+									</div>
+									<div class="eotpaw_input-text">
+										<p style="font-size:small;font-weight:bold;"><?php esc_html_e("If you skip, users will be redirected to the same page.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_skip_button" <?php if(get_fix_option('emailotpauthn_redirectaftrlogin',0) > 0 && !empty($redirecturl)) echo "disabled"; ?>><?php esc_html_e("Skip","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Save The Changes","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Now apply and save the changes you have made.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" id="eotpawf_saverdrctn" onclick="eotpawf_savechanges(this,3)" role="button" data-disabled="<?php if(get_fix_option('emailotpauthn_logination',0) > 0){if(get_fix_option('emailotpauthn_redirectaftrlogin',0) > 0 && !empty($redirecturl)) echo 3; else echo 2;} else {echo 1;} ?>"><?php esc_html_e("Save","email-otp-authenticator"); ?></button>
+									</div>
+									<div class="eotpaw_input-text" style="margin-top:40px!important;">
+										<h1 class="waitnotice2" style="display:none;position:absolute;">Processing...</h1>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div class="eotpaw_main">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Generate A Test Page","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("Click the button below to create a test page with the default theme and settings to test the OTP login.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<button type="button" class="eotpaw_button" onclick="eotpawf_generatetest(this)" role="button" <?php if(!empty($eotpa_testpage_path)) echo "disabled"; ?>><?php esc_html_e("Generate","email-otp-authenticator"); ?></button>
+									</div>
+									<div class="eotpaw_input-text" style="margin-top:40px!important;">
+										<h1 id="waitnotice1" style="display:none;position:absolute;">Please Wait...</h1>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_next_button" id="gtpbtnnext"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div style="padding-top:10px!important;" class="eotpaw_main eotpaw_lowgap">
+									<div class="eotpaw_text">
+										<h2><?php esc_html_e("Verify The Setup","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p style="font-weight:bold;"><?php esc_html_e("Verify proper functionality after completing the configuration.","email-otp-authenticator"); ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<ul style="list-style-type:circle;margin-left:20px;">
+										<b style="margin-left:-20px;"><?php esc_html_e("Before moving to the next step:","email-otp-authenticator"); ?></b>
+										<li><?php esc_html_e("Copy the test page link below.","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Open the link on another device or browser.","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Visite the test page as a visitor (without logging in).","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Login with an email id that is already registered on this website.","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Logout and close the testing page after successful OTP login.","email-otp-authenticator"); ?></li>
+										<li><?php esc_html_e("Revisit this wizard and proceed to the next step.","email-otp-authenticator"); ?></li>
+										</ul>
+									</div>
+									<div class="eotpaw_input-text">
+										<p id="eotpatplptag"><?php if(empty($eotpa_testpage_path)) echo $eotpa_testpage_err; else echo $eotpa_testpage_str . ' <a href="'. esc_url( $eotpa_testpage_path ) .'" target="_blank" style="text-decoration:none;font-weight:bold;">'. esc_url( $eotpa_testpage_path ) .'</a>'; ?></p>
+									</div>
+									<div class="eotpaw_input-text">
+										<p><?php esc_html_e("A successful OTP login test confirms that the initial setup is complete.","email-otp-authenticator"); ?><br><br><?php printf( esc_html__("If you encounter any warning or error messages, watch this %1\$sSetup Video%2\$s for manual setup instructions and review your settings accordingly.","email-otp-authenticator"),'<a href="https://youtu.be/6CdEEWjDP6c" target="_blank" style="text-decoration:none;font-weight:bold;">','</a>'); ?></p>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" style="margin-top:10px!important;" class="eotpaw_next_button"><?php esc_html_e("Next Step","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<div style="padding-top:0px!important;" class="eotpaw_main">
+									 <svg class="eotpaw_checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+										 <circle class="eotpaw_checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+										<path class="eotpaw_checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+									</svg>
+									<div class="eotpaw_text eotpaw_congrats">
+										<h2><?php esc_html_e("Congratulations!","email-otp-authenticator"); ?></h2>
+									</div>
+									<div class="eotpaw_input-text">
+										<p style="font-weight:bold;"><?php esc_html_e("Integration completed successfully.","email-otp-authenticator"); ?><br><br><?php esc_html_e("Now customize the settings to suit your requirements.","email-otp-authenticator"); ?><br><?php printf( esc_html__("Visit the %1\$sintegration%2\$s page to implement the shortcode or menu.","email-otp-authenticator"),'<a href="admin.php?page=integrate-email-otp-authenticator" target="_blank" style="text-decoration:none;font-weight:bold;">','</a>'); ?></p>
+									</div>
+									<div class="eotpaw_buttons eotpaw_button_space">
+										<button type="button" class="eotpaw_back_button"><?php esc_html_e("Back","email-otp-authenticator"); ?></button>
+										<button type="button" class="eotpaw_close_button"><?php esc_html_e("Finish","email-otp-authenticator"); ?></button>
+									</div>
+								</div>
+								<progress id="setupwizardstep" class="setupprogress" value="<?php echo esc_js( $setupwizardstep ); ?>" max="12" style="display:none;"></progress>
+							</div>
+						</div>
+					</div>
+				</div>   
+				</div>
+
+				<style>
+				/* @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@200&display=swap'); */
+
+				.eotpaw_parent_container *{
+					padding:0;
+					margin:0;
+					font-family:system-ui;
+					/* color:#444;
+					letter-spacing:1px; */
+				}
+				.eotpaw_container{
+					min-height:100vh;
+					display:flex;
+					justify-content:center;
+					align-items:center;
+					background-color:#eee;
+					width:100%;
+				}
+				.eotpaw_container .eotpaw_card{
+					height:500px;
+					width:800px;
+					background-color:#ddffff;
+					position:relative;
+					box-shadow:0 15px 30px rgba(0,0,0,0.1);
+					font-family: 'Poppins', sans-serif;
+					border-radius:20px;
+				}
+				.setupprogress{
+					width: 90%;
+					bottom: 10px;
+					top: auto;
+					left: 50%;
+					right: 50%;
+					transform: translate(-50%, -50%);
+					position: absolute;
+					display: block;
+				}
+				.eotpaw_right-side{
+					position:relative;
+				}
+				.eotpaw_container .eotpaw_card .eotpaw_form{
+					width:100%;
+					height:100%;
+					
+					display:flex;
+				}
+				.eotpaw_container .eotpaw_card .eotpaw_left-side{
+					width:35%;
+					background-color:#449988;
+					height:100%;
+				 border-top-left-radius:20px;
+				 border-bottom-left-radius:20px;
+				  padding:20px 30px;
+				  box-sizing:border-box;
+
+				}
+				/*left-side-start*/
+				.eotpaw_left-heading{
+					color:#fff;
+				   
+				}
+				.eotpaw_steps-content{
+					margin-top:3px;
+					color:#fff;
+				}
+				.eotpaw_steps-content p{
+					font-size:12px;
+					margin-top:5px;
+				}
+				.eotpaw_progress-bar{
+					list-style:none;
+					/*color:#fff;*/
+					margin-top:20px;
+					font-size:13px;
+					/*font-weight:700;*/
+					counter-reset:container 0;
+				}
+				.eotpaw_progress-bar li{
+					   position:relative;
+					   margin-left:40px;
+					   margin-top:15px;
+					   counter-increment:container 1;
+					  color:#88aadd;
+				}
+				.eotpaw_progress-bar li::before{
+					content:counter(container);
+					line-height:23px;
+					text-align:center;
+					position:absolute;
+					height:25px;
+					width:25px;
+					border:1px solid #88aadd;
+					border-radius:50%;
+					left:-40px;
+					top:-5px;
+					z-index:10;
+					background-color:#446644;
+
+					 
+				}
+
+
+				.eotpaw_progress-bar li::after{
+					content: '';
+					position: absolute;
+					height: 30px;
+					width: 2px;
+					background-color: #88aadd;
+					z-index: 1;
+					left: -27px;
+					top: -20px;
+				}
+
+
+				.eotpaw_progress-bar li.eotpaw_active::after{
+					background-color: #fff;
+
+				}
+
+				.eotpaw_progress-bar li:first-child:after{
+				  display:none;  
+				}
+
+				/*.eotpaw_progress-bar li:last-child:after{*/
+				/*  display:none;  */
+				/*}*/
+				.eotpaw_progress-bar li.eotpaw_active::before{
+					color:#fff;
+					  border:1px solid #fff;
+				}
+				.eotpaw_progress-bar li.eotpaw_active{
+					color:#fff;
+				}
+
+				.eotpaw_progress-bar li:nth-child(1){
+					display:none;
+				}
+				.eotpaw_progress-bar li:nth-child(2):after{
+					display:none!important;
+				}
+				.eotpaw_progress-bar li.eotpaw_active:nth-child(2):after{
+					display:none!important;
+				}
+
+				.eotpaw_d-none{
+				   display:none;   
+				}
+
+				/*left-side-end*/
+				.eotpaw_container .eotpaw_card .eotpaw_right-side{
+					width:65%;
+					background-color:#ddffff;
+					height:100%;
+				  border-radius:20px;
+				}
+				/*right-side-start*/
+				.eotpaw_main{
+					display:none;
+				}
+				.eotpaw_active{
+					display:block;
+				}
+				.eotpaw_main{
+					padding:40px;
+				}
+				.eotpaw_main small{
+					display:flex;
+					justify-content:center;
+					align-items:center;
+					margin-top:2px;
+					height:30px;
+					width:30px;
+					background-color:#ccc;
+					border-radius:50%;
+					color:yellow;
+					font-size:19px;
+				}
+				.eotpaw_text{
+					margin-top:20px;
+				}
+				.eotpaw_congrats{
+					text-align:center;
+				}
+				.eotpaw_text p{
+					margin-top:10px;
+					font-size:13px;
+					font-weight:700;
+					color:#cbced4;
+				}
+				.eotpaw_input-text{
+					margin:30px 0;
+					 display:flex;
+					gap:20px;
+				}
+
+				.eotpaw_input-text .eotpaw_input-div{
+					width:100%;
+					position:relative;
+					
+				}
+				.eotpaw_lowgap .eotpaw_input-text{
+					margin: 20px 0!important;
+				}
+
+
+				select{
+					width:100%;
+					height:40px;
+					border:none;
+					outline:0;
+					border-radius:5px;
+					border:1px solid #cbced4;
+					gap:20px;
+					box-sizing:border-box;
+					padding:0px 10px;
+				}
+				.eotpaw_input-text .eotpaw_input-div .eotpaw_spanspan{
+					position:absolute;
+					top:10px;
+					left:10px;
+					font-size:14px;
+					transition:all 0.5s;
+				}
+				.eotpaw_input-div .eotpaw_spaninput:focus ~ .eotpaw_spanspan,.eotpaw_input-div .eotpaw_spaninput:not(:empty) ~ .eotpaw_spanspan  {
+					top:-15px;
+					left:6px;
+					font-size:10px;
+					font-weight:600; 
+				}
+
+				.eotpaw_input-div .eotpaw_spanspan{
+					top:-15px;
+					left:6px;
+					font-size:10px;
+				}
+				.eotpaw_buttons button{
+					height:40px;
+					width:100px;
+					border-radius:5px;
+					font-size:12px;
+					cursor:pointer;
+					margin-top:50px;
+				}
+				.eotpaw_button_space{
+					display:flex;
+					gap:20px;
+					
+				}
+				.eotpaw_back_button{
+					background-color:#fff;
+					color:#000;
+					border:1px solid#000;
+				}
+				.eotpaw_next_button{
+					background-color:#0075ff;
+					color:#fff;
+					border:none;
+				}
+				.eotpaw_close_button,.eotpaw_skip_button{
+					background-color:#995500;
+					color:#fff;
+					border:none;
+				}
+				.eotpaw_spaninput[contenteditable="false"],.eotpaw_skip_button:disabled {
+				  background-color:#cccccc !important;
+				  color:#444 !important;
+				}
+
+				.eotpaw_user_card{
+					margin-top:20px;
+					margin-bottom:40px;
+					height:200px;
+					width:100%;
+					border:1px solid #c7d3d9;
+					border-radius:10px;
+					display:flex;
+					overflow:hidden;
+					position:relative;
+					box-sizing:border-box;
+				}
+				.eotpaw_user_card span{
+					height:80px;
+					width:100%;
+					background-color:#dfeeff;
+				}
+				.eotpaw_circle{
+					position:absolute;
+					top:40px;
+					left:60px;
+				}
+				.eotpaw_circle span{
+					height:70px;
+					width:70px;
+					background-color:#fff;
+					display:flex;
+					justify-content:center;
+					align-items:center;
+					border:2px solid #fff;
+					border-radius:50%;
+				}
+				.eotpaw_circle span img{
+					width:100%;
+					height:100%;
+					border-radius:50%;
+					object-fit:cover;
+				}
+				.eotpaw_left-heading h3, .eotpaw_steps-content h3{
+					color:#ffffff!important;
+				}
+				.eotpaw_detail{
+					/*margin-top:10px;*/
+				   display:flex;
+				   justify-content:space-between;
+				   margin-right:50px;
+				}
+				.eotpaw_detail p{
+					font-size:12px;
+					font-weight:700;
+
+				}
+				.eotpaw_detail p a{
+					text-decoration:none;
+					color:blue;
+				}
+
+
+
+
+
+
+				.eotpaw_checkmark__circle {
+				  stroke-dasharray: 166;
+				  stroke-dashoffset: 166;
+				  stroke-width: 2;
+				  stroke-miterlimit: 10;
+				  stroke: #7ac142;
+				  fill: none;
+				  animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+				}
+
+				.eotpaw_checkmark {
+				  width: 56px;
+				  height: 56px;
+				  border-radius: 50%;
+				  display: block;
+				  stroke-width: 2;
+				  stroke: #fff;
+				  stroke-miterlimit: 10;
+				  margin: 10% auto;
+				  box-shadow: inset 0px 0px 0px #7ac142;
+				  animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both;
+				}
+
+				.eotpaw_checkmark__check {
+				  transform-origin: 50% 50%;
+				  stroke-dasharray: 48;
+				  stroke-dashoffset: 48;
+				  animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards;
+				}
+
+				@keyframes stroke {
+				  100% {
+					stroke-dashoffset: 0;
+				  }
+				}
+				@keyframes scale {
+				  0%, 100% {
+					transform: none;
+				  }
+				  50% {
+					transform: scale3d(1.1, 1.1, 1);
+				  }
+				}
+				@keyframes fill {
+				  100% {
+					box-shadow: inset 0px 0px 0px 30px #7ac142;
+				  }
+				}
+
+
+
+
+				.eotpaw_warning{
+					border:3px solid red !important;
+				}
+
+
+				/*right-side-end*/
+				@media (max-width:750px) {
+					.eotpaw_container{
+						height:scroll;
+					   
+						
+					}
+					.eotpaw_container .eotpaw_card {
+						max-width: 350px;
+						height:auto !important;
+						margin:30px 0;
+					}
+					.eotpaw_container .eotpaw_card .eotpaw_right-side {
+					 width:100%;
+							
+					}
+					 .eotpaw_input-text{
+						 display:block;
+					 }
+					 
+					 .eotpaw_input-text .eotpaw_input-div{
+				  margin-top:20px;
+					
+				}
+
+					.eotpaw_container .eotpaw_card .eotpaw_left-side {
+						   
+					 display: none;
+					}
+				}
+				.eotpaw_spaninput {
+					width:100%;
+					height:40px;
+					border:none;
+					outline:0;
+					border-radius:5px;
+					border:1px solid #CCC;
+					gap:20px;
+					box-sizing:border-box;
+					padding:7px;
+
+					/*border: 1px solid #cbced4;*/
+					display: inline-block;
+					white-space: nowrap;
+					overflow: hidden;
+				}
+
+				.eotpaw_button {
+				  appearance: button;
+				  background-color: #aa99ff;
+				  border: solid transparent;
+				  border-radius: 16px;
+				  border-width: 0 0 4px;
+				  box-sizing: border-box;
+				  color: #FFFFFF;
+				  cursor: pointer;
+				  display: inline-block;
+				  font-family: din-round,sans-serif;
+				  font-size: 15px;
+				  font-weight: 700;
+				  letter-spacing: .8px;
+				  line-height: 20px;
+				  margin: 0;
+				  outline: none;
+				  overflow: visible;
+				  padding: 13px 16px;
+				  text-align: center;
+				  text-transform: uppercase;
+				  touch-action: manipulation;
+				  transform: translateZ(0);
+				  transition: filter .2s;
+				  user-select: none;
+				  -webkit-user-select: none;
+				  vertical-align: middle;
+				  white-space: nowrap;
+				  width: 100%;
+				}
+
+				.eotpaw_button:after {
+				  background-clip: padding-box;
+				  background-color: #aa00ff;
+				  border: solid transparent;
+				  border-radius: 16px;
+				  border-width: 0 0 4px;
+				  bottom: -4px;
+				  content: "";
+				  left: 0;
+				  position: absolute;
+				  right: 0;
+				  top: 0;
+				  z-index: -1;
+				}
+
+				.eotpaw_button,
+				.eotpaw_button:focus {
+				  user-select: auto;
+				}
+
+				.eotpaw_button:hover:not(:disabled) {
+				  filter: brightness(1.1);
+				  -webkit-filter: brightness(1.1);
+				}
+
+				.eotpaw_button:disabled {
+				  cursor: auto;
+				}
+
+				.eotpaw_button:active {
+				  border-width: 4px 0 0;
+				  background: none;
+				}
+
+				.eotpaw_button:disabled,.eotpaw_button[disabled],.eotpaw_button[disabled]:after
+				{
+				  border: 1px solid #999999 !important;
+				  background-color: #cccccc !important;
+				  color: #666666 !important;
+				}
+				</style>
+
+				<script>
+				var next_click=document.querySelectorAll(".eotpaw_next_button");
+				var main_form=document.querySelectorAll(".eotpaw_main");
+				var step_list = document.querySelectorAll(".eotpaw_progress-bar li");
+				var stupwzrdstep = document.querySelector("#setupwizardstep");
+				var num = document.querySelector(".eotpaw_step-number");
+				let formnumber=0;
+
+				next_click.forEach(function(next_click_form){
+					next_click_form.addEventListener('click',function(){
+						if(!validateform()){
+							return false
+						}
+					   formnumber++;
+					   updateform();
+					   progress_forward();
+					   contentchange();
+					});
+				}); 
+
+				var back_click=document.querySelectorAll(".eotpaw_back_button");
+				back_click.forEach(function(back_click_form){
+					back_click_form.addEventListener('click',function(){
+					   formnumber--;
+					   updateform();
+					   progress_backward();
+					   contentchange();
+					});
+				});
+
+				var close_click=document.querySelectorAll(".eotpaw_close_button");
+				close_click.forEach(function(close_click_form){
+					close_click_form.addEventListener('click',function(){
+						//window.location.replace("https://google.com");
+						var setupfinish = "";
+						if(close_click_form.innerText.toLowerCase()=="finish") setupfinish = "&setupfinish=1";;
+						window.location.replace('admin.php?page=email-otp-authenticator' + setupfinish);
+					});
+				});
+
+				var skip_click=document.querySelectorAll(".eotpaw_skip_button");
+				skip_click.forEach(function(skip_click_form){
+					skip_click_form.addEventListener('click',function(){
+					   var btnelem = document.querySelector("#eotpawfredirectbtn");
+					   var spnelem = document.querySelector("#eotpawfredirecturl");
+					   btnelem.classList.remove('eotpaw_warning');
+					   btnelem.disabled = false;
+					   //clear related checkbox here.
+					   spnelem.classList.remove('eotpaw_warning');
+					   spnelem.contentEditable = "true";
+					   spnelem.innerText = "";
+					   formnumber++;
+					   updateform();
+					   progress_forward();
+					   contentchange();
+					});
+				});
+
+				var cspans=document.querySelectorAll(".eotpaw_input-div .eotpaw_spanspan");
+				cspans.forEach(function(cspans_elem){
+					cspans_elem.addEventListener('click',function(){
+					   var cinput = cspans_elem.parentElement.getElementsByClassName('eotpaw_spaninput');
+					   cinput[0].focus();
+					});
+				});
+
+
+				function updateform(){
+					main_form.forEach(function(mainform_number){
+						mainform_number.classList.remove('eotpaw_active');
+					})
+					main_form[formnumber].classList.add('eotpaw_active');
+					stupwzrdstep.value = formnumber;
+					if(formnumber==9){
+						var eotpawf_saverdrctn = document.querySelector("#eotpawf_saverdrctn");
+						var dsblval = eotpawf_saverdrctn.getAttribute("data-disabled");
+						if(dsblval==3) {
+							eotpawf_saverdrctn.disabled = true;
+						} else if(dsblval==2) {
+							var btnelemn = document.querySelector("#eotpawfredirectbtn");
+							eotpawf_saverdrctn.disabled = !btnelemn.disabled;
+						}
+					}
+				} 
+				 
+				function progress_forward(){
+					// step_list.forEach(list => {
+						
+					//     list.classList.remove('eotpaw_active');
+						 
+					// }); 
+					
+					 
+					num.innerHTML = formnumber;
+					step_list[formnumber].classList.add('eotpaw_active');
+				}  
+
+				function progress_backward(){
+					var form_num = formnumber;
+					step_list[form_num+1].classList.remove('eotpaw_active');
+					num.innerHTML = form_num;
+				} 
+				 
+				var step_num_content=document.querySelectorAll(".eotpaw_step-number-content");
+
+				 function contentchange(){
+					 step_num_content.forEach(function(content){
+						content.classList.remove('eotpaw_active'); 
+						content.classList.add('eotpaw_d-none');
+					 }); 
+					 step_num_content[formnumber].classList.add('eotpaw_active');
+				 } 
+				 
+				 
+				function validateform(){
+					validate=true;
+					var validate_inputs=document.querySelectorAll(".eotpaw_main.eotpaw_active .eotpaw_spaninput");
+					validate_inputs.forEach(function(vaildate_input){
+						vaildate_input.classList.remove('eotpaw_warning');
+						if(vaildate_input.hasAttribute('require')){
+							if(vaildate_input.innerText.trim().length==0){
+								validate=false;
+								vaildate_input.classList.add('eotpaw_warning');
+							} else if(vaildate_input.hasAttribute('emailtype')) {
+								var isvalidmail = (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,16})+$/.test(vaildate_input.innerText.trim()));
+								if(!isvalidmail){
+									validate=false;
+									vaildate_input.classList.add('eotpaw_warning');
+								}
+							}
+							
+						}
+					});
+					var validate_buttons=document.querySelectorAll(".eotpaw_main.eotpaw_active .eotpaw_button");
+					validate_buttons.forEach(function(validate_button){
+						validate_button.classList.remove('eotpaw_warning');
+						if(!validate_button.disabled){
+							validate=false;
+							validate_button.classList.add('eotpaw_warning');
+						}
+					});
+					return validate;
+				}
+				function eotpawf_activatemain(this_btn){
+					//alert("Activate Main");
+					this_btn.disabled = true;
+					document.getElementById('emailotpauthn_enable').checked = true;
+				}
+				function eotpawf_activateemail(this_btn){
+					//alert("Activate Email");
+					this_btn.disabled = true;
+					document.getElementById('emailotpauthn_emailsettings').checked = true;
+				}
+				function eotpawf_savechanges(this_btn,actno){
+					//alert("Save Changes");
+					var waitnotices = document.querySelectorAll(".waitnotice2");
+					this_btn.disabled = true;
+					waitnotices.forEach(function(waitnotice){
+						waitnotice.style.display = "block";
+					});
+					var iback_click=document.querySelectorAll(".eotpaw_back_button");
+					iback_click.forEach(function(iback_click_form){
+						iback_click_form.disabled = true;
+					});
+					var inext_click=document.querySelectorAll(".eotpaw_next_button");
+					inext_click.forEach(function(inext_click_form){
+						inext_click_form.disabled = true;
+					});
+					var eotpawfsavebtnid = 'submit';
+					if(actno==2){
+						var emailotpauthn_sendfromemail = document.getElementById('emailotpauthn_sendfromemail');
+						var eotpaw_senderemail = document.getElementById('eotpaw_senderemail');
+						emailotpauthn_sendfromemail.value = eotpaw_senderemail.innerText.trim();
+						eotpawfsavebtnid = 'activatefromemail';
+					} else if(actno==3){
+						var emailotpauthn_redirect_url = document.getElementById('emailotpauthn_redirect_url');
+						var eotpawfredirecturl = document.getElementById('eotpawfredirecturl');
+						emailotpauthn_redirect_url.value = eotpawfredirecturl.innerText.trim();
+					}
+					document.getElementById(eotpawfsavebtnid).click();
+				}
+				function eotpawf_activatelogin(this_btn){
+					//alert("Activate Login");
+					this_btn.disabled = true;
+					document.getElementById('emailotpauthn_logination').checked = true;
+				}
+				function eotpawf_activateredirection(this_btn){
+					//alert("Activate Redirection");
+					this_btn.disabled = true;
+					document.getElementById('emailotpauthn_redirectaftrlogin').checked = true;
+				}
+				function eotpawf_generatetest(this_btn){
+					//alert("Generate Test Page");
+					var gtpbtnnext = document.getElementById('gtpbtnnext');
+					var waitnotice1 = document.getElementById('waitnotice1');
+					this_btn.disabled = true;
+					gtpbtnnext.disabled = true;
+					waitnotice1.style.display = "block";
+					const request = new XMLHttpRequest();
+					request.open('POST', "<?php echo admin_url("admin-ajax.php"); ?>", true);
+					request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+					request.onload = function () {
+						var eotpatplptag = document.getElementById('eotpatplptag');
+						if (this.status >= 200 && this.status < 400) {
+							var eotpadata = JSON.parse(this.responseText);
+							if(eotpadata.status == 1){
+								var eotpahtmlString = '<?php echo $eotpa_testpage_str; ?>';
+								eotpahtmlString = eotpahtmlString + ' <a href="' + eotpadata.pagelink + '" target="_blank" style="text-decoration:none;font-weight:bold;">' + eotpadata.pagelink + '</a>';
+								eotpatplptag.innerHTML = eotpahtmlString;
+								gtpbtnnext.disabled = false;
+								waitnotice1.style.display = "none";								
+								//alert(eotpadata.response);
+							} else {
+								eotpatplptag.innerHTML = '<?php echo $eotpa_testpage_err; ?>';
+								gtpbtnnext.disabled = false;								
+								waitnotice1.style.display = "none";								
+								//alert(eotpadata.response);
+							}
+						} else {
+							eotpatplptag.innerHTML = "Server error: " + this.status + " - " + this.statusText;
+							gtpbtnnext.disabled = false;								
+							waitnotice1.style.display = "none";								
+							//alert("Server error: " + this.status + " - " + this.statusText);
+						}
+					};
+					request.onerror = function() {
+						eotpatplptag.innerHTML = "Network Error or Request Failed.";
+						gtpbtnnext.disabled = false;								
+						waitnotice1.style.display = "none";								
+						//alert("Network Error or Request Failed.");
+					};
+					request.send('action=emailotpauthntpaction&emailotpauthntpsecurity=<?php esc_html_e( wp_create_nonce("emailotpauthn_filed_once_tpval") ); ?>&generate=1');
+				}
+				function eotpawf_startnow(this_btn,setform=0){
+					//alert("Start Now");
+					this_btn.disabled = true;
+					if(setform > 0){
+						formnumber = 0;
+						for (formnumber = 0; formnumber < setform; formnumber++) {
+							step_list[formnumber].classList.add('eotpaw_active');
+						}
+					} else {
+						formnumber++;
+					}
+					updateform();
+					progress_forward();
+					contentchange();
+				}
+				</script>
+			<?php } else { ?>
+				<progress id="setupwizardstep" class="setupprogress" value="<?php echo esc_js( $setupwizardstep ); ?>" max="12" style="display:none;"></progress>
+			<?php } ?>
 			</div>
 		</div>
     </form>

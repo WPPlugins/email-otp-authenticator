@@ -1,8 +1,9 @@
 === Email OTP Authenticator – for Login, Register & Popular 2FA, RWL, RWA Services ===
+Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan
 Tags: Email OTP, OTP Login, Login Registration, 2FA, Verify Users
 Tested up to: 6.8
-Stable tag: 6.2.3
+Stable tag: 6.2.4
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -12,37 +13,74 @@ Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Ac
 == Description ==
 
 **Services :-**
-**LOGIN :** Login with an OTP.
-**REGISTER :** Register with an OTP.
-**2FA :** Two Factor Authentiation.
-**RWL :** Ratify (user) Without Login.
-**RWA :** Ratify (guest) Without Account.
 
-Use this plugin to send Email with an OTP to Login or Register or implement 2FA. You can also Authorize users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMART, SMOOTH and SECURED.
+* **LOGIN :** Login with an OTP.
+* **REGISTER :** Register with an OTP.
+* **2FA :** Two Factor Authentiation.
+* **RWL :** Ratify (user) Without Login.
+* **RWA :** Ratify (guest) Without Account.
+.
 
-Perfect for WooComerce, E-commerce and other types of websites with proper help, tutorials and support. Capable to serve user management features alone and also Compatible with many user management plugins.
+**Seamless OTP Login & Registration Plugin**
+Enhance your website’s user experience with this powerful and easy-to-use plugin. Let users **log in or register** using a secure **One-Time Password (OTP)** sent directly to their **email**—no password required!
 
-The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
+You can also enable **Two-Factor Authentication (2FA)** for an extra layer of security during login or registration.
 
+
+**KEY HIGHLIGHTS**
+
+* **OTP via Email**
+Allow users to log in or sign up using a quick and secure OTP sent to their email inbox.
+
+* **Two-Factor Authentication (2FA)**
+Strengthen your site's security by requiring a second step of verification using email-based OTPs.
+
+* **Guest Access to Premium Features**
+Grant access to your premium content **without requiring login or registration.** Perfect for offering trials or limited access to visitors.
+
+* **Token-Based Access for Authorized Users**
+Authorize select users to access exclusive features using secure tokens — **no login needed.**
+
+
+**Why Choose This Plugin ?**
+
+* **FAST** – Lightning-quick OTP delivery and smooth user experience
+
+* **FRIENDLY** – Simple and intuitive for both users and admins
+
+* **SMART** – Intelligent access handling and user behavior adaptation
+
+* **SMOOTH** – Clean UI integration for a frictionless flow
+
+* **SECURED** – Robust protection using email verification and secure tokens
+
+
+This plugin is ideal for **membership sites, e-commerce platforms, SaaS applications,** and **content-based websites** looking to offer seamless, secure, and flexible user access.
+.
 
 **F E A T U R E S :**
 
 **Features For Registered Users :**
+
 * Login with OTP.
 * Verify email to grant anything even without Login. (RWL)
 * Verify and redirect users even without Login. (RWL)
 * Lock your URLs/Pages for verified users even without Login. (RWL)
 * Re-verify the Logged-in users to grant anything.
 * Auto Log-out after wrong OTP attempts.
+.
 
 **Features For Visitors :**
+
 * Serve facilities without account.
 * Register with an email and OTP only.
 * Verify email to grant anything even without registration. (RWA)
 * Verify and redirect visitors even without registration. (RWA)
 * Lock your URLs/Pages for verified visitors even without registration. (RWA)
+.
 
 **Features For All :**
+
 * Set 2FA Lock for all.
 * Set the OTP expiry time.
 * Set the OTP sending Limit.
@@ -50,8 +88,10 @@ The facilities of this plugin will put your website far ahead of everyone else. 
 * Block unwanted email addresses.
 * Block unwanted email providers.
 * Allow specific email providers.
+.
 
 **Operational Features :**
+
 * Manage complete form CSS.
 * Customize email to send OTP.
 * Supportcode to change the language.
@@ -64,15 +104,19 @@ The facilities of this plugin will put your website far ahead of everyone else. 
 * Customize with our external functions and support code.
 * Zero dependency on other APIs as Google/Facebook/B2B etc.
 * Provide EASY and SECURE Login/Register/Verification features.
+.
 
 **Additional Features :**
+
 * Provide subscriber/member's facilities to your visitors even without an account on your website.
 * Provide subscriber/member's facilities to your registered users even without login into your website.
 * Lock account anywhere with our OTP verification feature without session expiration or auto logout.
 * Protect sensitive/important records even for your Logged-in users with re-verification feature.
 * Provide two layers of security to your users with additional protection, verification and/or approval.
+.
 
 **Compatible With :**
+
 * WooCommerce
 * Ultimate Member
 * Paid Memberships Pro
@@ -93,10 +137,12 @@ The facilities of this plugin will put your website far ahead of everyone else. 
 * User Meta Lite
 * User Registration
 * And Many More . . .
+.
 
-Send OTP through email to Login/Register/Verify the users and visitors without any password. This is very fast, user friendly and more secure technique. Optimize your WordPress website with this new and advance feature.
+This plugin comes with complete help, tutorials, and support. It can function as a standalone user management solution and is also compatible with many other user management plugins.
 
-**Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.**
+The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
+
 
 [See the plugin intro video v:5.2.6](https://youtu.be/uxmdxKb2vTI)
 
@@ -164,6 +210,17 @@ Installing the plugin:
 3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
 
 == Changelog ==
+
+= 6.2.4 =
+* Released on: 29-Jul-2025
+* Fixed: An effective bug in the class file for globals has been fixed.
+* Fixed: An user interface bug in Addon service details has been fixed.
+* Added: A major feature as setup wizard has been added in the plugin.
+* Improved: Settings storage feature is replaced with universal storage.
+* Improved: Separate admin url function is replaced with common admin url.
+* Improved: Complete admin panel template has been improved for better look.
+* Rectified: Addon service notes has been rectified in the settings.
+* Rectified: Load demo class file with the same version plugin has been added.
 
 = 6.2.3 =
 * Released on: 17-Jul-2025
@@ -435,6 +492,9 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 6.2.4 =
+Genuine modifications made in this version. Upgrade if required.
 
 = 6.2.3 =
 Genuine modifications made in this version. Upgrade if required.
