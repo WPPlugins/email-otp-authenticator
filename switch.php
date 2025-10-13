@@ -1,3 +1,10 @@
+<?php 
+if ( ! defined( 'ABSPATH' ) ) exit;
+global $wp_filter;
+if (isset($wp_filter['admin_notices'])) {
+	unset($wp_filter['admin_notices']);
+}
+?>
 <div class="wrap" style="text-align:center;">
 	<br/><br/>
     <h2 style="color:#990000;">Switch The Version of <?php echo esc_html( EMAILOTPAUTHN_PLUGIN_NAME ); ?></h2><br/><br/>

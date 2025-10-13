@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 /*
 	If you want to display the 'update now' link just below the plugin when required,
 	Then these both lines of code are useful to do the job.

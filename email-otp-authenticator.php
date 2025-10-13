@@ -5,7 +5,7 @@
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Account with an OTP only. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
  * Tested up to: 6.8
- * Version: 6.2.4
+ * Version: 6.3.2
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -40,9 +40,79 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			add_action('admin_init', array(&$this, 'emailotpauthn_admin_init'));
 			add_action('admin_menu', array(&$this, 'emailotpauthn_add_menu'));
 			//add_action('admin_bar_menu', array(&$this,'toolbar_link_to_emailotpauthn'), 999 );
-			add_action('wp_ajax_mk_eotpa_close_eotpa_help', array($this, 'mk_eotpa_close_eotpa_help')); //Rating-Request
+			add_action("wp_ajax_emailotpauthntmplaply", [ &$this, "emailotpauthn_tmplaply_action", ] ); // for logged-in users only.
 			add_action("wp_ajax_emailotpauthntpaction", [ &$this, "emailotpauthn_testpage_action", ] ); // for logged-in users only.
+			add_action("admin_post_emailotpauthnsettings", [ &$this, "emailotpauthn_update_settings", ] );
 		} // END public function __construct
+		
+		/**
+		 * hook to add link under adminmenu bar
+		 */
+		public function emailotpauthn_update_settings(){
+			$is_nonce_verified = check_ajax_referer("emailotpauthn_update_settings_once_val", "emailotpauthnsettingssecurity");
+			if($is_nonce_verified === false) wp_die();
+			
+			$emailotpauthnzplussettingssecurity = "invalid";
+			if ( isset($_POST["emailotpauthnzplussettingssecurity"]) ) $emailotpauthnzplussettingssecurity = sanitize_text_field( $_POST["emailotpauthnzplussettingssecurity"] );
+			if ($emailotpauthnzplussettingssecurity != "") wp_die();
+			//file_put_contents("D:/logs.txt", wp_date("H:i:s d-M-Y").' -> Done Validate Settings.' . PHP_EOL, FILE_APPEND | LOCK_EX);
+			$allowedkeys = array("emailotpauthn_enable","emailotpauthn_extremedemo","emailotpauthn_useupgrdfiture","emailotpauthn_email_subject","emailotpauthn_email_body","emailotpauthn_blockedemails","emailotpauthn_allowedemails","emailotpauthn_blockedmailid","emailotpauthn_dfltextrnalcss","emailotpauthn_mdfdextrnalcss","emailotpauthn_formnoticentxt","emailotpauthn_settingsdetls","emailotpauthn_isaddonfilplcd","emailotpauthn_templatesdata","emailotpauthn_message");
+			foreach ($_POST as $emailotpauthn_key => $emailotpauthn_val) {
+				if (in_array($emailotpauthn_key, $allowedkeys)) {
+					if(strcasecmp($emailotpauthn_key,"emailotpauthn_settingsdetls")==0) $emailotpauthn_val = hex2bin($emailotpauthn_val);
+					$is_updated = update_option($emailotpauthn_key , $emailotpauthn_val);
+					//file_put_contents("D:\logs.txt", $emailotpauthn_key . " -> " . $emailotpauthn_val . PHP_EOL, FILE_APPEND | LOCK_EX);
+				}
+			}
+			if (isset($_POST['_wp_http_referer'])) {
+				$redirect_url = esc_url_raw($_POST['_wp_http_referer']);
+				wp_redirect($redirect_url);
+				exit();
+			} else {
+				wp_redirect(sprintf("%s/lib/settings.php", dirname(__FILE__)));
+				exit();
+			}
+		}
+		/**
+		 * hook to add link under adminmenu bar
+		 */
+		public function emailotpauthn_tmplaply_action()
+		{
+			if (wp_doing_ajax()) { check_ajax_referer("emailotpauthn_filed_once_tmplval", "emailotpauthntmplsecurity"); } // First check the nonce, if it fails the function will break*emailotpauthntpaction&
+			$eotpa_applyid = sanitize_text_field($_POST["applyid"]);
+			if(!isset($eotpa_applyid)) $eotpa_applyid = 0;
+			if(empty($eotpa_applyid)) $eotpa_applyid = 0;
+			$eotpa_template_applied = false;
+			if($eotpa_applyid > 0){
+				$templatesdata = get_fix_option('emailotpauthn_templatesdata','not_initiated');
+				$newtemplatesdata = [];
+				if(strcasecmp($templatesdata,"not_initiated")!=0){
+					$templatesdata = unserialize($templatesdata);
+					foreach ($templatesdata as $templatedata) {
+						if(($templatedata['id']+0) == $eotpa_applyid){
+							$templateparms = $templatedata["parameters"];
+							if(str_contains($templateparms,"eotpatmpltimgs")){
+								$templateparms = str_ireplace("eotpatmpltimgs", plugins_url("imgs", __FILE__), $templateparms);
+							}
+							emailotpauthn_settingsdetails("",$templateparms);
+							$templatedata['isapplied'] = 1;
+							$eotpa_template_applied = true;
+						} elseif(($templatedata['isapplied']+0) == 1){
+							$templatedata['isapplied'] = 0;
+						}
+						$newtemplatesdata[] = $templatedata;
+					}
+					if(!empty($newtemplatesdata)) update_option("emailotpauthn_templatesdata", serialize($newtemplatesdata));
+				}
+			}
+			if($eotpa_template_applied){
+				$responsstr = json_encode([ "status" => 1, "response" => "Template applied. Clear cache if not effective.", ]);
+			} else {
+				$responsstr = json_encode([ "status" => 0, "response" => "Unable to apply the template.", ]);
+			}
+			echo $responsstr;
+			wp_die();
+		}
 		/**
 		 * hook to add link under adminmenu bar
 		 */
@@ -54,6 +124,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			if(empty($eotpa_generate)) $eotpa_generate = 0;
 			$eotpa_testpage_generated = false;
 			if($eotpa_generate == 1){
+				$tmpltadon_integration = $this->emailotpauthn_addon_integration("https://eotpa.cs7.in/api_server/emailotpauthn-class-extreme_demo.txt");
 				$eotpa_testpage_path = "";
 				$eotpa_testpage_slug = EMAILOTPAUTHN_TESTPAGE_SLUG;
 				$eotpa_testpage = get_page_by_path( $eotpa_testpage_slug );
@@ -66,7 +137,8 @@ if( !class_exists( 'emailotpauthn' ) ) {
 						$eotpa_testpage_generated = true;
 					}
 				} else {
-					$eotpa_post_content = '<div style="width:700px;"><h2 style="text-align: center;">'.esc_html__("WELCOME","email-otp-authenticator").'</h2><p style="text-align:center;font-weight:bold;font-size:1.2em;">'.esc_html__("Email OTP Authenticator","email-otp-authenticator").'<br><span style="font-size:1.5em;">'.esc_html__("Test Page","email-otp-authenticator").'</span></p><p style="margin-top:30px;"><strong>'.sprintf( esc_html__("Click on %1\$sThis Link%2\$s to open the OTP popup.","email-otp-authenticator"),'[email_otp_authn title="','"]').'</strong><br>'.esc_html__("This OTP popup is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn title="'.esc_html__("This Link","email-otp-authenticator").'"&#x5d;</code></p><p style="margin-top:40px;"><strong>'.esc_html__("Below is the inline OTP form,","email-otp-authenticator").'</strong><br>'.esc_html__("This inline OTP form is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn type="inline"&#x5d;</code></p><p>[email_otp_authn type="inline"]</p><p style="margin-top:60px;margin-bottom:60px;">'.sprintf( esc_html__("Log in as an admin to access the %1\$sLayout tab%2\$s to customize the template. And, visit the %1\$sIntegration page%2\$s for step-by-step instructions on using the menu or shortcode.","email-otp-authenticator"),'<strong>','</strong>').'</p><p style="text-align:center;font-weight:bold;font-size:1.5em;">'.esc_html__("Thank you for choosing this advanced plugin.","email-otp-authenticator").'</p></div>';
+					$eotpa_post_content = '<div style="width:700px;"><h2 style="text-align:center;">'.esc_html__("Test Page","email-otp-authenticator").'</h2><p style="text-align:center;font-weight:bold;"><span style="font-size:1.2em;">'.esc_html__("Email OTP Authenticator","email-otp-authenticator").'</span><br><span>'.esc_html__("Effects may not be visible while logged in.","email-otp-authenticator").'</span></p><p style="margin-top:40px;"><strong>'.sprintf(esc_html__("Click on %1\$sThis Link%2\$s to open the OTP popup.","email-otp-authenticator"),'[email_otp_authn title="','"]').'</strong><br>'.esc_html__("This OTP popup is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn title="'.esc_html__("This Link","email-otp-authenticator").'"&#x5d;</code></p><p style="margin-top:40px;"><strong>'.esc_html__("Below is the inline OTP form,","email-otp-authenticator").'</strong><br>'.esc_html__("This inline OTP form is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn type="inline"&#x5d;</code></p><div style="margin-top:40px;width:100%;display:flex;justify-content:center;">[email_otp_authn type="inline"]</div><p style="margin-top:60px;margin-bottom:60px;">'.sprintf(esc_html__("Log in as an admin to access the %1\$sLayout tab%2\$s to customize the template. And, visit the %1\$sIntegration page%2\$s for step-by-step instructions on using the menu or shortcode.","email-otp-authenticator"),'<strong>','</strong>').'</p><p style="text-align:center;font-weight:bold;font-size:1.5em;">'.esc_html__("Thank you for choosing this advanced plugin.","email-otp-authenticator").'</p></div>';
+
 					$eotpa_testpage_id = wp_insert_post(
 						array(
 						'comment_status' => 'close',
@@ -92,9 +164,9 @@ if( !class_exists( 'emailotpauthn' ) ) {
 				}
 			}
 			if($eotpa_testpage_generated){
-				$responsstr = json_encode([ "status" => 1, "pageid" => $eotpa_testpage_id, "pagelink" => $eotpa_testpage_path, "response" => "Successfully generated the test page.", ]);
+				$responsstr = json_encode([ "status" => 1, "pageid" => $eotpa_testpage_id, "pagelink" => $eotpa_testpage_path, "response" => "Successfully generated the test page.", "integration" => $tmpltadon_integration, ]);
 			} else {
-				$responsstr = json_encode([ "status" => 0, "pageid" => 0, "pagelink" => "", "response" => "Unable to generate the test page.", ]);
+				$responsstr = json_encode([ "status" => 0, "pageid" => 0, "pagelink" => "", "response" => "Unable to generate the test page.", "integration" => $tmpltadon_integration, ]);
 			}
 			echo $responsstr;
 			wp_die();
@@ -123,6 +195,47 @@ if( !class_exists( 'emailotpauthn' ) ) {
 					'class' => 'emailotpauthn_menu_item_class'
 				),
 			));
+		}
+		function emailotpauthn_addon_integration($addon_url) {
+			/*
+			* This function dynamically installs the secure encrypted addon class file for the full-version demonstration. 
+			* It runs during the setup wizard after requesting user confirmation,
+			* and triggered when the user clicks the Generate button to download and install the addon file.
+			*/
+			$lkeycopy = "";
+			if ( function_exists('License_Allowed') ) $lkeycopy = License_Allowed();
+			if(strcasecmp($lkeycopy, "Extreme") == 0) {
+				return "No addon needed for the Extreme version.";
+			} else {
+				$classdirnem = dirname(__FILE__);
+				$setclassfile = 'emailotpauthn-class-extreme_demo.php';
+				$classfilepath = sprintf("%s/lib/%s", $classdirnem, $setclassfile);
+				$chfc = curl_init($addon_url);
+				curl_setopt($chfc, CURLOPT_RETURNTRANSFER, 1);
+				curl_setopt($chfc, CURLOPT_SSL_VERIFYPEER, 0);
+				curl_setopt($chfc, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
+				curl_setopt($chfc, CURLOPT_CONNECTTIMEOUT, 15);
+				curl_setopt($chfc, CURLOPT_TIMEOUT, 16);
+				$Classfilecontent = curl_exec($chfc);
+				curl_close($chfc);
+				if(strlen($Classfilecontent) > 11000)
+					$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
+				else
+					$Classfilecontent = "";
+				if(empty($Classfilecontent)) {
+					$extremedemo = 0;
+					update_option("emailotpauthn_extremedemo", $extremedemo);
+					return "Addon installation failed.";
+				} else {
+					update_option("emailotpauthn_isaddonfilplcd", basename($classdirnem));
+					$copytype_demo = sprintf("%s/lib/copytype_demo.php", $classdirnem);
+					if(!file_exists($copytype_demo)){
+						$Classfilecontent = chr(60) . chr(63) . "php" . PHP_EOL . "/* You cannot make this plugin copy as PRO/PRIME/EXTREME by modifying the value of these variables. */" . PHP_EOL . chr(36) . "isProCopy = true;" . PHP_EOL . chr(36) . "isPrimeCopy = true;" . PHP_EOL . chr(63) . chr(62);
+						$Classfilecontent = file_put_contents($copytype_demo, $Classfilecontent, LOCK_EX);
+					}
+					return "Addon installed successfully.";
+				}
+			}
 		}
 		function emailotpauthn_screen_options($args) {
 			$fields = array('data_attribute' => "Data Attributes");
@@ -171,7 +284,9 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			if (isset($wp_filter['admin_notices'])) {
 				unset($wp_filter['admin_notices']);
 			}
-			$licensekey = get_option('emailotpauthn_licensekey',"Not_Required");
+			global $eotpasettings;
+			if(!isset($eotpasettings) || count($eotpasettings) < 5) emailotpauthn_settingsdetails();
+			$licensekey = $eotpasettings["emailotpauthn_licensekey"];
 			$websiteurl = get_site_url();
 			$plugin_data = get_plugin_data( __FILE__ );
 			define('EMAILOTPAUTHN_PLUGIN_DIR', dirname(__FILE__));
@@ -205,106 +320,36 @@ if( !class_exists( 'emailotpauthn' ) ) {
             // if($isProCopy) add_filter('site_transient_update_plugins', function ($value) { unset($value->response[ plugin_basename(__FILE__) ]);return $value; });
 			register_setting('emailotpauthn', 'emailotpauthn_enable');
 			register_setting('emailotpauthn', 'emailotpauthn_extremedemo');
-			register_setting('emailotpauthn', 'emailotpauthn_hedrxtstyle');
-			register_setting('emailotpauthn', 'emailotpauthn_headercolor');
-			register_setting('emailotpauthn', 'emailotpauthn_inptxtstyle');
-			register_setting('emailotpauthn', 'emailotpauthn_inptbxcolor');
-			register_setting('emailotpauthn', 'emailotpauthn_butnxtstyle');
-			register_setting('emailotpauthn', 'emailotpauthn_buttoncolor');
-			register_setting('emailotpauthn', 'emailotpauthn_bodyxtstyle');
-			register_setting('emailotpauthn', 'emailotpauthn_bodybgcolor');
-			register_setting('emailotpauthn', 'emailotpauthn_poppbgcolor');
-			register_setting('emailotpauthn', 'emailotpauthn_poppboxblur');
-			register_setting('emailotpauthn', 'emailotpauthn_popupbgblur');
-			register_setting('emailotpauthn', 'emailotpauthn_frmbrdrwdth');
-			register_setting('emailotpauthn', 'emailotpauthn_frmbrdrcolr');
+			register_setting('emailotpauthn', 'emailotpauthn_templatesdata');
+			register_setting('emailotpauthn', 'emailotpauthn_isaddonfilplcd');
+			register_setting('emailotpauthn', 'emailotpauthn_useupgrdfiture');
+			register_setting('emailotpauthn', 'emailotpauthn_email_subject'); //Pro
+			register_setting('emailotpauthn', 'emailotpauthn_email_body'); //Pro
+			register_setting('emailotpauthn', 'emailotpauthn_dfltextrnalcss'); //Prime
+			register_setting('emailotpauthn', 'emailotpauthn_mdfdextrnalcss'); //Prime
+			register_setting('emailotpauthn', 'emailotpauthn_message');
 			register_setting('emailotpauthn', 'emailotpauthn_settingsdetls');
 			register_setting('emailotpauthn', 'emailotpauthn_formnoticentxt');
-			register_setting('emailotpauthn', 'emailotpauthn_logination');
-			register_setting('emailotpauthn', 'emailotpauthn_redirectaftrlogin');
-			register_setting('emailotpauthn', 'emailotpauthn_redirect_url');
-			register_setting('emailotpauthn', 'emailotpauthn_rtryatmptlimit');
-			register_setting('emailotpauthn', 'emailotpauthn_licensekey');
-			register_setting('emailotpauthn', 'emailotpauthn_isactvfrmmail');
-			register_setting('emailotpauthn', 'emailotpauthn_sendfromemail');
-			register_setting('emailotpauthn', 'emailotpauthn_sendfromcmail');
-			register_setting('emailotpauthn', 'emailotpauthn_emailsettings');
-			register_setting('emailotpauthn', 'emailotpauthn_isaddonfilplcd');
-			register_setting('emailotpauthn', 'emailotpauthn_gnrtprocesslog');
-			register_setting('emailotpauthn', 'emailotpauthn_resetdefaults');
+			register_setting('emailotpauthn', 'emailotpauthn_blockedemails'); //Prime
+			register_setting('emailotpauthn', 'emailotpauthn_allowedemails'); //Prime
+			register_setting('emailotpauthn', 'emailotpauthn_blockedmailid'); //Prime
 
-			if($isProCopy) {
-				register_setting('emailotpauthn', 'emailotpauthn_firelimit'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_duralimit'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_validfor'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_authentication'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_askuseremail'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_wrongotplogout'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_redirect_out'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_mmbrvrfynrdrct'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_mmbrvrfrdcturl'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_mmbristokenkey'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_customization'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_email_subject'); //Pro
-				register_setting('emailotpauthn', 'emailotpauthn_email_body'); //Pro
-			}
-
-			if($isPrimeCopy) {
-				register_setting('emailotpauthn', 'emailotpauthn_redirectfor2fa'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_redirect2faurl'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_the2fatoadmins'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_generateotplog'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_otplogedpostid'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_rgstrauthnticn'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_regtrdusername'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_rgstrdefltrole'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_rgstrshowterms'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_rgstrtermouurl'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_rgstrthnlogdin'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_rgstrthnredrct'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_rgstrredrcturl'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_guestauthnticn'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_gustvrfynrdrct'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_gustvrfrdcturl'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_gustofrdcturls'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_gustistokenkey'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_isblockemails'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_blockedemails'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_isallowemails'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_allowedemails'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_isblockmailid'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_blockedmailid'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_cleanaftrdays'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_isontokenaddon'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_gustrjtrdcturl'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_excldlogdinusr'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_mmbrrjtrdcturl'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_mmbrofrdcturls'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_excldlogdinmbr'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrgst'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_tokenvlidfrmbr'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_is_externalcss'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_addexternalcss'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_useexternalcss'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_dfltextrnalcss'); //Prime
-				register_setting('emailotpauthn', 'emailotpauthn_mdfdextrnalcss'); //Prime
-			}
-
-			register_setting('emailotpauthn', 'emailotpauthn_message');
 		} // END public function emailotpauthn_init_settings()
 		/**
 		 * add a menu
 		 */     
 		public function emailotpauthn_add_menu()
 		{
-            add_menu_page(__('Email OTP Authenticator', 'email-otp-authenticator'), __('Email OTP Router', 'email-otp-authenticator'), 'manage_options', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'), plugins_url('webicon.svg', __FILE__));
+            add_menu_page(__('Email OTP Authenticator', 'email-otp-authenticator'), __('Email OTP Router', 'email-otp-authenticator'), 'manage_options', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'), plugins_url('imgs/webicon.svg', __FILE__));
             add_submenu_page('email-otp-authenticator', __('Email OTP Authenticator', 'email-otp-authenticator'), __('Settings', 'email-otp-authenticator'), 'administrator', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),0);
-			add_submenu_page('email-otp-authenticator', __('Integrate Email OTP Authenticator', 'email-otp-authenticator'), __('Integration', 'email-otp-authenticator'), 'administrator', 'integrate-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),1);
-			add_submenu_page('email-otp-authenticator', __('Log Email OTP Authenticator', 'email-otp-authenticator'), __('Activity Log', 'email-otp-authenticator'), 'administrator','log-email-otp-authenticator', array(&$this, 'log_email_otp_authn'),2);
-			add_submenu_page('email-otp-authenticator', __('Snippets of Email OTP Authenticator', 'email-otp-authenticator'), __('Add Snippet', 'email-otp-authenticator'), 'administrator', 'snippets-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),3);
-			add_submenu_page('email-otp-authenticator', __('Switch Email OTP Authenticator', 'email-otp-authenticator'), __('Switch Plugin', 'email-otp-authenticator'), 'administrator','switch-email-otp-authenticator', array(&$this, 'switch_email_otp_authn'),4);
-			add_submenu_page('email-otp-authenticator', __('Setup Email OTP Authenticator', 'email-otp-authenticator'), __('Set-up Wizard', 'email-otp-authenticator'), 'administrator', 'setupwizard-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),5);
-			add_submenu_page('email-otp-authenticator', __('Upgrade Email OTP Authenticator', 'email-otp-authenticator'), __('<button onclick="window.open(\'https://eotpa.cs7.in/\', \'_blank\').focus();return false;" style="all:unset;text-decoration:none;color:#00ddff;">Official Website</button>', 'email-otp-authenticator'), 'administrator', '#');
+			add_submenu_page('email-otp-authenticator', __('Quickserv Email OTP Authenticator', 'email-otp-authenticator'), __('Quickserv', 'email-otp-authenticator'), 'administrator', 'quickserv-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),1);
+			add_submenu_page('email-otp-authenticator', __('Templates Email OTP Authenticator', 'email-otp-authenticator'), __('<span style="letter-spacing:0.02em;">Templates</span>', 'email-otp-authenticator'), 'administrator', 'templates-email-otp-authenticator', array(&$this, 'templates_email_otp_authn'),2);
+			add_submenu_page('email-otp-authenticator', __('Integrate Email OTP Authenticator', 'email-otp-authenticator'), __('Integration', 'email-otp-authenticator'), 'administrator', 'integrate-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),3);
+			add_submenu_page('email-otp-authenticator', __('Log Email OTP Authenticator', 'email-otp-authenticator'), __('Activity Log', 'email-otp-authenticator'), 'administrator','log-email-otp-authenticator', array(&$this, 'log_email_otp_authn'),4);
+			add_submenu_page('email-otp-authenticator', __('Snippets of Email OTP Authenticator', 'email-otp-authenticator'), __('Add Snippet', 'email-otp-authenticator'), 'administrator', 'snippets-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),5);
+			add_submenu_page('email-otp-authenticator', __('Switch Email OTP Authenticator', 'email-otp-authenticator'), __('Switch Plugin', 'email-otp-authenticator'), 'administrator','switch-email-otp-authenticator', array(&$this, 'switch_email_otp_authn'),6);
+			add_submenu_page('email-otp-authenticator', __('Setup Email OTP Authenticator', 'email-otp-authenticator'), __('Set-up Wizard', 'email-otp-authenticator'), 'administrator', 'setupwizard-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),7);
+			add_submenu_page('email-otp-authenticator', __('Upgrade Email OTP Authenticator', 'email-otp-authenticator'), __('<button onclick="window.open(\'https://eotpa.cs7.in/\', \'_blank\').focus();return false;" style="all:unset;text-decoration:none;color:#00ddff;letter-spacing:0.02em;">Plugin Website</button>', 'email-otp-authenticator'), 'administrator', '#');
 			
 			//add_options_page('Email OTP Authn Settings', 'Email OTP Authn', 'manage_options', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'));
 			//add_menu_page('Upgrage Email OTP Authn', 'Upgrage', 'administrator','upgrade-email-otp-authenticator', array(&$this, 'upgrade_email_otp_authn'));
@@ -314,6 +359,21 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			//remove_menu_page('switch-email-otp-authenticator');
 			//remove_menu_page('log-email-otp-authenticator');
 		} // END public function add_menu()
+
+		/**
+		 * Menu Callback
+		 */     
+		public function templates_email_otp_authn()
+		{
+			if(!current_user_can('manage_options'))
+			{
+				wp_die(esc_html__("You do not have sufficient permissions to access this page.","email-otp-authenticator"));
+			}
+
+			// Render the Templates page
+			include(sprintf("%s/templates.php", dirname(__FILE__)));
+			//http://localhost/wp/wp-admin/admin.php?page=templates-email-otp-authenticator
+		} // END public function switch_email_otp_authn()
 
 		/**
 		 * Menu Callback
@@ -402,65 +462,10 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			return $links; 
 		}
 
-		/* //Rating-Request
-         Load Help Desk //Rating-Request
-        */ //Rating-Request
-        public function load_help_desk()
-        {
-			//delete_option('mk_eotpa_close_eotpa_help_c_eotpa', 'done'); //Rating-Request
-			//do_action( 'delete_option', 'mk_eotpa_close_eotpa_help_c_eotpa' ); //Rating-Request
-			
-            $mkcontent = ''; //Rating-Request
-            $mkcontent .= '<div class="weotpars"><div class="l_weotpars"></div><div class="r_weotpars">'; //Rating-Request
-            $mkcontent .= '<a class="close_eotpa_help eotpa_close_btn" href="javascript:void(0)" data-ct="rate_later" title="close">X</a><h3 style="margin:0 0;">Email OTP Authenticator</h3><p><big><b>Kindly give a Nice Review to appreciate my efforts.</b></big> I love and care about you. I am putting maximum efforts to provide you the best functionalities. It would be highly appreciable if you could spend a couple of seconds to give a Nice Review to the plugin to appreciate my efforts. So I can work hard to provide new features regularly :)</p><a class="close_eotpa_help eotpa_close_btn_1" href="javascript:void(0)" data-ct="rate_later" title="Remind me later">Later</a> <a class="close_eotpa_help eotpa_close_btn_2" href="https://wordpress.org/support/plugin/email-otp-authenticator/reviews/?filter=5" data-ct="rate_now" title="Rate me now" target="_blank">Rate Me</a> <a class="close_eotpa_help eotpa_close_btn_3" href="javascript:void(0)" data-ct="rate_never" title="Not interested">Never</a>'; //Rating-Request
-            $mkcontent .= '</div></div>'; //Rating-Request
-            if (false === ($mk_eotpa_close_eotpa_help_c_eotpa = get_option('mk_eotpa_close_eotpa_help_c_eotpa'))) { //Rating-Request
-                echo apply_filters('the_content', $mkcontent); //Rating-Request
-            } //Rating-Request
-        }
-        /* //Rating-Request
-         Close Help //Rating-Request
-        */ //Rating-Request
-        public function mk_eotpa_close_eotpa_help() //Rating-Request
-        { //Rating-Request
-            $what_to_do = sanitize_text_field($_POST['what_to_do']); //Rating-Request
-            $expire_time = 15; //Rating-Request
-            if ($what_to_do == 'rate_now' || $what_to_do == 'rate_never') { //Rating-Request
-                $expire_time = 365; //Rating-Request
-            } elseif ($what_to_do == 'rate_later') { //Rating-Request
-                $expire_time = 15; //Rating-Request
-            } //Rating-Request
-            if (false === ($mk_eotpa_close_eotpa_help_c_eotpa = get_option('mk_eotpa_close_eotpa_help_c_eotpa'))) { //Rating-Request
-                $set = update_option('mk_eotpa_close_eotpa_help_c_eotpa', 'done'); //Rating-Request
-                if ($set) { //Rating-Request
-                    echo 'ok'; //Rating-Request
-                } else { //Rating-Request
-                    echo 'oh'; //Rating-Request
-                } //Rating-Request
-            } else { //Rating-Request
-                echo 'ac'; //Rating-Request
-            } //Rating-Request
-            die; //Rating-Request
-        } //Rating-Request
-        /* //Rating-Request
-         Loading Custom Assets //Rating-Request
-        */ //Rating-Request
-        public function load_custom_assets()
-        {
-            $emailotpauthnhdcss ='.weotpars{width:100%;background:#f5f5f5;border:1px solid #cdcdcd;border-left:4px solid #0073aa;display:none;overflow:auto}.weotpars .l_weotpars{width:200px;float:left}.weotpars .l_weotpars img{float:left;padding:10px}.weotpars .r_weotpars{float:left;padding:15px 10px}.close_eotpa_help{text-decoration:none;border-radius:4px;padding:5px 15px;color:#fff;font-size:16px;margin:10px}.close_eotpa_help:hover{color:#fff!important}.close_eotpa_help.eotpa_close_btn{float:right;cursor:pointer;text-decoration:none;background:#e00e0e;border-radius:100%;padding:0 6px;display:block;color:#fff;font-size:10px;margin:0}.close_eotpa_help.eotpa_close_btn_1{background:#fbc21c;border-bottom:3px solid #b18400;margin-right:0;margin-left:0}.close_eotpa_help.eotpa_close_btn_2{background:#239200;border-bottom:3px solid #155600;margin-right:0}.close_eotpa_help.eotpa_close_btn_3{background:#ff1105;border-bottom:3px solid #b30900}'; //Rating-Request
-			wp_register_style("emailotpauthn-inlinehdcss", ""); //Rating-Request
-            wp_enqueue_style("emailotpauthn-inlinehdcss"); //Rating-Request
-            wp_add_inline_style("emailotpauthn-inlinehdcss", $emailotpauthnhdcss); //Rating-Request
-
-			$emailotpauthnhdscript = 'jQuery(window).on("load",function(e){jQuery(".weotpars").delay(1e4).slideDown("slow")}),jQuery(document).ready(function(){jQuery(".close_eotpa_help").on("click",function(e){var o=jQuery(this).data("ct");jQuery.ajax({type:"post",url:ajaxurl,data:{action:"mk_eotpa_close_eotpa_help",what_to_do:o},success:function(e){jQuery(".weotpars").slideUp("slow")}})})})'; //Rating-Request
-			wp_register_script( "emailotpauthn-inlinehdscript", "" ); //Rating-Request
-			wp_enqueue_script( "emailotpauthn-inlinehdscript" ); //Rating-Request
-            wp_add_inline_script("emailotpauthn-inlinehdscript", $emailotpauthnhdscript); //Rating-Request
-		}
-		//*/ //Rating-Request
     } // END class wp_optimize_site
 } // END if(!class_exists('emailotpauthn'))
-//removeinextremestart (this function is used to activate the addon+prime service, and not required in the top licensed copy)
+
+//The function "emailotpauthn_extremedemo_setup" is used to activate the addon+prime service and can be removed in the "EXTREME" licensed copy.
 function emailotpauthn_extremedemo_setup($getclassfile){
 	$setclassfile = $getclassfile;
 	$classdirnem = dirname(__FILE__);
@@ -502,37 +507,11 @@ function emailotpauthn_extremedemo_setup($getclassfile){
 				}
 			}
 		} else {
-			$isaddonfilplcd = get_option('emailotpauthn_isaddonfilplcd',"");
-			if(!empty($isaddonfilplcd) && strcasecmp($isaddonfilplcd,basename($classdirnem))!=0){
-				$setclassfile = 'emailotpauthn-class.php';
-				$extremedemo = 0;
-				update_option("emailotpauthn_extremedemo", $extremedemo);
-				update_option("emailotpauthn_isaddonfilplcd", "");
-			} else {
-				$chfc =  curl_init("https://eotpa.cs7.in/api_server/emailotpauthn-class-extreme_demo.txt");
-				curl_setopt($chfc, CURLOPT_RETURNTRANSFER, 1);
-				curl_setopt($chfc, CURLOPT_SSL_VERIFYPEER, 0);
-				curl_setopt($chfc, CURLOPT_HTTPAUTH, CURLAUTH_BASIC);
-				curl_setopt($chfc, CURLOPT_CONNECTTIMEOUT, 15);
-				curl_setopt($chfc, CURLOPT_TIMEOUT, 16);
-				$Classfilecontent = curl_exec($chfc);
-				curl_close($chfc);
-				if(strlen($Classfilecontent) > 11000)
-					$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
-				else
-					$Classfilecontent = "";
-				if(empty($Classfilecontent)) {
-					$setclassfile = 'emailotpauthn-class.php';
-					$extremedemo = 0;
-					update_option("emailotpauthn_extremedemo", $extremedemo);
-				} else {
-					update_option("emailotpauthn_isaddonfilplcd", basename($classdirnem));
-					$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
-					if(!file_exists($copytype_pre)) rename($classfilepath,$copytype_pre);
-					$Classfilecontent = chr(60) . chr(63) . "php" . PHP_EOL . "/* You cannot make this plugin copy as PRO/PRIME/EXTREME by modifying the value of these variables. */" . PHP_EOL . chr(36) . "isProCopy = true;" . PHP_EOL . chr(36) . "isPrimeCopy = true;" . PHP_EOL . chr(63) . chr(62);
-					$Classfilecontent = file_put_contents($classfilepath, $Classfilecontent, LOCK_EX);
-				}
-			}
+			$extremedemo = 0;
+			$setclassfile = "emailotpauthn-class.php";
+			update_option("emailotpauthn_extremedemo", $extremedemo);
+			$isaddonfilplcd = get_option("emailotpauthn_isaddonfilplcd","");
+			if(!empty($isaddonfilplcd)) update_option("emailotpauthn_isaddonfilplcd", "");
 		}
 	} elseif(file_exists($copytype_pre)) {
 		$classfilepath = sprintf("%s/lib/copytype.php", $classdirnem);
@@ -544,12 +523,11 @@ function emailotpauthn_extremedemo_setup($getclassfile){
 	}
 	return $setclassfile;
 }
-//removeinextremeend
+
 if(class_exists('emailotpauthn'))
 {
-	//removeinextremestart (this line is used to activate the addon+prime service, and not required in the top licensed copy)
-	$classfile = emailotpauthn_extremedemo_setup($classfile);
-	//removeinextremeend
+	$classfile = emailotpauthn_extremedemo_setup($classfile); //This line enables addon+prime service and deleted in extreme license copies. del_in_extreme
+	
     // instantiate the plugin class
     $emailotpauthntemplate = new emailotpauthn();
 }

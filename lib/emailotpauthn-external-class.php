@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 //include_once(dirname(dirname(__FILE__)).'/lib/emailotpauthn-external-class.php');
 add_action( 'init', 'emailotpauthn_load_textdomain' );
 function emailotpauthn_load_textdomain() {
@@ -125,7 +126,7 @@ function emailotpauthn_popup_extrnl_boxscript(){
 					
 					eotpa_updateInput(eotpa_ins,pelm);
 					if(e.target.id=="eotpa_otc-6" && e.keyCode == 13) {
-						$("#submitOtp").click();
+						$(pelm).find("#submitOtp").click();
 					}
 
 				});
@@ -171,14 +172,89 @@ function emailotpauthn_popup_extrnl_boxscript(){
 }
 
 function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
+	global $eotpasettings;
 	$emailotpauthnextrnlscript = 'var $ = jQuery;
 	function emailotpauthnsubmitidrval(){
 		var emailotpauthnsubmitidval = Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2) + Math.random().toString(36).substring(2);
 		emailotpauthnsubmitidval = emailotpauthnsubmitidval.substring(0,30) + Math.floor(new Date().getTime() / 1000);
 		return emailotpauthnsubmitidval;
 	}
+    function eotpaSetBackgroundImage(iseotpaform=false) {
+	  var eotpabgelement = null;
+	  if(iseotpaform)
+		eotpabgelement = document.getElementById("emailotpauthn_formbg");
+	  else
+		eotpabgelement = document.getElementById("emailotpauthn_bdrpbg");
+
+	  const imgUrl = window.getComputedStyle(eotpabgelement).getPropertyValue("background-image").replace(/url\([\'"]?(.*?)[\'"]?\)/, "$1");
+      const img = new Image();
+      img.src = imgUrl;
+
+	  img.onload = function () {
+        const screenWidth = window.innerWidth;
+        const screenHeight = window.innerHeight;
+
+        const imgWidth = img.width;
+        const imgHeight = img.height;
+
+        var repeatStyle = "no-repeat";
+		var coveringtyp = "cover";
+		
+		const imgdetails = ((iseotpaform?"FormBgImg":"BackDropBgImg") + ": ImgWidth=" + imgWidth.toString() + "; ScreenWidth=" + screenWidth.toString() + "; ImgHeight=" + imgHeight.toString() + "; ScreenHeight=" + screenHeight.toString() + ";");
+
+        //alert(imgdetails);
+		//eotpabgelement.dataset.imgdtls = imgdetails.toString();
+		if ((!iseotpaform && (imgWidth < screenWidth * 0.5 || imgHeight < screenHeight * 0.5)) || (iseotpaform && (imgWidth < screenWidth * 0.3 || imgHeight < screenHeight * 0.3))) {
+          repeatStyle = "repeat";
+		  coveringtyp = "auto";
+        }
+
+		const eotpainlinestyle = document.getElementById("emailotpauthn-inlinecss-inline-css");
+		if (eotpainlinestyle && eotpainlinestyle.sheet) {
+			const eotpainlinestyleSheet = eotpainlinestyle.sheet;
+			for (let i = 0; i < eotpainlinestyleSheet.cssRules.length; i++) {
+				const eotpastylerule = eotpainlinestyleSheet.cssRules[i];
+				if (eotpastylerule instanceof CSSStyleRule && ((!iseotpaform && eotpastylerule.selectorText === "#emailotpauthn_bdrpbg") || (iseotpaform && eotpastylerule.selectorText === "#emailotpauthn_formbg"))) {
+					eotpastylerule.style.backgroundRepeat = repeatStyle;
+					eotpastylerule.style.backgroundSize = coveringtyp;
+					break;
+				}
+			}
+		}
+      };
+    }
 	jQuery(document).ready(function() {
 	// Edit this function before minify this javascript.
+		var eotpaoverflowX = "";
+		var eotpaoverflowY = "";
+		var eotpanodesarry = [];
+		function disableeotpasecurityelements(){
+			const eotpanodes = document.querySelectorAll("a:not(#emailotpauthnlightbox a), button:not(#emailotpauthnlightbox button), input[type=\'button\']:not(#emailotpauthnlightbox input)");
+			eotpanodesarry = [];
+			try {
+				eotpanodes.forEach((eotpaelem, indx) => {
+					if(indx > 99) throw new Error("BreakLoop");
+					eotpanodesarry.push(eotpaelem);
+					if (eotpaelem.tagName.toLowerCase() === "a") {
+						eotpaelem.setAttribute("data-eotpascrtydactvtd", eotpaelem.href);
+						eotpaelem.removeAttribute("href");
+					} else {
+						eotpaelem.disabled = true;
+					}
+				});
+			} catch (_error) {
+			}
+		}
+		function enableeotpasecurityelements(){
+			eotpanodesarry.forEach((eotpaelem, indx) => {
+				if (eotpaelem.tagName.toLowerCase() === "a") {
+					eotpaelem.setAttribute("href", eotpaelem.getAttribute("data-eotpascrtydactvtd"));
+					eotpaelem.removeAttribute("data-eotpascrtydactvtd");
+				} else {
+					eotpaelem.disabled = false;
+				}
+			});
+		}
 		function srvrvls(clntvls){
 			if(clntvls=="hideautofileml")
 				clntvls = "'.esc_html($getextrnlvars["hideautofileml"]).'";
@@ -202,27 +278,46 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 			return clntvls;
 		}
 
-		jQuery(document).on("click", "#emailotpauthn_lightbox .close span", function() { jQuery("#emailotpauthnlightbox").html("");jQuery("#emailotpauthn_lightbox").hide().fadeOut(1000);});
+		jQuery(document).on("keyup", function(event){
+			var pelmnt = $(event.target).closest(".emailotpauthninlinebox");
+			if(pelmnt.length < 1){
+				pelmnt = $(event.target).closest("#emailotpauthnlightbox");
+				if(pelmnt.length < 1) return false;
+			}
+			if ($(event.target).is("#emailotpauthn-form #email")) {
+				if(event.keyCode == 13) {
+					$(pelmnt).find("#generateOtp").click();
+				}
+			} else if ($(event.target).is("#emailotpauthn-form #email_otp")) {
+				if(event.keyCode == 13) {
+					$(pelmnt).find("#submitOtp").click();
+				}
+			}
+		});
+		jQuery(document).on("click", "#emailotpauthn_lightbox .close span", function() { emailotpauthn_popup_close();jQuery("#emailotpauthnlightbox").html("");jQuery("#emailotpauthn_lightbox").hide().fadeOut(1000);});
 '.(($getextrnlvars["extrnlsection"]>2)?'
 		function emailotpauthn_showhide(){
 			const eotpa_vactions = ["verify_user", "verify_all", "ratify_user", "ratify_all"];
-			$(".emailotpauthn-popup").each(function(){
-				var emailotpauthn_action = $(this).data("emerge_action");
-				var emailotpauthn_elemnt = (typeof emailotpauthn_action === "undefined") ? $(this).find("a") : $(this);
+			const eotpapopupelms = document.querySelectorAll(".emailotpauthn-popup");
+			eotpapopupelms.forEach(eotpapopupelm => {
+				var emailotpauthn_action = eotpapopupelm.dataset.emerge_action;
+				var emailotpauthn_elemnt = (typeof emailotpauthn_action === "undefined") ? eotpapopupelm.querySelector("a") : eotpapopupelm;
 				
-				emailotpauthn_action = $.trim(emailotpauthn_elemnt.data("emerge_action"));
-				emailotpauthn_action = (typeof emailotpauthn_action === "undefined") ? "" : emailotpauthn_action.toLowerCase();
+				emailotpauthn_action = emailotpauthn_elemnt.dataset.emerge_action;
+				emailotpauthn_action = (typeof emailotpauthn_action === "undefined") ? "" : emailotpauthn_action.toLowerCase().trim();
+
 				var isloggedin = srvrvls("is_logged_in");
 				if(emailotpauthn_action != ""){
-					if(isloggedin == 1 && !eotpa_vactions.includes(emailotpauthn_action)) $(this).hide();
+					if(isloggedin == 1 && !eotpa_vactions.includes(emailotpauthn_action)) eotpapopupelm.style.display = "none";
 				}
 			});
-			$(".emailotpauthninlinebox").each(function(){
-				var emailotpauthn_action = $(this).find("#emailotpauthn-form #emailotpauthn_action").val();
-				emailotpauthn_action = (typeof emailotpauthn_action === "undefined") ? "" : emailotpauthn_action.toLowerCase();
+			const eotpainlinelms = document.querySelectorAll(".emailotpauthninlinebox");
+			eotpainlinelms.forEach(eotpainlinelm => {
+				var emailotpauthn_action = eotpainlinelm.querySelector("#emailotpauthn-form #emailotpauthn_action").value;
+				emailotpauthn_action = (typeof emailotpauthn_action === "undefined") ? "" : emailotpauthn_action.toLowerCase().trim();
 				var isloggedin = srvrvls("is_logged_in");
 				if(emailotpauthn_action != ""){
-					if(isloggedin == 1 && !eotpa_vactions.includes(emailotpauthn_action)) $(this).hide();
+					if(isloggedin == 1 && !eotpa_vactions.includes(emailotpauthn_action)) eotpainlinelm.style.display = "none";
 				}
 			});
 		}
@@ -231,7 +326,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 		var myhostnem = window.location.hostname;
 		var underprocess = false;
 		var emailotpauthnsubmitidrtval = emailotpauthnsubmitidrval();
-		jQuery(document).on("submit", "#emailotpauthn-form", function(event) {
+		jQuery(document).on("click", ".generateOtp", function(event) {
 			var pelm = $(event.target).closest(".emailotpauthninlinebox");
 			if(pelm.length < 1){
 				pelm = $(event.target).closest("#emailotpauthnlightbox");
@@ -326,7 +421,13 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 					if (typeof emailotpauthn_separat_box === "function") {
 						emailotpauthn_separat_box(pelm);
 					}
-					setTimeout(function(){$(pelm).find(formid+" .otpestatus").html("' . esc_html( $getextrnlvars["extrnltxt_058"] ) . '" + \' <input type="submit" class="generateOtp" value="' . esc_html( $getextrnlvars["extrnltxt_027"] ) . '" name="resendotp" />\');},60000);
+					var pelmn_email_otp = $(pelm).find(formid+" #submitotpsec #email_otp");
+					if(pelmn_email_otp.is(":visible")){
+						pelmn_email_otp.focus();
+					} else {
+						$(pelm).find(formid+" #submitotpsec .eotpafni").focus();
+					}
+					setTimeout(function(){$(pelm).find(formid+" .otpestatus").html("' . esc_html( $getextrnlvars["extrnltxt_058"] ) . '" + \' <input type="button" class="generateOtp" value="' . esc_html( $getextrnlvars["extrnltxt_027"] ) . '" name="resendotp" />\');},60000);
 				}else{
 					$(pelm).find(formid+" .emailerror").addClass(divclass).show().html("").html(data.message);
 '.(($getextrnlvars["extrnlsection"]>1)?'
@@ -394,7 +495,8 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 			if(urlqueryString.length > 20 && urlqueryString.length < 25) urlqueryString = "&urlgets=" + urlqueryString; else urlqueryString = "";
 ':'').'
 			var form_data = $(pelm).find(formid).serialize()+ "&action=emailotpauthnaction&validateotp=1" + '.(($getextrnlvars["extrnlsection"]>1)?'urlqueryString':'""').';
-			$(pelm).find(formid+" #submitotp #email_otp").val("");
+			var pelm_email_otp = $(pelm).find(formid+" #submitotpsec #email_otp");
+			pelm_email_otp.val("");
 			var post_url = srvrvls("admin_url");
 			jQuery.ajax({
 				url : post_url,
@@ -440,6 +542,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 					{
 						document.location.href = redirecturl;
 					}
+					emailotpauthn_popup_close();
 				}else{
 '.(($getextrnlvars["extrnlsection"]>1)?'
 					$(pelm).find(".otpestatus").html("");
@@ -460,6 +563,11 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 ':'
 					$(pelm).find(".otpestatus").html(data.message);
 ').'
+					if(pelm_email_otp.is(":visible")){
+						pelm_email_otp.focus();
+					} else {
+						$(pelm).find(formid+" #submitotpsec .eotpafni")[0].focus();
+					}
 				}
 			}).fail(function(jqXHR, textStatus, errorThrown) {
 				var ajaxerror = "AJAX ERROR: " + textStatus + " - " + errorThrown;
@@ -467,6 +575,11 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 				jQuery(".otpestatus").html("");
 				if(jQuery(".otpestatus").html() == ""){
 					jQuery(".otpestatus").html(ajaxerror);
+				}
+				if(pelm_email_otp.is(":visible")){
+					pelm_email_otp.focus();
+				} else {
+					$(pelm).find(formid+" #submitotpsec .eotpafni")[0].focus();
 				}
 				console.log(ajaxerror);
 			});
@@ -482,7 +595,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 			var premail = srvrvls("logged_in_email");
 			var isloggedin = srvrvls("is_logged_in");
 ':'').'
-			$(pelm).find("#emailotpauthn-form #email").val("");
+			//$(pelm).find("#emailotpauthn-form #email").val("");
 			$(pelm).find("#submitotpsec #email_otp").val("");
 			$(pelm).find("#emailotpauthnsubmitid").val("");
 			$(pelm).find(".eotpafni").val("");
@@ -586,7 +699,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 				$(vn).find(".otpestatus").html("");
 				
 				var content =$(vn).find("#emailotpauthn_contact").html();
-				emailotpauthn_lightbox_content = "<div id=\"emailotpauthn_lightbox\"><div id=\"emailotpauthn_content\">";
+				emailotpauthn_lightbox_content = "<div id=\"emailotpauthn_lightbox\"><div id=\"emailotpauthn_bdrpbg\" data-imgdtls=\"None\"></div><div id=\"emailotpauthn_lightbg\"></div><div id=\"emailotpauthn_content\">";
 				if(putclosebox) {
 					emailotpauthn_lightbox_content = emailotpauthn_lightbox_content + "<div class=\"close wp-exclude-emoji\"><span>&#x2716;</span></div>";
 				}
@@ -603,6 +716,7 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 				if($(vn).find("#generateOtp").val().toLowerCase() == "2fa"){
 					jQuery("#emailotpauthnlightbox").append(emailotpauthn_lightbox_content).hide();
 				} else {
+					emailotpauthn_popup_open();
 					jQuery("#emailotpauthnlightbox").append(emailotpauthn_lightbox_content).hide().fadeIn(100);
 				}
 			});
@@ -695,6 +809,13 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 					}
 					$(eotpa2faform).find("#emailotpauthn-form #email").val(email2fa);
 					$(eotpa2faform).find("#generateOtp").click();
+					$(eotpa2faform).find("#emailotpauthn-form #email").attr("type", "password");
+					$(eotpa2faform).find("#generateOtp").val("******");
+					if(is_sc_link){
+						jQuery("#emailotpauthnlightbox").hide().fadeIn(100);
+					}else{
+						jQuery("#emailotpauthninlinebox2fa").hide().fadeIn(100);
+					}
 					return true;
 				}
 			}
@@ -712,14 +833,39 @@ function emailotpauthn_popup_extrnl_jvascript($getextrnlvars){
 			}
 			return false;
 		}
+		function emailotpauthn_popup_open() {
+'.(($getextrnlvars["hidescrollbars"]==1)?'
+			if(!eotpaoverflowX) eotpaoverflowX = document.body.style.overflowX;
+			if(!eotpaoverflowY) eotpaoverflowY = document.body.style.overflowY;
+			if(!eotpaoverflowX) eotpaoverflowX = window.getComputedStyle(document.body).overflowX;
+			if(!eotpaoverflowY) eotpaoverflowY = window.getComputedStyle(document.body).overflowY;
+			if(eotpaoverflowX) document.body.style.overflowX = "hidden";
+			if(eotpaoverflowY) document.body.style.overflowY = "hidden";
+':'
+			return true; //to bypass the empty function.
+').'
+		}
+		function emailotpauthn_popup_close() {
+'.(($getextrnlvars["hidescrollbars"]==1)?'
+			if(eotpaoverflowX) document.body.style.overflowX = eotpaoverflowX;
+			if(eotpaoverflowY) document.body.style.overflowY = eotpaoverflowY;
+':'').'
+			enableeotpasecurityelements();
+		}
 		function emailotpauthn_auto_2fa_inline_load() {
 			emailotpauthn_inlineformload();
 '.(($getextrnlvars["extrnlsection"]>2)?'
-			var is_2fa_found = emailotpauthn_2faformload();
+			var is_autoppup_found = emailotpauthn_2faformload();
 ':'
-			var is_2fa_found = false;
+			var is_autoppup_found = false;
 ').'
-			if(! is_2fa_found) emailotpauthn_autopopupload();
+			if(! is_autoppup_found) is_autoppup_found = emailotpauthn_autopopupload();
+			if(is_autoppup_found) {
+				emailotpauthn_popup_open();
+				disableeotpasecurityelements();
+			}
+			eotpaSetBackgroundImage(true);
+			eotpaSetBackgroundImage();
 		}
 		emailotpauthn_auto_2fa_inline_load();
 	});';
@@ -754,14 +900,24 @@ function emailotpauthn_getcolorfrmstyle($stylestr){
 	$stylestr = substr($stylestr,0,$colorpos);
 	return $stylestr;
 }
+function emailotpauthn_getopacityfrmclr($colorstr){
+	$colorstr = str_replace("#","",$colorstr);
+	if(strlen($colorstr) > 6){
+		$colorstr = substr($colorstr,6,2);
+	} else {
+		$colorstr = "ff";
+	}
+	$colorval = round((hexdec($colorstr)/255)*100);
+	return $colorval;
+}
 function emailotpauthn_popup_extrnl_css($getextrnlvars){
 	$inptbrdrclr = emailotpauthn_getbordercolor($getextrnlvars["inptbxcolor"]);
 	$butnbrdrclr = emailotpauthn_getbordercolor($getextrnlvars["buttoncolor"]);
 
 	$emailotpauthnextrnlcss = '';
-	if(!$getextrnlvars["isoneinputbox"]) $emailotpauthnextrnlcss = '#emailotpauthn_content .eotpafni {width:1.1em;line-height:1;margin:0px 7px;padding:0px 0px 2px 0px;text-align:center;appearance:textfield;display:inline-block;' . esc_html( $getextrnlvars["inptxtstyle"] ) . 'font-size:2em!important;background:' . esc_html( $getextrnlvars["inptbxcolor"] ) . '!important;'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':'').'border:2px solid ' . esc_html( $inptbrdrclr ) . ';border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'6').'px;}';
+	if(!$getextrnlvars["isoneinputbox"]) $emailotpauthnextrnlcss = '#emailotpauthn_content .eotpafni:-webkit-autofill,#emailotpauthn_content .eotpafni:-webkit-autofill:hover,#emailotpauthn_content .eotpafni:-webkit-autofill:focus,#emailotpauthn_content .eotpafni:-webkit-autofill:active,#emailotpauthn_content .eotpafni {width:1.1em;line-height:1;margin:0px 7px;padding:0px 0px 2px 0px;text-align:center;appearance:textfield;display:inline-block;' . esc_html( $getextrnlvars["inptxtstyle"] ) . 'font-size:2em!important;background:' . esc_html( $getextrnlvars["inptbxcolor"] ) . '!important;border:' . (($getextrnlvars["frmbrdrwdth"]>0 && emailotpauthn_getopacityfrmclr($getextrnlvars["inptbxcolor"])<5)? $getextrnlvars["frmbrdrwdth"] . 'px solid '. $getextrnlvars["frmbrdrcolr"] : '2px solid ' . esc_html( $inptbrdrclr ) ) . ';border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'6').'px;}';
 
-    $emailotpauthnextrnlcss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{/*all:initial;all:unset;all:revert;*/font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-bottom-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-bottom-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;padding:30px;min-height:200px;background: ' . esc_html( $getextrnlvars["bodybgcolor"] ) . ';'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':'').'}#submitotpsec{display:none}' . ( $emailotpauthnextrnlcss ) . '.emailotpauthninlinebox #emailotpauthn_content form label, #emailotpauthn_lightbox #emailotpauthn_content form label,{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:block;}#email_message,#otp_message,#sbmitedemail{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:inline-block;}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;}.emailotpauthninlinebox #emailotpauthn_content form .req,#emailotpauthn_lightbox #emailotpauthn_content form .req{color:red;font-size:0.83em;display:inline-block}.emailotpauthninlinebox #emailotpauthn_content .eotpafi,#emailotpauthn_lightbox #emailotpauthn_content .eotpafi,.emailotpauthninlinebox #emailotpauthn_content form textarea,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;border:2px solid ' . esc_html( $inptbrdrclr ) . ';' . esc_html( $getextrnlvars["inptxtstyle"] ) . 'display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields,.input_otp{text-align:center!important;background:' . esc_html( $getextrnlvars["inptbxcolor"] ) . '!important;'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':'').'}.emailotpauthninlinebox #emailotpauthn_content form input[type=submit],#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;background:' . esc_html( $getextrnlvars["buttoncolor"] ) . ';'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':''). esc_html( $getextrnlvars["butnxtstyle"] ) . (($getextrnlvars["isshortbuttons"]>0)?'padding:0px 15px;width:auto!important;':'padding:0 0;width:100%!important;') . 'margin-top:15px;border:2px solid ' . esc_html( $butnbrdrclr ) . ';}.emailotpauthninlinebox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp,#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=submit].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:#e73e34!important;padding:0;outline:0}.emailotpauthninlinebox #emailotpauthn_content form input[type=submit]:disabled,#emailotpauthn_lightbox #emailotpauthn_content form input[type=submit]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;z-index:9999999}@media (max-width:767px){#emailotpauthn-body{padding:10px}.emailotpauthninlinebox,#emailotpauthn_lightbox{width:90%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:70%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:60%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}.emailotpauthninlinebox{width:100%;height:100%;text-align:center;clear:both}#emailotpauthn_lightbox{position:fixed;top:0;left:0;width:100%;height:100%;background-color:' . esc_html( $getextrnlvars["poppbgcolor"] ) . ';'.(($getextrnlvars["popupbgblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["popupbgblur"] ) . 'px);':'').'text-align:center;z-index:999999!important;clear:both}.emailotpauthninlinebox #emailotpauthn_content,#emailotpauthn_lightbox #emailotpauthn_content{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;color:#333;margin:10% auto 0;position:relative;padding:0;font-size:15px!important;overflow:initial;max-width:450px}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{display:block;float:right;text-align:right;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;margin-top:-4px;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,.emailotpauthninlinebox .emailotpauthnmsg:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}.emailotpauthninlinebox .heading,#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-top-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;background: ' . esc_html( $getextrnlvars["headercolor"] ) . '!important;'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':'').'}.emailotpauthninlinebox .heading h3,#emailotpauthn_lightbox .heading h3{border:none;margin-top:1px;margin-bottom:2px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . '}span.emailotpauthn-shortcode.emailotpauthn-popup{border:0px solid #ccc;padding:8px 10px;border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'10').'px} input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; margin: 0; } input[type=number] { -moz-appearance: textfield; }#rememberemaildiv{color:'.emailotpauthn_getcolorfrmstyle($getextrnlvars["bodyxtstyle"]).';Padding-bottom: 20px;width:100%;position:relative;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrtermsdiv{float:left;display:inline-block;}#showrgstrtermsdiv>div,':'').'#showrmbremaildiv>div{float:left;width:15px;height:15px;display:inline-block;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrterms,':'').'#rememberemail{padding:0px!important;min-height:15px!important;margin-top:14px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use,':'').'#remember_email{display:inline-block!important;margin-top:17px;margin-left:5px;font-size:small!important;float:left;line-height:12px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use>a{text-decoration:none;}':'').'#showrmbremaildiv{float:right;display:inline-block;}#emailotpauthn_content{border: '. $getextrnlvars["frmbrdrwdth"] .'px solid '. $getextrnlvars["frmbrdrcolr"] .'; border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;}.otpestatus{padding-top:10px;}';
+    $emailotpauthnextrnlcss = '#emailotpauthn_content>*,#emailotpauthn_content>*>*,#emailotpauthn_content>*>*>*,#emailotpauthn_content>*>*>*>*,#emailotpauthn_content>*>*>*>*>*,#emailotpauthn_content>*>*>*>*>*>*{/*all:initial;all:unset;all:revert;*/font-family:Verdana,sans-serif;font-weight:normal;text-decoration:none;}form#emailotpauthn-form{position:relative}#emailotpauthn-body{border-bottom-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-bottom-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;padding:30px;min-height:200px;background: ' . esc_html( $getextrnlvars["bodybgcolor"] ) . ';'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':'').'}#submitotpsec{display:none}' . ( $emailotpauthnextrnlcss ) . '.emailotpauthninlinebox #emailotpauthn_content form label, #emailotpauthn_lightbox #emailotpauthn_content form label,{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:block;}#email_message,#otp_message,#sbmitedemail{' . esc_html( $getextrnlvars["bodyxtstyle"] ) . 'display:inline-block;}span.loginback{cursor:pointer;z-index:99;top:6px;position:absolute;left:0;padding:2px 15px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;}.emailotpauthninlinebox #emailotpauthn_content form .req,#emailotpauthn_lightbox #emailotpauthn_content form .req{color:' . esc_html( $getextrnlvars["frmnoticclr"] ) . ';font-size:' . esc_html( $getextrnlvars["frmnoticsiz"] ) . 'em;display:inline-block}.emailotpauthninlinebox #emailotpauthn_content .eotpafi,#emailotpauthn_lightbox #emailotpauthn_content .eotpafi,.emailotpauthninlinebox #emailotpauthn_content form textarea,#emailotpauthn_lightbox #emailotpauthn_content form textarea{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;border:' . (($getextrnlvars["frmbrdrwdth"]>0 && emailotpauthn_getopacityfrmclr($getextrnlvars["inptbxcolor"])<5)? $getextrnlvars["frmbrdrwdth"] . 'px solid '. $getextrnlvars["frmbrdrcolr"] : '2px solid ' . esc_html( $inptbrdrclr ) ) . ';' . esc_html( $getextrnlvars["inptxtstyle"] ) . 'display:inline-block!important;width:100%!important;min-height:40px;padding:0 10px}.emailotpauthn-req-fields:-webkit-autofill,.emailotpauthn-req-fields:-webkit-autofill:hover,.emailotpauthn-req-fields:-webkit-autofill:focus,.emailotpauthn-req-fields:-webkit-autofill:active,.input_otp:-webkit-autofill,.input_otp:-webkit-autofill:hover,.input_otp:-webkit-autofill:focus,.input_otp:-webkit-autofill:active,.emailotpauthn-req-fields,.input_otp{text-align:center!important;background:' . esc_html( $getextrnlvars["inptbxcolor"] ) . '!important;}.emailotpauthninlinebox #emailotpauthn_content form input[type=button],#emailotpauthn_lightbox #emailotpauthn_content form input[type=button]{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'50').'px;background:' . esc_html( $getextrnlvars["buttoncolor"] ) . ';'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':''). esc_html( $getextrnlvars["butnxtstyle"] ) . (($getextrnlvars["isshortbuttons"]>0)?'padding:0px 15px;width:auto!important;':'padding:0 0;width:100%!important;') . 'margin-top:15px;border:' . (($getextrnlvars["frmbrdrwdth"]>0 && emailotpauthn_getopacityfrmclr($getextrnlvars["buttoncolor"])<5)? $getextrnlvars["frmbrdrwdth"] . 'px solid '. $getextrnlvars["frmbrdrcolr"] : '2px solid ' . esc_html( $butnbrdrclr ) ) . ';}.emailotpauthninlinebox #emailotpauthn_content form #submitotpsec input[type=button].generateOtp,#emailotpauthn_lightbox #emailotpauthn_content form #submitotpsec input[type=button].generateOtp{cursor:pointer;text-decoration:underline;background:0 0!important;border:0;color:' . esc_html( $getextrnlvars["frmnoticclr"] ) . '!important;padding:0;outline:0}.emailotpauthninlinebox #emailotpauthn_content form input[type=button]:disabled,#emailotpauthn_lightbox #emailotpauthn_content form input[type=button]:disabled{background:#ccc;cursor:initial}#emailotpauthn_lightbox .close{cursor:pointer;position:absolute;top:12px;right:10px;z-index:9999999}@media (max-width:767px){#emailotpauthn-body{padding:10px}.emailotpauthninlinebox,#emailotpauthn_lightbox{width:90%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:800px) and (min-width:501px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:70%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:12px!important}}@media (max-width:2200px) and (min-width:801px){.emailotpauthninlinebox,#emailotpauthn_lightbox{width:60%}.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{font-size:15px!important}}.emailotpauthninlinebox{width:fit-content;height:fit-content;text-align:center;clear:both}.emailotpauthninlinebox #emailotpauthn_content,#emailotpauthn_lightbox #emailotpauthn_content{border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;color:#333;margin:auto;position:relative;padding:0;font-size:15px!important;overflow:initial;min-width:400px;width:450px;max-width:450px}#emailotpauthn_lightbox #emailotpauthn_content{top:50%;transform:translateY(-50%);}'.((strcasecmp($getextrnlvars["popuphorzalign"],"center")==0)?'':('@media screen and (min-width: 501px) {#emailotpauthn_lightbox #emailotpauthn_content{float:'.$getextrnlvars["popuphorzalign"].';margin-'.$getextrnlvars["popuphorzalign"].':'.$getextrnlvars["popupboxmargin"].'%;}}')).'.emailotpauthninlinebox #emailotpauthn_content p,#emailotpauthn_lightbox #emailotpauthn_content p{padding:1%;text-align:left;margin:0!important;line-height:20px}#emailotpauthn_lightbox #emailotpauthn_content .close span{display:block;float:right;text-align:right;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . 'font-size:0.7em!important;margin-top:-4px;height:36px;width:100%}#emailotpauthn_lightbox #emailotpauthn_content .close span:hover,.emailotpauthninlinebox .emailotpauthnmsg:hover,#emailotpauthn_lightbox .emailotpauthnmsg:hover{cursor:pointer}.emailotpauthninlinebox .heading,#emailotpauthn_lightbox .heading{padding:10px 5px;margin:0!important;border-top-left-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;border-top-right-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;background: ' . esc_html( $getextrnlvars["headercolor"] ) . '!important;'.(($getextrnlvars["poppboxblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["poppboxblur"] ) . 'px);':'').'}.emailotpauthninlinebox .heading h3,#emailotpauthn_lightbox .heading h3{border:none;margin-top:1px;margin-bottom:2px;' . esc_html( $getextrnlvars["hedrxtstyle"] ) . '}span.emailotpauthn-shortcode.emailotpauthn-popup{border:0px solid #ccc;padding:8px 10px;border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'10').'px} input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { display: none; -webkit-appearance: none; margin: 0; } input[type=number] { -moz-appearance: textfield; }#rememberemaildiv{color:'.emailotpauthn_getcolorfrmstyle($getextrnlvars["bodyxtstyle"]).';Padding-bottom: 20px;width:100%;position:relative;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrtermsdiv{float:left;display:inline-block;}#showrgstrtermsdiv>div,':'').'#showrmbremaildiv>div{float:left;width:15px;height:15px;display:inline-block;}'.(($getextrnlvars["extrnlsection"]>2)?'#showrgstrterms,':'').'#rememberemail{padding:0px!important;min-height:15px!important;margin-top:14px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use,':'').'#remember_email{display:inline-block!important;margin-top:17px;margin-left:5px;font-size:small!important;float:left;line-height:12px;}'.(($getextrnlvars["extrnlsection"]>2)?'#terms_of_use>a{text-decoration:none;}':'').'#showrmbremaildiv{float:right;display:inline-block;}#emailotpauthn_content{border: '. $getextrnlvars["frmbrdrwdth"] .'px solid '. $getextrnlvars["frmbrdrcolr"] .'; border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;}.otpestatus{padding-top:10px;}#emailotpauthn_formbg{position:absolute;top:0;left:0;'.(($getextrnlvars["poppopcimeg"]>0 && !empty($getextrnlvars["poppboximeg"]))?'background-image:url("' . esc_url( $getextrnlvars["poppboximeg"] ) . '");':'').'border-radius:'.(($getextrnlvars["iscornrstyl"])?'0':'25').'px;background-size:cover;background-repeat:no-repeat;background-position:center center;width:100%;height:100%;overflow:hidden;z-index:-1;'.(empty($getextrnlvars["poppboximeg"])?'opacity:0;':'opacity:' . esc_html( $getextrnlvars["poppopcimeg"] ) . ';').'}#emailotpauthn_lightbox{position:fixed;top:0;left:0;text-align:center;z-index:999999!important;height:100%;width:100%;}#emailotpauthn_bdrpbg,#emailotpauthn_lightbg{position:absolute;top:0;left:0;clear:both;background-position:center center;width:100%;height:100%;overflow:hidden;}#emailotpauthn_bdrpbg{background-size:cover;background-repeat:no-repeat;'.(($getextrnlvars["bkdrpopcimg"]>0 && !empty($getextrnlvars["backdrpimeg"]))?'background-image:url("' . esc_url( $getextrnlvars["backdrpimeg"] ) . '");':'').(empty($getextrnlvars["backdrpimeg"])?'opacity:0;':'opacity:' . esc_html( $getextrnlvars["bkdrpopcimg"] ) . ';').'z-index:'.(($getextrnlvars["popupbgblur"]>0)?'-1':'-3').';}#emailotpauthn_lightbg{background-color:' . esc_html( $getextrnlvars["poppbgcolor"] ) . ';'.(($getextrnlvars["popupbgblur"]>0)?'backdrop-filter:blur(' . esc_html( $getextrnlvars["popupbgblur"] ) . 'px);':'').'z-index:-2;}.emailerror,.otperror,.otpestatus{font-weight:600!important;}';
 	return $emailotpauthnextrnlcss;
 }
 
@@ -772,7 +928,7 @@ function emailotpauthn_popup_extrnl_html($getextrnlvars){
 	else
 		$emailotpauthnextrnlhtml = '<div id="eotpainputdiv"><input type="number" class="eotpafni" pattern="[0-9]*" autocomplete="one-time-code" value="" inputtype="numeric" id="eotpa_otc-1" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-2" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-3" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-4" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-5" required><input type="number" class="eotpafni" pattern="[0-9]*" min="0" max="9" maxlength="1" value="" inputtype="numeric" id="eotpa_otc-6" required></div><input type="hidden" name="email_otp" id="email_otp">';
 	
-	$emailotpauthnextrnlhtml = (($getextrnlvars["formtype"]=="inline")?((strcasecmp($getextrnlvars["extrnltxt_003"], "2fa") == 0)?'<div class="emailotpauthninlinebox" id="emailotpauthninlinebox2fa" style="display:none">':'<div class="emailotpauthninlinebox">'):'<div id="emailotpauthnlightbox"></div><div id="emailotpauthnBox" style="display:none">').'<div id="emailotpauthn_contact"><div class="emailotpauthnmsg"></div><form name="clfrom" id="emailotpauthn-form" class="emailotpauthn-section" action="" method="post" novalidate autocomplete="off" role="form" ><div style="display:none;"><input type="hidden" name="emailotpauthnsecurity" value="' . esc_html( wp_create_nonce("emailotpauthn_filed_once_val") ) . '"><input type="hidden" name="emailotpauthnsubmitid" id="emailotpauthnsubmitid" value=""><input type="hidden" name="emailotpauthnzplussecurity" value="">'.(($getextrnlvars["extrnlsection"]>2)?'<input type="hidden" name="emailotpauthn_action" id="emailotpauthn_action" value="' . esc_html( $getextrnlvars["dflt_action"] ) . '">':'').'</div><div class="heading"><h3 id="emailotpauthn_header_submit">' . esc_html( $getextrnlvars["header_submit"] ) . '</h3><h3 style="display:none;" id="emailotpauthn_header_verify">' . esc_html( $getextrnlvars["header_verify"] ) . '</h3></div><div id="emailotpauthn-body"><div id="sendotp"><label><span id="email_message">' . esc_html( $getextrnlvars["logged_in_title"] ) . '</span><span class="req">*</span><br/><span class="emailerror req"></span></label><input type="' . esc_html( $getextrnlvars["logged_in_boxtype"] ) . '" name="email" id="email" value="' . esc_html( $getextrnlvars["logged_in_email"] ) . '" class="emailotpauthn-req-fields eotpafi" size="40" ' . esc_html( $getextrnlvars["logged_in_readonly"] ) . '><small>' . esc_html( $getextrnlvars["logged_in_message"] ) . '</small> <input type="submit" class="emailotpauthn_submit_btn generateOtp eotpafi" id="generateOtp" value="' . esc_html( $getextrnlvars["extrnltxt_003"] ) . '"><br/><div id="rememberemaildiv">'.(($getextrnlvars["extrnlsection"]>2)?'<div id="showrgstrtermsdiv"><div><input class="eotpafi" type="checkbox" name="showrgstrterms" id="showrgstrterms"></div><label id="terms_of_use">' . esc_html( $getextrnlvars["extrnltxt_060"] ) . ' <a href="' . esc_url($getextrnlvars["rgstrtermouurl"]) . '" target="_blank">' . esc_html( $getextrnlvars["extrnltxt_061"] ) . '</a>.</label></div>':'').'<div id="showrmbremaildiv"><div><input class="eotpafi" type="checkbox" id="rememberemail" class="rememberemail"></div><label id="remember_email">' . esc_html( $getextrnlvars["extrnltxt_062"] ) . '</label></div></div></div><div id="submitotpsec"><span id="back_buton" class="loginback" type="button">< ' . esc_html( $getextrnlvars["extrnltxt_063"] ) . '</span> <span class="email-otp"><label><span id="otp_message">' . esc_html( $getextrnlvars["extrnltxt_064"] ) . '</span><br><span id="sbmitedemail"></span><br/><span class="req"><span class="otperror"></span></span></label>' . ( $emailotpauthnextrnlhtml ) . '</span> <div class="emailotpauthn-submit-sec"><input type="submit" class="submitOtp eotpafi" id="submitOtp" value="' . esc_html( $getextrnlvars["extrnltxt_004"] ) . '" /><br/><span class="otpestatus req d-inline-block"></span></div></div></div></form></div></div>';
+	$emailotpauthnextrnlhtml = (($getextrnlvars["formtype"]=="inline")?((strcasecmp($getextrnlvars["extrnltxt_003"], "2fa") == 0)?'<div class="emailotpauthninlinebox" id="emailotpauthninlinebox2fa" style="display:none">':'<div class="emailotpauthninlinebox">'):'<div id="emailotpauthnlightbox"></div><div id="emailotpauthnBox" style="display:none">').'<div id="emailotpauthn_contact"><div class="emailotpauthnmsg"></div><form name="clfrom" id="emailotpauthn-form" class="emailotpauthn-section" action="" method="post" novalidate autocomplete="off" role="form" ><div id="emailotpauthn_formbg" data-imgdtls="None"></div><div style="display:none;"><input type="hidden" name="emailotpauthnsecurity" value="' . esc_html( wp_create_nonce("emailotpauthn_filed_once_val") ) . '"><input type="hidden" name="emailotpauthnsubmitid" id="emailotpauthnsubmitid" value=""><input type="hidden" name="emailotpauthnzplussecurity" value="">'.(($getextrnlvars["extrnlsection"]>2)?'<input type="hidden" name="emailotpauthn_action" id="emailotpauthn_action" value="' . esc_html( $getextrnlvars["dflt_action"] ) . '">':'').'</div><div class="heading"><h3 id="emailotpauthn_header_submit">' . esc_html( $getextrnlvars["header_submit"] ) . '</h3><h3 style="display:none;" id="emailotpauthn_header_verify">' . esc_html( $getextrnlvars["header_verify"] ) . '</h3></div><div id="emailotpauthn-body"><div id="sendotp"><label><span id="email_message">' . esc_html( $getextrnlvars["logged_in_title"] ) . '</span><span class="req">*</span><br/><span class="emailerror req"></span>&#8202;</label><input type="' . esc_html( $getextrnlvars["logged_in_boxtype"] ) . '" name="email" id="email" value="' . esc_html( $getextrnlvars["logged_in_email"] ) . '" class="emailotpauthn-req-fields eotpafi" size="40" ' . esc_html( $getextrnlvars["logged_in_readonly"] ) . '><small>' . esc_html( $getextrnlvars["logged_in_message"] ) . '</small> <input type="button" class="emailotpauthn_submit_btn generateOtp eotpafi" id="generateOtp" value="' . esc_html( $getextrnlvars["extrnltxt_003"] ) . '"><br/><div id="rememberemaildiv">'.(($getextrnlvars["extrnlsection"]>2)?'<div id="showrgstrtermsdiv"><div><input class="eotpafi" type="checkbox" name="showrgstrterms" id="showrgstrterms"></div><label id="terms_of_use">' . esc_html( $getextrnlvars["extrnltxt_060"] ) . ' <a href="' . esc_url($getextrnlvars["rgstrtermouurl"]) . '" target="_blank">' . esc_html( $getextrnlvars["extrnltxt_061"] ) . '</a>.</label></div>':'').'<div id="showrmbremaildiv"><div><input class="eotpafi" type="checkbox" id="rememberemail" class="rememberemail"></div><label id="remember_email">' . esc_html( $getextrnlvars["extrnltxt_062"] ) . '</label></div></div></div><div id="submitotpsec"><span id="back_buton" class="loginback" type="button">< ' . esc_html( $getextrnlvars["extrnltxt_063"] ) . '</span> <span class="email-otp"><label><span id="otp_message">' . esc_html( $getextrnlvars["extrnltxt_064"] ) . '</span><br><span id="sbmitedemail"></span><br/><span class="req"><span class="otperror"></span></span>&#8202;</label>' . ( $emailotpauthnextrnlhtml ) . '</span> <div class="emailotpauthn-submit-sec"><input type="button" class="submitOtp eotpafi" id="submitOtp" value="' . esc_html( $getextrnlvars["extrnltxt_004"] ) . '" /><br/><span class="otpestatus req d-inline-block"></span></div></div></div></form></div></div>';
 	
 	return $emailotpauthnextrnlhtml;
 }

@@ -1,3 +1,4 @@
+<?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 <!DOCTYPE html>
 <html <?php language_attributes(); ?>>
 <head>
@@ -43,7 +44,7 @@
 		<main id="main" class="site-main" role="main">
 
 			<?php
-			$otplogedpostid = get_fix_option("emailotpauthn_otplogedpostid",0);
+			$otplogedpostid = emailotpauthn_settingsdetails("emailotpauthn_otplogedpostid");
 			if($otplogedpostid > 0){
 				//$metavals = wp_delete_post($otplogedpostid,true);
 				$metavals = get_post_meta($otplogedpostid);
@@ -89,7 +90,6 @@
 
 </div><!-- #page -->
 
-<?php wp_footer(); ?>
 
 </body>
 </html>
