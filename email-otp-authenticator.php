@@ -5,7 +5,7 @@
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: Login, Register, 2FA OR Serve facilities to users WITHOUT Login, even WITHOUT Account with an OTP only. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
  * Tested up to: 6.8
- * Version: 6.3.2
+ * Version: 6.3.3
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -55,13 +55,29 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			$emailotpauthnzplussettingssecurity = "invalid";
 			if ( isset($_POST["emailotpauthnzplussettingssecurity"]) ) $emailotpauthnzplussettingssecurity = sanitize_text_field( $_POST["emailotpauthnzplussettingssecurity"] );
 			if ($emailotpauthnzplussettingssecurity != "") wp_die();
-			//file_put_contents("D:/logs.txt", wp_date("H:i:s d-M-Y").' -> Done Validate Settings.' . PHP_EOL, FILE_APPEND | LOCK_EX);
-			$allowedkeys = array("emailotpauthn_enable","emailotpauthn_extremedemo","emailotpauthn_useupgrdfiture","emailotpauthn_email_subject","emailotpauthn_email_body","emailotpauthn_blockedemails","emailotpauthn_allowedemails","emailotpauthn_blockedmailid","emailotpauthn_dfltextrnalcss","emailotpauthn_mdfdextrnalcss","emailotpauthn_formnoticentxt","emailotpauthn_settingsdetls","emailotpauthn_isaddonfilplcd","emailotpauthn_templatesdata","emailotpauthn_message");
-			foreach ($_POST as $emailotpauthn_key => $emailotpauthn_val) {
-				if (in_array($emailotpauthn_key, $allowedkeys)) {
-					if(strcasecmp($emailotpauthn_key,"emailotpauthn_settingsdetls")==0) $emailotpauthn_val = hex2bin($emailotpauthn_val);
-					$is_updated = update_option($emailotpauthn_key , $emailotpauthn_val);
-					//file_put_contents("D:\logs.txt", $emailotpauthn_key . " -> " . $emailotpauthn_val . PHP_EOL, FILE_APPEND | LOCK_EX);
+			if ( isset($_POST["emailotpauthn_enable"]) ) {
+				$this->emailotpauthn_postdata_update($_POST);
+			} else {
+				if ( isset($_POST["emailotpauthn_useupgrdfiture"]) ) {
+					$useupgrdfiture = sanitize_text_field( $_POST["emailotpauthn_useupgrdfiture"] );
+					if($useupgrdfiture){
+						set_transient("is_eotpa_data_eximported",2,120);
+						if ( isset($_POST["emailotpauthn_email_body"]) ) {
+							$eotpaimportset = sanitize_text_field( $_POST["emailotpauthn_email_body"] );
+							$eotpaimportset = hex2bin($eotpaimportset);
+							$eotpaimportset = emailotpauthn_decryptString($eotpaimportset);
+							if($eotpaimportset===false) {
+								set_transient("is_eotpa_data_eximported",3,120);
+								$eotpaimportset = "Tempered Data.";
+							} else {
+								set_transient("is_eotpa_data_eximported",4,120);
+								$eotpaimportsetarray = json_decode($eotpaimportset,true);
+								$this->emailotpauthn_postdata_update($eotpaimportsetarray);								
+							}
+						}
+					} else {
+						set_transient("is_eotpa_data_eximported",1,120);
+					}
 				}
 			}
 			if (isset($_POST['_wp_http_referer'])) {
@@ -71,6 +87,15 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			} else {
 				wp_redirect(sprintf("%s/lib/settings.php", dirname(__FILE__)));
 				exit();
+			}
+		}
+		public function emailotpauthn_postdata_update($asoctvarray) {
+			$allowedkeys = array("emailotpauthn_enable","emailotpauthn_extremedemo","emailotpauthn_useupgrdfiture","emailotpauthn_email_subject","emailotpauthn_email_body","emailotpauthn_blockedemails","emailotpauthn_allowedemails","emailotpauthn_blockedmailid","emailotpauthn_dfltextrnalcss","emailotpauthn_mdfdextrnalcss","emailotpauthn_formnoticentxt","emailotpauthn_settingsdetls","emailotpauthn_isaddonfilplcd","emailotpauthn_templatesdata","emailotpauthn_message");
+			foreach ($asoctvarray as $emailotpauthn_key => $emailotpauthn_val) {
+				if (in_array($emailotpauthn_key, $allowedkeys)) {
+					if(strcasecmp($emailotpauthn_key,"emailotpauthn_settingsdetls")==0 && !emailotpauthn_isascii($emailotpauthn_val )) $emailotpauthn_val = hex2bin($emailotpauthn_val);
+					$is_updated = update_option($emailotpauthn_key , $emailotpauthn_val);
+				}
 			}
 		}
 		/**
@@ -203,7 +228,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			* and triggered when the user clicks the Generate button to download and install the addon file.
 			*/
 			$lkeycopy = "";
-			if ( function_exists('License_Allowed') ) $lkeycopy = License_Allowed();
+			if ( function_exists('emailotpauthn_license_allowed') ) $lkeycopy = emailotpauthn_license_allowed();
 			if(strcasecmp($lkeycopy, "Extreme") == 0) {
 				return "No addon needed for the Extreme version.";
 			} else {
@@ -465,6 +490,27 @@ if( !class_exists( 'emailotpauthn' ) ) {
     } // END class wp_optimize_site
 } // END if(!class_exists('emailotpauthn'))
 
+function emailotpauthn_encryptString($eotpa_plaintext){
+	$eotpa_key="7YW2j4ybL1I2oG9WKpAFr3vJkYg4t6rK";
+	//$eotpa_key = substr("emailotpauthn_" . EMAILOTPAUTHN_PLUGIN_VERSION . "_" . $eotpa_key,0,7);
+	$eotpa_iv=random_bytes(12);
+	$eotpa_cipher="aes-256-gcm";
+	$eotpa_tag='';
+	$eotpa_ciphertext=openssl_encrypt($eotpa_plaintext,$eotpa_cipher,$eotpa_key,OPENSSL_RAW_DATA,$eotpa_iv,$eotpa_tag,'',16);
+	return base64_encode($eotpa_iv.$eotpa_tag.$eotpa_ciphertext);
+}
+function emailotpauthn_decryptString($eotpa_encrypted){
+	$eotpa_key="7YW2j4ybL1I2oG9WKpAFr3vJkYg4t6rK";
+	$eotpa_data=base64_decode($eotpa_encrypted);
+	if($eotpa_data===false||strlen($eotpa_data)<28)return false;
+	$eotpa_iv=substr($eotpa_data,0,12);
+	$eotpa_tag=substr($eotpa_data,12,16);
+	$eotpa_ciphertext=substr($eotpa_data,28);
+	$eotpa_cipher="aes-256-gcm";
+	$eotpa_plaintext=openssl_decrypt($eotpa_ciphertext,$eotpa_cipher,$eotpa_key,OPENSSL_RAW_DATA,$eotpa_iv,$eotpa_tag);
+	return $eotpa_plaintext===false?false:$eotpa_plaintext;
+}
+
 //The function "emailotpauthn_extremedemo_setup" is used to activate the addon+prime service and can be removed in the "EXTREME" licensed copy.
 function emailotpauthn_extremedemo_setup($getclassfile){
 	$setclassfile = $getclassfile;
@@ -527,7 +573,7 @@ function emailotpauthn_extremedemo_setup($getclassfile){
 if(class_exists('emailotpauthn'))
 {
 	$classfile = emailotpauthn_extremedemo_setup($classfile); //This line enables addon+prime service and deleted in extreme license copies. del_in_extreme
-	
+
     // instantiate the plugin class
     $emailotpauthntemplate = new emailotpauthn();
 }

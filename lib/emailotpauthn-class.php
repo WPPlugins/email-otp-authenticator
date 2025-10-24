@@ -108,7 +108,7 @@ if (!class_exists("emailotpauthnFront")) {
 				"extrnltxt_057"=>$extrnlcvrbl[57],
 				"extrnltxt_058"=>$extrnlcvrbl[58],
 				"extrnltxt_059"=>$extrnlcvrbl[59],
-				"extrnlsection"=>License_Allowed(true)
+				"extrnlsection"=>emailotpauthn_license_allowed(true)
 				);
             $emailotpauthnscript = $emailotpauthnjshint . $emailotpauthnscript . emailotpauthn_popup_extrnl_jvascript($setextrnlvars);
 
@@ -225,7 +225,7 @@ if (!class_exists("emailotpauthnFront")) {
 				"popupboxmargin"=>$popupboxmargin,
 				"frmnoticclr"=>$frmnoticclr,
 				"frmnoticsiz"=>$frmnoticsiz,
-				"extrnlsection"=>License_Allowed(true)
+				"extrnlsection"=>emailotpauthn_license_allowed(true)
 				);
 			$emailotpauthncss = emailotpauthn_popup_extrnl_css($setextrnlvars);
 
@@ -285,7 +285,7 @@ if (!class_exists("emailotpauthnFront")) {
 				"extrnltxt_062"=>$extrnlcvrbl[62],
 				"extrnltxt_063"=>$extrnlcvrbl[63],
 				"extrnltxt_064"=>$extrnlcvrbl[64],
-				"extrnlsection"=>License_Allowed(true)
+				"extrnlsection"=>emailotpauthn_license_allowed(true)
 			);
 
 			$emailotpauthhtml = emailotpauthn_popup_extrnl_html($setextrnlvars);
@@ -616,7 +616,7 @@ function emailotpauthn_settingsdetails($getthisval="",$setthisval=""){
 		"emailotpauthn_bodybgcolor"=>"#DDAA88",
 		"emailotpauthn_poppbgcolor"=>"#00000080",
 		"emailotpauthn_frmbrdrcolr"=>"#ffffff",
-		"emailotpauthn_frmnoticclr"=>"#ff0000",
+		"emailotpauthn_frmnoticclr"=>"#bb0000",
 		"emailotpauthn_poppboximeg"=>"",
 		"emailotpauthn_backdrpimeg"=>"",
 		"emailotpauthn_redirect_url"=>"",
@@ -815,7 +815,7 @@ function emailotpauthn_isascii(string $eotpastr) {
     }
     return (!ctype_xdigit($eotpastr));
 }
-function License_Allowed($getnum=false){
+function emailotpauthn_license_allowed($getnum=false){
 	//"Lite";"Pro";"Prime";"Extreme";
 	if($getnum)	return 1; else return "Lite";
 }
