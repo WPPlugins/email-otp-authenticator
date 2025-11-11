@@ -862,7 +862,7 @@ details > p {
 						const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
 						if (eotpaimportfile.size > MIN_FILE_SIZE_BYTES && eotpaimportfile.size < MAX_FILE_SIZE_BYTES) {
 							const eotpaimportext = await eotpaimportfile.text();
-							eotpaimportinput.value = convert_bin2hex(eotpaimportext);
+							eotpaimportinput.value = convert_utf82hex(eotpaimportext);
 						}
 					}
 				}
@@ -1489,16 +1489,26 @@ details > p {
 					var checkkeyvals = eotpasetarrayidvals(eotpasettingsids);
 					checkkeyvals = protectpreservedsettings(false,checkkeyvals);
 
-					settingsdetls.value = convert_bin2hex(php_serialize(checkkeyvals));
+					settingsdetls.value = convert_utf82hex(JSON.stringify(checkkeyvals));
 				}
-				function convert_bin2hex(inputString) {
-				  let hexString = '';
-				  for (let i = 0; i < inputString.length; i++) {
-					const charCode = inputString.charCodeAt(i);
-					const hex = charCode.toString(16);
-					hexString += hex.length < 2 ? '0' + hex : hex;
-				  }
-				  return hexString;
+				function convert_utf82hex(inputString) {
+					// Use TextEncoder when available (for modern browsers)
+					if (typeof TextEncoder !== 'undefined') {
+						const Strencoder = new TextEncoder(); // defaults to UTF-8
+						const bytesString = Strencoder.encode(inputString);
+						var hexString = '';
+						for (var i = 0; i < bytesString.length; i++) {
+							hexString += bytesString[i].toString(16).padStart(2, '0');
+						}
+						return hexString;
+					}
+					// Fallback when TextEncoder unavailable (for old browsers)
+					const utf8String = unescape(encodeURIComponent(inputString));
+					var hexString = '';
+					for (var i = 0; i < utf8String.length; i++) {
+						hexString += utf8String.charCodeAt(i).toString(16).padStart(2, '0');
+					}
+					return hexString;
 				}
 				function modifynoticentext(){
 					var maintbl = document.getElementById('emailotpauthn_enable').checked;
@@ -1511,7 +1521,7 @@ details > p {
 								notesmsgtexts = notesmsgtexts + notesmsgtable.rows[i].cells[3].textContent.replace("#-ntbreak-#", "");
 								if(i < (notesmsgtable.rows.length-1)) notesmsgtexts = notesmsgtexts + "#-ntbreak-#";
 							}
-							document.getElementById('emailotpauthn_formnoticentxt').value = convert_bin2hex(notesmsgtexts);
+							document.getElementById('emailotpauthn_formnoticentxt').value = convert_utf82hex(notesmsgtexts);
 							nmbuttondiv.innerText = "Save The Changes";
 							nmbuttondiv.style.background = "#00ffff";
 						} else if(nmbuttondiv.innerText.toUpperCase() == "Save The Changes".toUpperCase()){
@@ -1529,7 +1539,6 @@ details > p {
 					}
 					
 				}
-				function php_serialize(e){var i="";if("object"==typeof e){if(e instanceof Array){for(var r in i="a:",tmpstring="",count=0,e)tmpstring+=php_serialize(r),tmpstring+=php_serialize(e[r]),count++;i+=count+":{",i+=tmpstring,i+="}"}else if(e instanceof Object){for(var r in"[object Object]"==(classname=e.toString())&&(classname="StdClass"),i="a:",tmpstring="",count=0,e)tmpstring+=php_serialize(r),tmpstring+=php_serialize(e[r]),count++;i+=count+":{"+tmpstring+"}"}}else switch((Number(e)+0).toString()==e.toString()&&(e=Number(e)),typeof e){case"number":e-Math.floor(e)!=0?i+="d:"+e+";":i+="i:"+e+";";break;case"string":i+="s:"+e.length+':"'+e+'";';break;case"boolean":e?i+="b:1;":i+="b:0;"}return i}
 				
 				function eotpa_select_wpmedia(eotpa_media_input_no){
 					var eotpa_media_input_id = "";
@@ -1556,7 +1565,7 @@ details > p {
 					return true;
 				}
 				function place_hex_val(elemnt){
-					document.getElementById("id_" + elemnt.id).value = convert_bin2hex(elemnt.value);
+					document.getElementById("id_" + elemnt.id).value = convert_utf82hex(elemnt.value);
 				}
 				function emailotpauthn_downloadexporteddata() {
 					const is_eotpa_data_eximported = "<?php echo esc_html($is_eotpa_data_eximported); ?>";
@@ -1626,10 +1635,10 @@ details > p {
 									<td colspan="2" style="padding: 20px 0px 0px 5px;"><h3 style="margin:0px;"><?php esc_html_e("Automate","email-otp-authenticator"); ?></h3></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label for="emailotpauthn_firelimit"><?php esc_html_e("Send Max","email-otp-authenticator"); ?> </label>&#9;<input type="number" value="<?php echo esc_js( $firelimit ); ?>" name="emailotpauthn_firelimit" id="emailotpauthn_firelimit" min="0" max="99"/> <?php esc_html_e("Times","email-otp-authenticator"); ?><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></pre></th><td width="60%"><?php esc_html_e("Maximum number of attempts to send email with OTP within the period described in minutes below. Put 0 for unlimited, max 99 times.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label for="emailotpauthn_firelimit"><?php esc_html_e("Send Max","email-otp-authenticator"); ?> </label>&#9;<input type="number" value="<?php echo esc_js( $firelimit ); ?>" name="emailotpauthn_firelimit" id="emailotpauthn_firelimit" min="0" max="99"/> <?php esc_html_e("OTPs","email-otp-authenticator"); ?><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></pre></th><td width="60%"><?php esc_html_e("Enter the maximum number of OTP emails that can be received by a user during the time period defined below. Put 0 for unlimited, max 99 OTPs.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label for="emailotpauthn_duralimit"><?php esc_html_e("Within","email-otp-authenticator"); ?> </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $duralimit ); ?>" name="emailotpauthn_duralimit" id="emailotpauthn_duralimit" min="0" max="1440"/> <?php esc_html_e("Minutes","email-otp-authenticator"); ?><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></pre></th><td width="60%"><?php esc_html_e("The amount of time, in minutes. After this time the above OTP sending limit will be reset at 0 to restart the counting. Put 0 for lifetime, max 1440 minutes.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label for="emailotpauthn_duralimit"><?php esc_html_e("Within","email-otp-authenticator"); ?> </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $duralimit ); ?>" name="emailotpauthn_duralimit" id="emailotpauthn_duralimit" min="0" max="1440"/> <?php esc_html_e("Minutes","email-otp-authenticator"); ?><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></pre></th><td width="60%"><?php esc_html_e("Set the duration in minutes for which the OTP email limit above is valid. After this period, the count is reset to 0 and starts over. Put 0 for LIFETIME, max 1440 minutes.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<th width="40%" style="padding-left:20px;"><pre style="margin:0px;font-family:inherit;"><label for="emailotpauthn_validfor"><?php esc_html_e("Valid for","email-otp-authenticator"); ?> </label>&#9;&#9;<input type="number" value="<?php echo esc_js( $validfor ); ?>" name="emailotpauthn_validfor" id="emailotpauthn_validfor" min="0" max="1440"/> <?php esc_html_e("Minutes","email-otp-authenticator"); ?><?php if(! $isProCopy) echo '<sup style="color:red;"> Pro</sup>'; ?></pre></th><td width="60%"><?php esc_html_e("The amount of time, in minutes. After this period, the OTP will be expired. Put 0 for lifetime, max 1440 minutes.","email-otp-authenticator"); ?></td>
@@ -1647,7 +1656,7 @@ details > p {
 									<th width="40%" style="padding: 15px 0px 15px 20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_redirectfor2fa" id="emailotpauthn_redirectfor2fa" <?php checked(( ! $isPrimeCopy ) ? 0 : $eotpasettings["emailotpauthn_redirectfor2fa"],1); ?> /> <label for="emailotpauthn_redirectfor2fa"><?php esc_html_e("Two-factor authentication (2FA)","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to verify with OTP after password authentication for Login and Registration.","email-otp-authenticator"); ?><br><b><?php esc_html_e("Beware :","email-otp-authenticator"); ?></b> <?php esc_html_e("Direct login will be allowed if this 2FA or the plugin is deactivated or removed.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
-									<th width="40%" style="padding: 15px 0px 15px 20px;"><label for="emailotpauthn_redirect2faurl"><?php esc_html_e("Redirect URL","email-otp-authenticator"); ?> <small><?php esc_html_e("After Login or Registration for 2FA","email-otp-authenticator"); ?></small></label><br/><input type="text" value="<?php echo (empty($redirect2faurl) ? "" : esc_url( $redirect2faurl )); ?>" name="emailotpauthn_redirect2faurl" id="emailotpauthn_redirect2faurl"  size="40"/></th><td width="60%"><?php esc_html_e("Define URL to redirect users for 2FA OTP verification after successful loging or registration.","email-otp-authenticator"); ?><br><?php esc_html_e("Enter 'http://SelfHost' here to redirect to the same page after the password validation.","email-otp-authenticator"); ?><br><b><?php esc_html_e("Insert the 2FA ShortCode","email-otp-authenticator"); ?></b> <?php esc_html_e("as described in INTEGRATION page to apply these settings.","email-otp-authenticator"); ?></td>
+									<th width="40%" style="padding: 15px 0px 15px 20px;"><label for="emailotpauthn_redirect2faurl"><?php esc_html_e("Redirect URL","email-otp-authenticator"); ?> <small><?php esc_html_e("After Login or Registration for 2FA","email-otp-authenticator"); ?></small></label><br/><input type="text" value="<?php echo (empty($redirect2faurl) ? "" : esc_url( $redirect2faurl )); ?>" name="emailotpauthn_redirect2faurl" id="emailotpauthn_redirect2faurl"  size="40"/></th><td width="60%"><?php esc_html_e("Enter the page URL where the 2FA ShortCode is placed.","email-otp-authenticator"); ?><br><?php esc_html_e("Use 'http://SelfHost' to redirect to the same page after password validation.","email-otp-authenticator"); ?><br><b><?php esc_html_e("Insert the 2FA ShortCode","email-otp-authenticator"); ?></b> <?php esc_html_e("as described in INTEGRATION page to apply these settings.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top">
 									<th width="40%" style="padding: 15px 0px 15px 20px;"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_the2fatoadmins" id="emailotpauthn_the2fatoadmins" <?php checked(( ! $isPrimeCopy ) ? 0 : $eotpasettings["emailotpauthn_the2fatoadmins"],1); ?> /> <label for="emailotpauthn_the2fatoadmins"><?php esc_html_e("Apply the 2FA to admins","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to apply the 2FA OTP verification service to the WordPress adminstrators as well.","email-otp-authenticator"); ?><br><b><?php esc_html_e("Beware :","email-otp-authenticator"); ?></b> <?php esc_html_e("By enabling this, website admins may be blocked outside the WordPress dashboard.","email-otp-authenticator"); ?></td>
@@ -2078,7 +2087,7 @@ details > p {
 								<strong>&#8667;&nbsp;<?php esc_html_e("These 2 attributes are available for effects","email-otp-authenticator"); ?>:</strong>
 								<ol>
 								<li><strong>title</strong> : <?php esc_html_e("Use it to define the email pop-up link text (without html tags). Max: 250 Letters. Default : 'Authenticate with OTP'","email-otp-authenticator"); ?></li>
-								<li><strong>type</strong> : <?php esc_html_e("Use it to define form appearance. Values : 'inline', 'popup' or 'autopopup'. Default : 'popup'.","email-otp-authenticator"); ?></li>
+								<li><strong>type</strong> : <?php esc_html_e("Use it to define form appearance. Values : 'inline', 'popup' or 'autopopup'. Default : 'autopopup' for 2FA, 'popup' otherwise.","email-otp-authenticator"); ?></li>
 								</ol><br>
 								<strong>&#8667;&nbsp;<?php esc_html_e("These 6 data-attributes are available to customize the form","email-otp-authenticator"); ?>:</strong> ( <?php esc_html_e("use 'data-' prefix in HTMLcode & Menus","email-otp-authenticator"); ?> )
 								<ol>

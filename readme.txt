@@ -3,7 +3,7 @@ Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan
 Tags: Email OTP, Login Registration, 2FA, Passwordless Operation
 Tested up to: 6.8
-Stable tag: 6.3.3
+Stable tag: 6.3.4
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -214,6 +214,14 @@ Installing the plugin:
 3.  Then Email OTP Router will be available in dashboard menu.
 
 == Changelog ==
+
+= 6.3.4 =
+* Released on: 11-Nov-2025
+* Fixed: Several Unicode-related bugs in settings and class files.
+* Rectified: Line background color for better appearance in support code.
+* Modified: Template title HTML code to resolve conflict with admin notice.
+* Improved: Some setting descriptions for better clarity and understanding.
+* Improved: 2FA box type set to auto-popup for a faster and smoother process.
 
 = 6.3.3 =
 * Released on: 20-Oct-2025

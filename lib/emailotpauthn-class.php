@@ -649,10 +649,11 @@ function emailotpauthn_settingsdetails($getthisval="",$setthisval=""){
 			$predsettingspending = false;
 			if($setingsmigrator) goto savedsettingscheck;
 		}
-		$newsettingsvals = serialize($defaultsettings);
-		update_option("emailotpauthn_settingsdetls", $newsettingsvals);
+		$newsettingsvals = json_encode($defaultsettings);
+		if(!empty($newsettingsvals)) update_option("emailotpauthn_settingsdetls", $newsettingsvals);
 	} else {
-		$savedsettings = unserialize($settingsdetls);
+		$savedsettings = json_decode($settingsdetls,true);
+		if (json_last_error() !== 0) $savedsettings = unserialize($settingsdetls); // This line is supporting the version 6.2.3 to 6.3.3 settings. UMOVS2NVS
 		//The below IF section code is UMOVS2NVS
 		if(!isset($savedsettings["emailotpauthn_emailsettings"])){
 			if(isset($savedsettings["setupwizardstep"])){
@@ -681,8 +682,8 @@ function emailotpauthn_settingsdetails($getthisval="",$setthisval=""){
 					$savedsettings[$setthisvals[0]] = $setthisvals[1];
 				}
 			}
-			$newsettingsvals = serialize($savedsettings);
-			update_option("emailotpauthn_settingsdetls", $newsettingsvals);
+			$newsettingsvals = json_encode($savedsettings);
+			if(!empty($newsettingsvals)) update_option("emailotpauthn_settingsdetls", $newsettingsvals);
 		}
 	}
 	if(empty($getthisval)){
@@ -783,8 +784,8 @@ function emailotpauthn_setingsmigrator($migrator_defaultsettings){
 		$migrator_defaultsettings["emailotpauthn_sendfromcmail"] = get_fix_option("emailotpauthn_sendfromcmail",$migrator_defaultsettings["emailotpauthn_sendfromcmail"]);
 		$migrator_defaultsettings["emailotpauthn_popuphorzalign"] = get_fix_option("emailotpauthn_popuphorzalign",$migrator_defaultsettings["emailotpauthn_popuphorzalign"]);
 		
-		$migrator_newsettingsvals = serialize($migrator_defaultsettings);
-		update_option("emailotpauthn_settingsdetls", $migrator_newsettingsvals);
+		$migrator_newsettingsvals = json_encode($migrator_defaultsettings);
+		if(!empty($migrator_newsettingsvals)) update_option("emailotpauthn_settingsdetls", $migrator_newsettingsvals);
 		
 		update_option("emailotpauthn_isaddonfilplcd","");
 		$migrator_email_subject = get_fix_option("emailotpauthn_email_subject","");

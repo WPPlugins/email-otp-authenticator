@@ -178,7 +178,7 @@ h1 {
 <!-- MAIN (Center website) -->
 <div id="eotpatmplmain" class="eotpatmplmain">
 
-<div style="display:block;margin-top:30px;"><h1 style="display:inline;float:left;">TEMPLATES</h1><h1 style="display:inline;float:right;">Email OTP Authenticator</h1></div>
+<div style="display:block;margin-top:30px;"><h1></h1><h1 style="display:inline;float:left;">TEMPLATES</h1><h1 style="display:inline;float:right;">Email OTP Authenticator</h1></div>
 <br><br><hr><br>
 
 
