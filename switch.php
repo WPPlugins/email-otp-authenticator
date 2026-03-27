@@ -4,6 +4,107 @@ global $wp_filter;
 if (isset($wp_filter['admin_notices'])) {
 	unset($wp_filter['admin_notices']);
 }
+function emailotpauthn_reset_v634_settings(){
+	
+	emailotpauthn_turn_version_settings('enterprisedemo',false,0);
+	emailotpauthn_turn_version_settings('isdemofilplcd',false,"");
+	emailotpauthn_turn_version_settings('useupgrdfiture',false,0);
+	emailotpauthn_turn_version_settings('settingsdetls',false,"");
+
+	$emptysetting = "not_initiated";
+	$savednoticentxts = get_option('emailotpauthn_formnoticentxt',$emptysetting);
+	$savednoticentxts = isset($savednoticentxts) ? (empty(trim($savednoticentxts)) ? $emptysetting : $savednoticentxts) : $emptysetting;
+	if(strcasecmp($savednoticentxts,$emptysetting)!=0){
+		$formnoticentxt = "#-ntbreak-#" . hex2bin($savednoticentxts);
+		$savednoticentxts = explode("#-ntbreak-#",$formnoticentxt);
+		// The if section below is developed specially to convert this array from version 6.3.5 to version 6.3.4 only.
+		if(count($savednoticentxts) > 66){
+			$savednoticentxts[] = "Error: Invalid username, email address or incorrect password.";
+			unset($savednoticentxts[64]);
+			unset($savednoticentxts[65]);
+		}
+		$formnoticentxt = trim(implode("#-ntbreak-#",$savednoticentxts),"#-ntbreak-#");
+		update_option("emailotpauthn_formnoticentxt", bin2hex($formnoticentxt));
+	}
+
+	emailotpauthn_recall_settings();
+
+}
+
+function emailotpauthn_reset_v635_settings(){
+	
+	emailotpauthn_turn_version_settings('enterprisedemo',true,0);
+	emailotpauthn_turn_version_settings('isdemofilplcd',true,"");
+	emailotpauthn_turn_version_settings('useupgrdfiture',true,0);
+	emailotpauthn_turn_version_settings('settingsdetls',true,"");
+	
+	emailotpauthn_recall_settings();
+
+}
+
+function emailotpauthn_turn_version_settings($settingName,$isTurnToNew,$setigType){
+	$preverval = "634";
+	$postverval = "635";
+	if($isTurnToNew){
+		$preverval = "635";
+		$postverval = "634";
+	}
+	$current_seting = get_option( 'emailotpauthn_'.$settingName );
+	$preseting_vals = get_option( 'emailotpauthn_'.$preverval.$settingName );
+	if ( $current_seting === false ) $current_seting = $setigType;
+	if ( $preseting_vals === false ) $preseting_vals = $setigType;
+	if(strcasecmp($settingName,"settingsdetls")==0){
+		$emptysetting = "not_initiated";
+		$defaultNewSettings = array(
+			"swichtolgoutbtn"=>0,
+			"emailotpauthn_enbladvncadmin"=>0,
+			"emailotpauthn_2fa_time_out"=>0,
+			"emailotpauthn_2fa_on_login"=>0,
+			"emailotpauthn_2fa_on_regtr"=>0,
+			"emailotpauthn_2fa_sessions"=>0,
+			"emailotpauthn_2fa_on_oldsn"=>0,
+			"emailotpauthn_2fa_on_newsn"=>0,
+			"emailotpauthn_rdrct2faurlout"=>"",
+		);
+		$settingsdetls = isset($current_seting) ? (empty(trim($current_seting)) ? $emptysetting : $current_seting) : $emptysetting;
+		if(strcasecmp($settingsdetls,$emptysetting)!=0){
+			$savedsettings = json_decode($settingsdetls,true);
+			if(empty($preseting_vals)){
+				if($isTurnToNew){
+					$defaultsettings = array_merge($defaultNewSettings, $savedsettings);
+				} else {
+					$defaultsettings = array_diff_key($savedsettings, $defaultNewSettings);
+				}
+			} else {
+				if($isTurnToNew){
+					$preseting_vals = json_decode($preseting_vals,true);
+					$defaultsettings = array_merge($preseting_vals, $savedsettings);
+				} else {
+					$defaultsettings = array_diff_key($savedsettings, $defaultNewSettings);
+				}
+			}
+			$newsettingsvals = json_encode($defaultsettings);
+			if(empty($newsettingsvals)) {
+				$preseting_vals = $setigType;
+			} else {
+				$preseting_vals = $newsettingsvals;
+			}
+		}
+	}
+	update_option( 'emailotpauthn_'.$postverval.$settingName, $current_seting );
+	update_option( 'emailotpauthn_'.$settingName, $preseting_vals );
+}
+
+function emailotpauthn_recall_settings(){
+
+	global $extrnlcvrbl, $eotpasettings, $inline_used, $extrnlvrbl, $formtexts;
+	$extrnlcvrbl = null;
+	$eotpasettings = null;
+	$inline_used = null;
+	$extrnlvrbl = null;
+	$formtexts = null;
+
+}
 ?>
 <div class="wrap" style="text-align:center;">
 	<br/><br/>
@@ -45,21 +146,31 @@ if (isset($wp_filter['admin_notices'])) {
 							$respns = rename(sprintf("%s/lib_" . $nextplugin . "/", $dir_file),sprintf("%s/lib/", $dir_file));
 						if($respns) { $respstr .= 'B'; $respns = false; }
 						
+						// Exchange email-otp-authenticator.pot file
+						if(file_exists(sprintf("%s/languages/email-otp-authenticator.pot", $dir_file)) && !file_exists(sprintf("%s/languages/email-otp-authenticator.pot_" . $currentplugin . "", $dir_file)))
+							$respns = rename(sprintf("%s/languages/email-otp-authenticator.pot", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot_" . $currentplugin . "", $dir_file));
+						if($respns) { $respstr .= 'C'; $respns = false; }
+						if(file_exists(sprintf("%s/languages/email-otp-authenticator.pot_" . $nextplugin . "", $dir_file)))
+							$respns = rename(sprintf("%s/languages/email-otp-authenticator.pot_" . $nextplugin . "", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot", $dir_file));
+						if($respns) { $respstr .= 'D'; $respns = false; }
+						
 						// Exchange readme.txt file
 						if(file_exists(sprintf("%s/readme.txt", $dir_file)) && !file_exists(sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file)))
 							$respns = rename(sprintf("%s/readme.txt", $dir_file),sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file));
-						if($respns) { $respstr .= 'C'; $respns = false; }
+						if($respns) { $respstr .= 'E'; $respns = false; }
 						if(file_exists(sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file)))
 							$respns = rename(sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file),sprintf("%s/readme.txt", $dir_file));
-						if($respns) { $respstr .= 'D'; $respns = false; }
+						if($respns) { $respstr .= 'F'; $respns = false; }
 						
 						// Exchange email-otp-authenticator.php file
 						if(file_exists(sprintf("%s/email-otp-authenticator.php", $dir_file)) && !file_exists(sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file)))
 							$respns = rename(sprintf("%s/email-otp-authenticator.php", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file));
-						if($respns) { $respstr .= 'E'; $respns = false; }
+						if($respns) { $respstr .= 'G'; $respns = false; }
 						if(file_exists(sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file)))
 							$respns = rename(sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file),sprintf("%s/email-otp-authenticator.php", $dir_file));
-						if($respns) { $respstr .= 'F'; $respns = false; }
+						if($respns) { $respstr .= 'H'; $respns = false; }
+						
+						if($nextplugin == 'old') emailotpauthn_reset_v634_settings(); else emailotpauthn_reset_v635_settings();
 						
 						$url = 'https://eotpa.cs7.in/switchrecords/index.php';
 						$data = ['plugin' => EMAILOTPAUTHN_PLUGIN_NAME, 'version' => EMAILOTPAUTHN_PLUGIN_VERSION, 'adminemail' => $logged_in_email, 'activated' => $nextplugin, 'progress' => $respstr, 'message' => $msgtoswitch];

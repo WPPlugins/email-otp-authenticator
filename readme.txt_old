@@ -1,144 +1,209 @@
-=== Email OTP Authenticator - Login, Register or serve without Login or without Account ===
+=== Email OTP Authenticator – for Login, Registration or 2FA, RWL, RWA Services ===
+Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan
-Tags: Email OTP, OTP Login, Login Registration, Verify Users, Serve Visitors
-Tested up to: 6.7
-Stable tag: 5.3.5
+Tags: Email OTP, Login Registration, 2FA, Passwordless Operation
+Tested up to: 6.8
+Stable tag: 6.3.4
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Use OTP to Login, Register OR provide all facilities to your users WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
+Use an OTP to Login, Register, 2FA OR allow interim premium access WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
 
 == Description ==
 
-Use this plugin to send Email with an OTP to Login or Register. You can also Verify users without Login or Serve prime facilities to visitors without account on your website. This is very FAST, FRIENDLY, SMART, SMOOTH and SECURED.
+**Services :-**
 
-Perfect for WooComerce, E-commerce and other types of websites with proper help, tutorials and support. Capable to serve user management features alone and also Compatible with many user management plugins.
+* **SIGNIN :** Login with an OTP.
+* **SIGNUP :** Register with an OTP.
+* **2FA :** Two Factor Authentication.
+* **RWL :** Ratify (users) Without Login.
+* **RWA :** Ratify (guests) Without Account.
+.
 
-The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
+**Seamless OTP Login, Registration & Session**
+Enhance your website’s user experience with this powerful and easy-to-use plugin. Let users **login or register** using a secure **One-Time Password (OTP)** sent directly to their **email**—no password required!
+
+You can also enable **Two-Factor Authentication (2FA)** for an extra layer of security during login or registration.
+
+
+**KEY HIGHLIGHTS**
+
+* **OTP via Email** – Send quick, secure, and your own server-based emails.
+
+* **Quick Signin & Signup** – Instant, easy, and password-free; Login & signup with OTP.
+
+* **Two-Factor Authentication (2FA)** – Add advanced protection to Login or Registration.
+
+* **Guest Access (RWA)** – Allow visitors temporary or premium access without registration.
+
+* **Verified Access (RWL)** – Allow registered users temporary or premium access without login.
+
+* **Zero External Dependency** – Works independently, no Google/Facebook/B2B API required.
+
+
+**Why Choose This Plugin ?**
+
+* **FAST** – Lightning-quick OTP delivery and smooth user experience
+
+* **FRIENDLY** – Simple and intuitive for both users and admins
+
+* **SMART** – Intelligent access handling and user behavior adaptation
+
+* **SMOOTH** – Clean UI integration for a frictionless flow
+
+* **SECURED** – Robust protection using email verification and secure tokens
+
+
+This plugin is ideal for **membership sites, e-commerce platforms, SaaS applications,** and **content-based websites** looking to offer seamless, secure, and flexible user access.
+.
 
 **F E A T U R E S :**
 
 **Features For Registered Users :**
-* Login with OTP.
-* Verify email to grant anything. (even without Login)
-* Verify and redirect users. (even without Login)
-* Lock your URLs/Pages for verified users. (even without Login)
-* Re-verify the Logged-in users to grant anything.
-* Auto Log-out after wrong OTP attempts.
 
-**Features For Visitors :**
-* Serve facilities without account.
-* Register with an email and OTP only.
-* Verify email to grant anything. (even without registration)
-* Verify and redirect visitors. (even without registration)
-* Lock your URLs/Pages for verified visitors. (even without registration)
+* Login with OTP.
+* Verify email to grant actions even without Login. (RWL)
+* Lock specific pages or URLs for verified users. (RWL)
+* Re-verify logged-in users for sensitive actions.
+* Auto Log-out after limited wrong OTP attempts.
+.
+
+**Features For Visitors (Guests):**
+
+* Serve facilities even without account.
+* Quick registration with an email and OTP only.
+* Lock specific pages or URLs for verified visitors. (RWA)
+* Verify email to grant actions even without registration. (RWA)
+.
 
 **Features For All :**
+
+* Set 2FA Lock for all.
 * Set the OTP expiry time.
 * Set the OTP sending Limit.
-* Set wrong attempts Limit.
+* Set max wrong attempts Limit.
 * Block unwanted email addresses.
 * Block unwanted email providers.
 * Allow specific email providers.
+.
 
 **Operational Features :**
-* Manage popup template.
-* Manage complete form css.
+
+* Manage complete form CSS.
 * Customize email to send OTP.
 * Supportcode to change the language.
 * Generate OTP attempts log for review.
-* Create Menus, Links or Buttons for popup.
-* Operate through Menu editor, Shortcode or HTMLcode.
-* Customize with our external functions and support code.
-* Zero dependency on other APIs as Google/Facebook etc.
+* Customize popup and inline form layout.
+* Create Menus, Links or auto-popup the form.
+* Manage complete form template without CSS.
+* Use or customize from 27 ready-made templates.
+* Use multiple inline or popup forms on a single page.
+* Integrate external functions and custom support code.
+* Operate through Menu editor, Shortcode or HTML code.
+* Zero dependency on other APIs as Google/Facebook/B2B etc.
 * Provide EASY and SECURE Login/Register/Verification features.
+.
 
 **Additional Features :**
-* Provide subscriber/member's facilities to your visitors even without an account on your website.
-* Provide subscriber/member's facilities to your registered users even without login into your website.
-* Lock account anywhere with our OTP verification feature without session expiration or auto logout.
-* Protect sensitive/important records even for your Logged-in users with re-verification feature.
-* Provide two layers of security to your users with additional protection, verification and/or approval.
+
+* Add multiple layers of security and access control.
+* Re-verify logged-in users before sensitive actions.
+* Provide subscriber/member access without login or registration.
+* Lock user accounts to re-verify OTP without logout or session loss.
+
+.
 
 **Compatible With :**
+
+* Youzify
+* Profilegrid
+* Forminator
+* ARMember
+* ProfilePress
+* Buddypress
+* Profile Builder
+* MemberPress
+* User Meta Lite
 * WooCommerce
 * Ultimate Member
-* Paid Memberships Pro
-* MemberPress
-* WP User Manager
-* Buddypress
-* ARMember
-* Youzify
-* Forminator
-* Login/Signup Popup
-* N-Media WP Member Registration
-* Paid Member Subscriptions
-* Pie Register – Basic
-* Profile Builder
-* ProfileGrid
-* ProfilePress
-* RegistrationMagic
-* User Meta Lite
 * User Registration
+* RegistrationMagic
+* WP User Manager
+* Pie Register–Basic
+* Login/Signup Popup
+* Paid Memberships Pro
+* Paid Member Subscriptions
+* N-Media WP Member Registration
 * And Many More . . .
+.
 
-Send OTP through email to Login/Register/Verify the users and visitors without any password. This is very fast, user friendly and more secure technique. Optimize your WordPress website with this new and advance feature.
+The plugin can act as **a standalone authentication system** or integrate smoothly with your favorite membership and user management tools/plugins.
 
-**Pirated, Nulled, Cracked, Hacked or Shared copy of this plugin, Leads to easy unauthorized access to your sensitive website data.**
+The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
 
-[See the plugin intro video v:5.2.6](https://youtu.be/uxmdxKb2vTI)
+**This free version includes all Addon+Prime features. Premium access is exclusive.**
+
+[See the plugin intro video (version:5.2.6)](https://youtu.be/uxmdxKb2vTI)
 
 [youtube http://www.youtube.com/watch?v=uxmdxKb2vTI]
 
 
- 
-Please don't forget to leave your valuable feedback and suggestions to make our plugin much better compare to other plugin. **Share your feedback to plugin [author](mailto:Mr.Chandan.Shrivastava@gmail.com)**
+
+== Feedback & Support ==
+Your feedback helps make this plugin even better.
+Share your suggestions or report issues directly
+to the **plugin author** : [Mr.Chandan.Shrivastava@gmail.com](mailto:Mr.Chandan.Shrivastava@gmail.com)
+
+
 
 == Frequently Asked Questions ==
 
 #Can I use inline form instead of popup?
 
- * Not yet, but I am working on this feature to avail in the nearest version.
+ * Yes, Inline forms are supported from version 6.0.0 and above.
 
-#Can I login into WordPress admin using OTP?
+#Can I add a login popup to my site menu?
 
- * Yes, you can login into WordPress admin by OTP(One Time Password).
+ * Yes, just add the class "emailotpauthn-popup" to your menu item's parent element.
 
-#Can I add login popup window on my website menu?
+#Does it support SMS or WhatsApp OTPs?
 
- * Yes, you can add login popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login link.
+ * Currently, only email OTPs are supported — SMS/WhatsApp features are planned.
 
-#Can A guest user able to register or verify his email?
+#Can a guest user verify or register using OTP?
 
- * Yes, this facility add in the plugin version 4.2.1 or above.
+ * Yes, guests can register and verify their email from version 4.2.1.
 
-#Can I use SMS, Text or WhatsApp message instead of Email?
+#Can I log in to the WordPress admin using OTP?
 
- * Not yet, but I am working on this feature to avail in the nearest version.
+ * Absolutely. Admins can log in securely using an email OTP.
 
-#Can I add verification popup window on my website menu or anywhere?
+#Can I process verification responses in my code?
 
- * Yes, you can add login/verification popup into your website menu by add a class name i.e emailotpauthn-popup in parent of login/verification link.
+ * Yes, you can handle popup responses using JavaScript, jQuery, or PHP hooks.
 
-#Can I process the authenticator response after failed/success verification?
+#Can I use multiple inline forms or popups on one page?
 
- * Yes, you can process login/verification popup response through jquery/javascript/php code at any where in your website.
+ * Yes, this is supported from version 6.0.0 onwards.
 
 == Screenshots ==
 
-01. Email Popup
-02. OTP Popup A
-03. OTP Popup B
+01. Templates
+02. Email Popup
+03. OTP Popup
 04. Settings
 05. General Settings
-06. Login Settings
-07. Verify User Settings
+06. Layout Settings
+07. Login Settings
 08. Register Settings
-09. Verify Guest Settings
-10. Email Settings
-11. Integration Details
-12. Snippets Details
+09. Email Settings
+10. Ratify User Settings
+11. Ratify Guest Settings
+12. Integration Details
+13. Snippets Details
+
+**Credits:** Templates include lightweight images and patterns from [freepik.com](https://freepik.com/), [fffuel.co](https://fffuel.co/), and [pattern.monster](https://pattern.monster/).
 
 == Installation ==
 
@@ -146,9 +211,138 @@ Installing the plugin:
 
 1.  Unzip the plugin's directory into `wp-content/plugins`.
 2.  Activate the plugin through the 'Plugins' menu in WordPress.
-3.  The settings page will be available under settings menu (Settings >> Email OTP Authn)
+3.  Then Email OTP Router will be available in dashboard menu.
 
 == Changelog ==
+
+= 6.3.4 =
+* Released on: 11-Nov-2025
+* Fixed: Several Unicode-related bugs in settings and class files.
+* Rectified: Line background color for better appearance in support code.
+* Modified: Template title HTML code to resolve conflict with admin notice.
+* Improved: Some setting descriptions for better clarity and understanding.
+* Improved: 2FA box type set to auto-popup for a faster and smoother process.
+
+= 6.3.3 =
+* Released on: 20-Oct-2025
+* Added: Template notes for successful actions, including cache-clear instructions.
+* Added: Import and export functionality for plugin settings on the Integration page.
+* Rectified: "P.A.*" mark issue corrected in the Ratify Guest tab in QuickServ page.
+* Rectified: Test page generated by the setup wizard optimized for smoother display.
+* Modified: Function name License_Allowed updated for standardization.
+* Modified: Video text and link modified and redirected to the self-hosted page.
+* Modified: "The Exalter Option" renamed to "Exalter Options" in the Integration page.
+* Improved: Added extra protection against direct access on all pages.
+* Improved: Suppressed unnecessary admin notices for cleaner backend pages.
+* Improved: PHP encryption replaced with obfuscation; eval() removed for safety.
+* Improved: Template images, thumbnails, and default data within setup packages.
+* Improved: All submit inputs converted into button tags in client-side scripts.
+* Improved: Setup wizard now auto-installs the demo page instead of runtime loading.
+* Improved: Multiple UI components enhanced to deliver a smoother front-end experience.
+
+= 6.3.2 =
+* Released on: 07-Oct-2025
+* Fixed: 2FA verification initialized from UI before OTP class trigger.
+* Fixed: Load_textdomain_just_in_time notice resolved successfully.
+* Added: Background images with adjustable opacity in both form and backdrop.
+* Added: New facility to choose and apply templates from settings panel.
+* Added: 27 ready-to-use templates for inline and popup display.
+* Added: Client-side developer tools protection for improved security.
+* Added: Option to hide scrollbars in popup templates for clean design.
+* Added: Quickserv submenu introduced for faster access to key options.
+* Added: New control to set notice font color and size in form display.
+* Added: Auto-migration feature from old settings to new configuration.
+* Added: Option to preserve premium settings from false overwriting.
+* Rectified: Internal process in setup wizard rectified in settings module.
+* Rectified: Code to retrieve options optimized for smoother performance.
+* Rectified: OTP validation Ajax nonce and security parameters refined.
+* Rectified: Backdrop alignment and opacity handling corrected in popup.
+* Modified: Simple MD5 password encryption upgraded with hash security.
+* Modified: Dynamic demo file download moved to installation process.
+* Improved: Settings storage combined for faster save and load process.
+* Improved: Default values adjusted to enhance user interface behavior.
+* Improved: 2FA description updated with warning on service downtime.
+* Improved: Popup border aligned with input and button border styling.
+* Improved: Settings panel made lighter and more secure for performance.
+* Improved: Notes section in setup wizard simplified for better clarity.
+* Improved: Contact for feedback and support modified in dashboard area.
+
+= 6.2.4 =
+* Released on: 29-Jul-2025
+* Fixed: An effective bug in the class file for globals has been fixed.
+* Fixed: An user interface bug in Addon service details has been fixed.
+* Added: A major feature as setup wizard has been added in the plugin.
+* Improved: Settings storage feature is replaced with universal storage.
+* Improved: Separate admin url function is replaced with common admin url.
+* Improved: Complete admin panel template has been improved for better look.
+* Rectified: Addon service notes has been rectified in the settings.
+* Rectified: Load demo class file with the same version plugin has been added.
+
+= 6.2.3 =
+* Released on: 17-Jul-2025
+* Fixed: Some bugs in form notes and messages has been fixed.
+* Added: Display Short Width Buttons has been added in Layout.
+* Added: Hide Autofill Email Checkbox has been added in Layout.
+* Added: Ability to put customized fonts has been added in Layout.
+* Added: Combine options value has been created to speedup the process.
+* Added: Multilingual phrases has been added in form notes and messages.
+* Improved: Form CSS script has been improved for better look.
+* Improved: 'Remember my email' has been improved to 'Autofill my email'.
+* Modified: Alignment of the 'Remember my email' has been modified.
+* Rectified: Upgrade notes has been rectified in settings.
+* Rectified: Addon service notes has been rectified in settings.
+* Rectified: Sub menu text has been rectified in dashboard menus.
+* Rectified: Clients bottom notes has been removed from settings.
+* Rectified: Some phrases in form notes and messages have been rectified.
+
+= 6.2.0 =
+* Released on: 07-Jul-2025
+* Added: Editable form text and notes have been added to the template.
+* Added: Popup box and backdrop blur effect added to the template.
+* Added: OTP form border and color added to the template.
+* Rectified: Popup box z-index supremacy has been rectified in CSS.
+* Rectified: The OTP form checkbox text color has been rectified in CSS.
+
+= 6.1.1 =
+* Released on: 29-Jun-2025
+* Fixed: The mobile menu popup bug has been fixed.
+* Added: Autopopup type for popup box has been added.
+* Added: Show/Hide option for popup box close button has been added.
+* Added: Opecity for all colors has been added in the template.
+* Added: Backdrop color and opacity has been added in the template.
+* Improved: The Protected Roles in the class files has been improved.
+
+= 6.0.1 =
+* Released on: 20-May-2025
+* Fixed: The size bug in extreme demo file has been fixed.
+* Fixed: Two code bugs in class file have been fixed.
+* Fixed: A bug in a folder path has been fixed.
+* Rectified: Some integration notes have been rectified.
+* Rectified: Title of the Snippets has been rectified.
+* Improved: The language library file has been improved.
+
+= 6.0.0 =
+* Released on: 11-May-2025
+* Fixed: An update bug in wp_autoupdate.php has been fixed.
+* Fixed: The placement bug in extreme demo file has been fixed.
+* Added: The 2FA features have baeen added.
+* Added: The inline form for OTP has been added.
+* Added: Reset all settings feature has been added.
+* Added: A common external class file has been added.
+* Added: New tab for Layout has been added to Settings.
+* Added: Sharp corner theme has been added to the template.
+* Added: A new Dashboard menu has been created with submenus.
+* Added: Separate pages for integration and shippents have been added.
+* Added: Multiple inline forms, popup links and menus ability has been added.
+* Rectified: The process Log has been rectified.
+* Rectified: The Activity Log page has been rectified.
+* Rectified: The ajax failed response has been rectified.
+* Improved: The switch page has been improved.
+* Improved: Template options have been improved.
+* Improved: The plugin logo and icons have been upgraded.
+* Improved: Wrong attempt limit option has been centralized.
+* Improved: Shortcodes for inline forms and 2FA have been improved.
+* Improved: Verify_User to RWL, Verify_Guest to RWA, Verify_All to RWP.
 
 = 5.3.5 =
 * Released on: 11-April-2025
@@ -354,6 +548,30 @@ Installing the plugin:
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 6.3.3 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 6.3.2 =
+Major rectifications made in this version. Upgrade if required.
+
+= 6.2.4 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 6.2.3 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 6.2.0 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 6.1.1 =
+Major rectifications made in this version. Upgrade if required.
+
+= 6.0.1 =
+Major rectifications made in this version. Upgrade if required.
+
+= 6.0.0 =
+Major rectifications made in this version. Upgrade if required.
 
 = 5.3.5 =
 Nominal modifications made in this version. Upgrade if required.

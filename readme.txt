@@ -1,219 +1,321 @@
-=== Email OTP Authenticator – for Login, Registration or 2FA, RWL, RWA Services ===
+=== Email OTP Authenticator – Login, Register, 2FA & Session Lock ===
 Plugin Name: Email OTP Authenticator
-Contributors: ilvchandan
-Tags: Email OTP, Login Registration, 2FA, Passwordless Operation
-Tested up to: 6.8
-Stable tag: 6.3.4
-Requires PHP: 7.3
+Contributors: ilvchandan  
+Tags: Email OTP, OTP login, Passwordless login, WordPress 2FA, Session security, Authentication plugin, WordPress security, Email verification, Login security, Two factor authentication, WordPress login plugin, OTP authentication
+Tested up to: 7.0  
+Stable tag: 6.3.5  
+Requires PHP: 7.3  
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Use an OTP to Login, Register, 2FA OR allow interim premium access WITHOUT Login, even WITHOUT Account. It is FAST, FRIENDLY, SMART, SMOOTH & SECURED.
+An advanced OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
 
 == Description ==
 
-**Services :-**
+**Email OTP Authenticator** is an Authentication & Security plugin designed to simplify WordPress login while strengthening user protection. It replaces traditional passwords with secure OTP verification and adds advanced session protection for better control over user access.
 
-* **SIGNIN :** Login with an OTP.
-* **SIGNUP :** Register with an OTP.
-* **2FA :** Two Factor Authentication.
-* **RWL :** Ratify (users) Without Login.
-* **RWA :** Ratify (guests) Without Account.
-.
+Built as a modular security system, the plugin operates through three dedicated protection engines while maintaining a fully self-contained architecture without external service dependency.
 
-**Seamless OTP Login, Registration & Session**
-Enhance your website’s user experience with this powerful and easy-to-use plugin. Let users **login or register** using a secure **One-Time Password (OTP)** sent directly to their **email**—no password required!
+== Delivering these key benefits: ==
+* Reduce login friction
+* Increase signup conversions
+* Reduce password reset requests
+* Strengthen multi-layered website security
+* Enhance user trust with secure authentication
 
-You can also enable **Two-Factor Authentication (2FA)** for an extra layer of security during login or registration.
+Designed to make WordPress authentication faster, smarter and more secure.
 
+---
 
-**KEY HIGHLIGHTS**
+== Core Security Architecture ==
 
-* **OTP via Email** – Send quick, secure, and your own server-based emails.
+The plugin is engineered around three dedicated security engines:
 
-* **Quick Signin & Signup** – Instant, easy, and password-free; Login & signup with OTP.
+**Access Engine**
 
-* **Two-Factor Authentication (2FA)** – Add advanced protection to Login or Registration.
+Handles secure user entry through passwordless authentication.
 
-* **Guest Access (RWA)** – Allow visitors temporary or premium access without registration.
+Features:
+* OTP Login
+* OTP Registration
+* Guest Verification
+* Email authorization
+* Fast Authentication Flow
 
-* **Verified Access (RWL)** – Allow registered users temporary or premium access without login.
+**Validation Engine**
 
-* **Zero External Dependency** – Works independently, no Google/Facebook/B2B API required.
+Adds identity confirmation and verification controls.
 
+Features:
+* New Device detection
+* Auto-popup with UI lock
+* Parallel login validation
+* Two-Factor Authentication
+* Login Validity Enforcement
 
-**Why Choose This Plugin ?**
+**Security Engine**
 
-* **FAST** – Lightning-quick OTP delivery and smooth user experience
+Protects active sessions and detects abnormal activity.
 
-* **FRIENDLY** – Simple and intuitive for both users and admins
+Features:
+* Dynamic Session Shield
+* Session Validity Check
+* Session Inactivity Lock
+* Adaptive 2FA Enforcement
+* Suspicious Activity Guard
 
-* **SMART** – Intelligent access handling and user behavior adaptation
+---
 
-* **SMOOTH** – Clean UI integration for a frictionless flow
+== Key Highlights ==
 
-* **SECURED** – Robust protection using email verification and secure tokens
+* **Quick Login & Signup** – Instant, easy, and password-free; Login & signup with OTP.
+* **Built-in Two-Factor Authentication** – Additional identity protection layer.
+* **Verified Access Control** – Verify users without login for access to restricted pages.
+* **Dynamic Session Shield** – Intelligent session protection engine.
+* **Zero External Dependency** – Works without third-party services.
+* **Modern Vanilla JavaScript Engine** – No jQuery dependency.
+* **Flexible Integration Options** – Add authentication anywhere.
+* **Complete Admin Control** – Fine-tune authentication behavior.
+* **Built-in Interface System** – Attractive ready-to-use templates.
+* **Lightweight & Fast** – Optimized for performance.
 
+---
 
-This plugin is ideal for **membership sites, e-commerce platforms, SaaS applications,** and **content-based websites** looking to offer seamless, secure, and flexible user access.
-.
+== Flexible Integration Options ==
 
-**F E A T U R E S :**
+Add authentication forms anywhere on your website using simple integration methods.
 
-**Features For Registered Users :**
+Integration methods include:
 
-* Login with OTP.
-* Verify email to grant actions even without Login. (RWL)
-* Lock specific pages or URLs for verified users. (RWL)
-* Re-verify logged-in users for sensitive actions.
-* Auto Log-out after limited wrong OTP attempts.
-.
+* Shortcode integration (auto-popup, popup or inline forms)
+* Menu trigger integration (popup forms)
+* Redirect support for auto-popup & inline form pages
+* Multiple forms on the same page
+* Easy setup without coding complexity
 
-**Features For Visitors (Guests):**
+---
 
-* Serve facilities even without account.
-* Quick registration with an email and OTP only.
-* Lock specific pages or URLs for verified visitors. (RWA)
-* Verify email to grant actions even without registration. (RWA)
-.
+== Built-in Templates ==
 
-**Features For All :**
+Attractive 27 ready-to-use templates with auto-popup, popup and inline support.
 
-* Set 2FA Lock for all.
-* Set the OTP expiry time.
-* Set the OTP sending Limit.
-* Set max wrong attempts Limit.
-* Block unwanted email addresses.
-* Block unwanted email providers.
-* Allow specific email providers.
-.
+Easy-to-apply modern designs that match your website style, with options to customize pre-built templates or create your own.
 
-**Operational Features :**
+---
 
-* Manage complete form CSS.
-* Customize email to send OTP.
-* Supportcode to change the language.
-* Generate OTP attempts log for review.
-* Customize popup and inline form layout.
-* Create Menus, Links or auto-popup the form.
-* Manage complete form template without CSS.
-* Use or customize from 27 ready-made templates.
-* Use multiple inline or popup forms on a single page.
-* Integrate external functions and custom support code.
-* Operate through Menu editor, Shortcode or HTML code.
-* Zero dependency on other APIs as Google/Facebook/B2B etc.
-* Provide EASY and SECURE Login/Register/Verification features.
-.
+== Complete Admin Control ==
 
-**Additional Features :**
+Customize authentication behavior, layout options, security restrictions and verification rules with ease. Admins gain complete control over user access and interaction across the website.
 
-* Add multiple layers of security and access control.
-* Re-verify logged-in users before sensitive actions.
-* Provide subscriber/member access without login or registration.
-* Lock user accounts to re-verify OTP without logout or session loss.
+---
 
-.
+== Zero External Dependency ==
 
-**Compatible With :**
+Run a complete authentication system without relying on any third-party services.
 
-* Youzify
-* Profilegrid
-* Forminator
-* ARMember
-* ProfilePress
-* Buddypress
-* Profile Builder
-* MemberPress
-* User Meta Lite
+* Full data control
+* Standalone operation
+* No external APIs required
+* Self-hosted OTP processing
+* Reliable authentication flow
+
+---
+
+== Modern Architecture ==
+
+Built using modern development practices:
+
+* Vanilla JavaScript implementation (no jQuery)
+* Optimized settings storage
+* Secure token validation
+* Lightweight execution flow
+* Improved performance structure
+
+---
+
+== Ideal Use Cases ==
+
+This plugin is ideal for:
+
+* Membership websites
+* WooCommerce stores
+* SaaS dashboards
+* Community platforms
+* Agencies managing client websites
+* Developers needing flexible authentication
+* Beginners and small websites needing simple security
+
+Designed to scale from beginner websites to enterprise environments.
+
+---
+
+== Compatibility ==
+
+Works smoothly with popular WordPress tools:
+
 * WooCommerce
 * Ultimate Member
+* MemberPress
+* BuddyPress
+* ProfileGrid
+* ProfilePress
 * User Registration
-* RegistrationMagic
 * WP User Manager
-* Pie Register–Basic
-* Login/Signup Popup
 * Paid Memberships Pro
-* Paid Member Subscriptions
-* N-Media WP Member Registration
-* And Many More . . .
-.
+* RegistrationMagic
+* Forminator
+* Login/Signup Popup plugins
+* And many more
 
-The plugin can act as **a standalone authentication system** or integrate smoothly with your favorite membership and user management tools/plugins.
+---
 
-The facilities of this plugin will put your website far ahead of everyone else. Install it, and use its features to check out the effects.
+== Why Choose This Plugin ==
 
-**This free version includes all Addon+Prime features. Premium access is exclusive.**
+* FAST – Quick OTP authentication process
+* FRIENDLY – Simple user experience
+* SMART – Intelligent access handling
+* SMOOTH – Clean UI integration
+* SECURED – Strong authentication protection
 
-[See the plugin intro video (version:5.2.6)](https://youtu.be/uxmdxKb2vTI)
+---
 
-[youtube http://www.youtube.com/watch?v=uxmdxKb2vTI]
-
-
-
-== Feedback & Support ==
-Your feedback helps make this plugin even better.
-Share your suggestions or report issues directly
-to the **plugin author** : [Mr.Chandan.Shrivastava@gmail.com](mailto:Mr.Chandan.Shrivastava@gmail.com)
-
-
-
-== Frequently Asked Questions ==
-
-#Can I use inline form instead of popup?
-
- * Yes, Inline forms are supported from version 6.0.0 and above.
-
-#Can I add a login popup to my site menu?
-
- * Yes, just add the class "emailotpauthn-popup" to your menu item's parent element.
-
-#Does it support SMS or WhatsApp OTPs?
-
- * Currently, only email OTPs are supported — SMS/WhatsApp features are planned.
-
-#Can a guest user verify or register using OTP?
-
- * Yes, guests can register and verify their email from version 4.2.1.
-
-#Can I log in to the WordPress admin using OTP?
-
- * Absolutely. Admins can log in securely using an email OTP.
-
-#Can I process verification responses in my code?
-
- * Yes, you can handle popup responses using JavaScript, jQuery, or PHP hooks.
-
-#Can I use multiple inline forms or popups on one page?
-
- * Yes, this is supported from version 6.0.0 onwards.
 
 == Screenshots ==
 
-01. Templates
-02. Email Popup
-03. OTP Popup
-04. Settings
-05. General Settings
-06. Layout Settings
-07. Login Settings
-08. Register Settings
-09. Email Settings
-10. Ratify User Settings
-11. Ratify Guest Settings
-12. Integration Details
-13. Snippets Details
+01. Form Templates
+02. Default Template
+03. General & Layout
+04. Login & Register
+05. 2FA & DSS
+06. Email Settings
 
 **Credits:** Templates include lightweight images and patterns from [freepik.com](https://freepik.com/), [fffuel.co](https://fffuel.co/), and [pattern.monster](https://pattern.monster/).
 
+---
+
+== Frequently Asked Questions ==
+
+
+= Does it support SMS or WhatsApp OTP? =
+
+Currently, only Email OTP authentication is supported. Multi-channel OTP verification (Email/SMS/API) is planned for future releases.
+
+
+= Can guest users verify or register using OTP? =
+
+Yes. Guests can register and verify their email using OTP without requiring a password.
+
+
+= Can administrators log in using OTP? =
+
+Yes. Administrators can securely log in to the WordPress dashboard using Email OTP authentication.
+
+
+= Can I use multiple inline or popup forms on the same page? =
+
+Yes. You can place multiple inline or popup authentication forms on a single page using shortcodes.
+
+
+= Can I enable Two-Factor Authentication (2FA) for login or registration? =
+
+Yes. 2FA can be enabled for login, registration, or both to add an additional layer of protection.
+
+
+= What happens if 2FA verification fails? =
+
+If verification fails, the user will be redirected to the configured failure redirect URL or verification page based on plugin settings.
+
+
+= Where does the user go after successful 2FA verification? =
+
+After successful verification, users are automatically redirected back to their original source or intended destination page to ensure a smooth authentication flow.
+
+
+= Can I enforce verification when a new device is detected? =
+
+Yes. The Dynamic Session Shield security engine can enforce verification when a new device or browser session is detected.
+
+
+= What happens if a session becomes inactive? =
+
+The session will be locked after the configured inactivity period or unusual activity is detected and verification will be required to continue access.
+
+
+= Can the plugin log out active sessions on suspicious activity? =
+
+Yes. Dynamic Session Shield can automatically terminate sessions if verification fails.
+
+
+= Does session protection affect all logged-in devices? =
+
+No. Session protection applies only to the current session unless global logout is triggered by security rules.
+
+
+= Can I customize the 2FA verification page? =
+
+Yes. You can define a custom page containing the verification shortcode to control the verification workflow.
+
+
+= Can I disable the session inactivity timeout? =
+
+Yes. The inactivity timeout can be disabled or adjusted from plugin settings.
+
+
+= Is Dynamic Session Shield enabled by default? =
+
+No. Dynamic Session Shield is optional and can be enabled or configured from the plugin settings.
+
+
+= Can developers integrate authentication responses into custom workflows? =
+
+Yes. Developers can process verification responses using JavaScript, PHP hooks and integration logic for advanced customization.
+
+
+= Does this plugin require any third-party services? =
+
+No. The plugin works completely independently without requiring any external authentication services or APIs.
+
+---
+
+
 == Installation ==
 
-Installing the plugin:
+1. Upload the plugin folder to `/wp-content/plugins/`
+2. Activate the plugin from WordPress dashboard
+3. Configure Email OTP Authenticator settings
+4. Add forms using shortcode or menu integration
 
-1.  Unzip the plugin's directory into `wp-content/plugins`.
-2.  Activate the plugin through the 'Plugins' menu in WordPress.
-3.  Then Email OTP Router will be available in dashboard menu.
+---
 
 == Changelog ==
+
+= 6.3.5 =
+* Released on: 26-Mar-2026
+* Fixed: Duplicate element ID errors in OTP form resolved in browser.
+* Added: OTP form engaged status displayed via SVG animation.
+* Added: New option 'Enable the Advance Admin' added in settings.
+* Added: Option to remove all data of this plugin on deactivation.
+* Added: Logout option from the 2FA and DSS form added in settings.
+* Added: New option 'Checkout Form Templates' added in Layout panel.
+* Added: New feature 'Dynamic Session Shield' added in 2FA & DSS panel.
+* Added: Advanced settings and pages hidden from general admin dashboard.
+* Added: Legacy version POT file included in plugin for version switching.
+* Rectified: Login process corrected in class files.
+* Rectified: Admin identifier corrected in class files.
+* Rectified: Corrected the import and restore settings process.
+* Rectified: Cursor position in 6 OTP boxes corrected after OTP paste.
+* Modified: Beta option for Vanilla JavaScript removed from settings.
+* Modified: Previous license types discontinued; new ones introduced.
+* Modified: All locked features are marked with lock icons in settings.
+* Modified: Reserved option 'useupgrdfiture' removed from all references.
+* Modified: jQuery removed and Vanilla JavaScript implemented permanently.
+* Improved: 2FA features redesigned and moved to a new panel.
+* Improved: Settings Min–Max validation optimized and shortened.
+* Improved: The old plugin website has been replaced with a new website.
+* Improved: Extreme version lock with P.A. managed separately in settings.
+* Improved: Paid note moved under license key section in integration page.
+* Improved: Legacy version supporting file upgraded to plugin version 6.3.4.
+* Improved: Merging saved settings with default settings improved in class files.
 
 = 6.3.4 =
 * Released on: 11-Nov-2025
@@ -662,3 +764,17 @@ Nominal rectifications made in this version. Upgrade if required.
 
 = 2.4.2 =
 Initial release.
+
+---
+
+== Support ==
+
+Feedback helps improve this plugin.
+Send suggestions or issues to:
+[Mr.Chandan.Shrivastava@gmail.com](mailto:Mr.Chandan.Shrivastava@gmail.com)
+
+---
+
+== Notes ==
+
+This is the Lite version with advanced features included for exploration.

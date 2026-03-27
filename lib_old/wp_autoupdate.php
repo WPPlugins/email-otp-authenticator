@@ -1,4 +1,5 @@
 <?php
+if ( ! defined( 'ABSPATH' ) ) exit;
 /*
 	If you want to display the 'update now' link just below the plugin when required,
 	Then these both lines of code are useful to do the job.
@@ -101,6 +102,12 @@ class WP_AutoUpdate
 
 		// Get the remote version
 		$remote_version = $this->getRemote('version');
+		
+		if ( empty($remote_version->new_version) || empty($remote_version->slug) ){
+			return $transient;
+		} elseif($remote_version->slug !== $this->slug) {
+			return $transient;
+		}
 
 		// If a newer version is available, add the update
 		if ( version_compare( $this->current_version, $remote_version->new_version, '<' ) ) {
@@ -149,9 +156,9 @@ class WP_AutoUpdate
 					if($iserror==9) $errmsg = true;
 				}
 				if($errmsg){
-					echo '<br><b><big style="color:#990000;">Error: 09; Please enter the SERIAL KEY and ACTIVATE the plugin.</big><b>';
+					echo '<br><b><big style="color:#990000;">'.esc_html__("Error: 09; Please enter the SERIAL KEY and ACTIVATE the plugin.","email-otp-authenticator").'</big><b>';
 				}else{
-					echo '<br><b><big style="color:#990000;">' . $new_data->update_notification . '; Please report this error number to the developer immediately.</big> Send an email to <a href="mailto:Mr.Chandan.Shrivastava@gmail.com">Mr.Chandan.Shrivastava@gmail.com</a><b>';
+					echo '<br><b><big style="color:#990000;">' . $new_data->update_notification . '; '.esc_html__("Please report this error number to the developer immediately.","email-otp-authenticator").'</big> '.esc_html__("Send an email to","email-otp-authenticator").' <a href="mailto:Mr.Chandan.Shrivastava@gmail.com">Mr.Chandan.Shrivastava@gmail.com</a><b>';
 				}
 				ob_get_flush();
 			} else {
