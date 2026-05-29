@@ -1,9 +1,5 @@
 <?php 
 if ( ! defined( 'ABSPATH' ) ) exit;
-global $wp_filter;
-if (isset($wp_filter['admin_notices'])) {
-	unset($wp_filter['admin_notices']);
-}
 function emailotpauthn_reset_v634_settings(){
 	
 	emailotpauthn_turn_version_settings('enterprisedemo',false,0);
@@ -105,21 +101,41 @@ function emailotpauthn_recall_settings(){
 	$formtexts = null;
 
 }
+
+function emailotpauthn_filedir_validation($old_file,$new_file,$avl_file){
+	$respns = false;
+	if(is_writable(dirname($old_file)) && file_exists($old_file) && is_writable($old_file) && file_exists($avl_file) && is_writable($avl_file) && (!file_exists($new_file))) $respns = true;
+	return $respns;
+}
+
+function emailotpauthn_get_version($pluginfile){
+    if(!file_exists($pluginfile)) return '';
+    $pluginheaders=array('Version'=>'Version');
+    $plugindata=get_file_data($pluginfile,$pluginheaders);
+    return $plugindata['Version'];
+}
 ?>
+<style>
+.notice{
+ display:none;
+}
+</style>
 <div class="wrap" style="text-align:center;">
 	<br/><br/>
     <h2 style="color:#990000;">Switch The Version of <?php echo esc_html( EMAILOTPAUTHN_PLUGIN_NAME ); ?></h2><br/><br/>
 	<?php
 		$logged_in_email = '';
-		if (is_user_logged_in()) {
+		if (current_user_can('manage_options')) {
 			$logged_in_user = wp_get_current_user();
 			$logged_in_email = $logged_in_user->user_email;
 		} else {
-			die('You are not authorized to proceed.');
+			wp_die('You are not authorized to proceed.');
 		}
-		
 		$dir_file = dirname(__FILE__);
 		if ($_SERVER["REQUEST_METHOD"] == "POST"){
+			if ( !(isset( $_POST['eotpa_switching_plugin_version'] ) && wp_verify_nonce( $_POST['eotpa_switching_plugin_version'], 'eotpa_switch_the_version' )) ) {
+				wp_die( 'Security check failed! Invalid token.' );
+			}
 			if(isset($_POST['cmdswitch']) && !empty(trim($_POST['cmdswitch']))) {
 				$nextplugin = strtolower(trim($_POST['cmdswitch']));
 				if($nextplugin == 'new' || $nextplugin == 'old'){
@@ -138,61 +154,66 @@ function emailotpauthn_recall_settings(){
 						
 						$respns = false;
 						$respstr = '';
-						// Exchange lib directory
-						if(!file_exists(sprintf("%s/lib_" . $currentplugin . "/", $dir_file)))
+						// Check lib directories
+						$respns = emailotpauthn_filedir_validation(sprintf("%s/lib/", $dir_file),sprintf("%s/lib_" . $currentplugin . "/", $dir_file),sprintf("%s/lib_" . $nextplugin . "/", $dir_file));
+						// Check email-otp-authenticator.pot files
+						if($respns) $respns = emailotpauthn_filedir_validation(sprintf("%s/languages/email-otp-authenticator.pot", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot_" . $currentplugin . "", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot_" . $nextplugin . "", $dir_file));
+						// check readme.txt files
+						if($respns) $respns = emailotpauthn_filedir_validation(sprintf("%s/readme.txt", $dir_file),sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file),sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file));
+						// Check email-otp-authenticator.php files
+						if($respns) $respns = emailotpauthn_filedir_validation(sprintf("%s/email-otp-authenticator.php", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file));
+
+						if($respns){
+							// Exchange lib directory
 							$respns = rename(sprintf("%s/lib/", $dir_file),sprintf("%s/lib_" . $currentplugin . "/", $dir_file));
-						if($respns) { $respstr .= 'A'; $respns = false; }
-						if(file_exists(sprintf("%s/lib_" . $nextplugin . "/", $dir_file)))
+							if($respns) { $respstr .= 'A'; $respns = false; }
 							$respns = rename(sprintf("%s/lib_" . $nextplugin . "/", $dir_file),sprintf("%s/lib/", $dir_file));
-						if($respns) { $respstr .= 'B'; $respns = false; }
+							if($respns) { $respstr .= 'B'; $respns = false; }
 						
-						// Exchange email-otp-authenticator.pot file
-						if(file_exists(sprintf("%s/languages/email-otp-authenticator.pot", $dir_file)) && !file_exists(sprintf("%s/languages/email-otp-authenticator.pot_" . $currentplugin . "", $dir_file)))
+							// Exchange email-otp-authenticator.pot file
 							$respns = rename(sprintf("%s/languages/email-otp-authenticator.pot", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot_" . $currentplugin . "", $dir_file));
-						if($respns) { $respstr .= 'C'; $respns = false; }
-						if(file_exists(sprintf("%s/languages/email-otp-authenticator.pot_" . $nextplugin . "", $dir_file)))
+							if($respns) { $respstr .= 'C'; $respns = false; }
 							$respns = rename(sprintf("%s/languages/email-otp-authenticator.pot_" . $nextplugin . "", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot", $dir_file));
-						if($respns) { $respstr .= 'D'; $respns = false; }
+							if($respns) { $respstr .= 'D'; $respns = false; }
 						
-						// Exchange readme.txt file
-						if(file_exists(sprintf("%s/readme.txt", $dir_file)) && !file_exists(sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file)))
+							// Exchange readme.txt file
 							$respns = rename(sprintf("%s/readme.txt", $dir_file),sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file));
-						if($respns) { $respstr .= 'E'; $respns = false; }
-						if(file_exists(sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file)))
+							if($respns) { $respstr .= 'E'; $respns = false; }
 							$respns = rename(sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file),sprintf("%s/readme.txt", $dir_file));
-						if($respns) { $respstr .= 'F'; $respns = false; }
+							if($respns) { $respstr .= 'F'; $respns = false; }
 						
-						// Exchange email-otp-authenticator.php file
-						if(file_exists(sprintf("%s/email-otp-authenticator.php", $dir_file)) && !file_exists(sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file)))
+							// Exchange email-otp-authenticator.php file
 							$respns = rename(sprintf("%s/email-otp-authenticator.php", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file));
-						if($respns) { $respstr .= 'G'; $respns = false; }
-						if(file_exists(sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file)))
+							if($respns) { $respstr .= 'G'; $respns = false; }
 							$respns = rename(sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file),sprintf("%s/email-otp-authenticator.php", $dir_file));
-						if($respns) { $respstr .= 'H'; $respns = false; }
-						
-						if($nextplugin == 'old') emailotpauthn_reset_v634_settings(); else emailotpauthn_reset_v635_settings();
-						
-						$url = 'https://eotpa.cs7.in/switchrecords/index.php';
-						$data = ['plugin' => EMAILOTPAUTHN_PLUGIN_NAME, 'version' => EMAILOTPAUTHN_PLUGIN_VERSION, 'adminemail' => $logged_in_email, 'activated' => $nextplugin, 'progress' => $respstr, 'message' => $msgtoswitch];
+							if($respns) { $respstr .= 'H'; $respns = false; }
+							
+							if($nextplugin == 'old') emailotpauthn_reset_v634_settings(); else emailotpauthn_reset_v635_settings();
+							
+							$url = 'https://eotpa.cs7.in/switchrecords/index.php';
+							$data = ['plugin' => EMAILOTPAUTHN_PLUGIN_NAME, 'version' => EMAILOTPAUTHN_PLUGIN_VERSION, 'adminemail' => $logged_in_email, 'activated' => $nextplugin, 'progress' => $respstr, 'message' => $msgtoswitch];
 
-						$options = [
-							'http' => [
-								'header' => "Content-type: application/x-www-form-urlencoded\r\n",
-								'method' => 'POST',
-								'content' => http_build_query($data),
-							],
-						];
+							$options = [
+								'http' => [
+									'header' => "Content-type: application/x-www-form-urlencoded\r\n",
+									'method' => 'POST',
+									'content' => http_build_query($data),
+								],
+							];
 
-						$context = stream_context_create($options);
-						$result = file_get_contents($url, false, $context);
-						if(empty($msgtoswitch)){
-							?> <h2><?php printf( esc_html__("The %1\$s Version is Activated Now.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><?php
-						} else {
-							if ($result) {
-								?> <h2><?php printf( esc_html__("The %1\$s Version is Activated Now.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><span style="color:green;"><?php esc_html_e("Your important feedback has been sent.","email-otp-authenticator"); ?></span><?php
+							$context = stream_context_create($options);
+							$result = file_get_contents($url, false, $context);
+							if(empty($msgtoswitch)){
+								?> <h2><?php printf( esc_html__("%1\$s Version Activated.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><?php
 							} else {
-								?> <h2><?php printf( esc_html__("The %1\$s Version is Activated Now.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><span style="color:green;"><?php esc_html_e("Your important feedback could not be sent.","email-otp-authenticator"); ?></span><?php
+								if ($result) {
+									?> <h2><?php printf( esc_html__("%1\$s Version Activated.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><span style="color:green;"><?php esc_html_e("Your important feedback has been sent.","email-otp-authenticator"); ?></span><?php
+								} else {
+									?> <h2><?php printf( esc_html__("%1\$s Version Activated.","email-otp-authenticator"),'<big style="text-transform: uppercase;">' . esc_html( $nextplugin ) . '</big>'); ?></h2><span style="color:green;"><?php esc_html_e("Your important feedback could not be sent.","email-otp-authenticator"); ?></span><?php
+								}
 							}
+						} else {
+							?><h2><?php esc_html_e("Version switch failed","email-otp-authenticator"); ?></h2><b><?php esc_html_e("Required file or directory permissions are not available, or the file is missing.","email-otp-authenticator"); ?></b><?php
 						}
 					}
 				}
@@ -207,38 +228,22 @@ function emailotpauthn_recall_settings(){
 				$activate = 'OLD';
 				$activated = 'NEW';
 			} else {
-				?> <h2><?php esc_html_e("No file is available to switch the plugin.","email-otp-authenticator"); ?></h2> <?php
+				?> <h2><?php esc_html_e("No alternative version available.","email-otp-authenticator"); ?></h2> <?php
 			}
 			if(!empty(trim($activate))){
-				$nxtpver = '';
 				$nxtpfile = sprintf("%s/email-otp-authenticator.php_" . strtolower($activate) . "", $dir_file);
-				if(file_exists($nxtpfile)){
-					$eotpa_pfile = fopen($nxtpfile, "r");
-					if(!empty($eotpa_pfile)){
-						for($ir = 0; $ir < 10 ; $ir++){
-							if(!feof($eotpa_pfile)) {
-								$irnxt = fgets($eotpa_pfile);
-								$irpos = stripos($irnxt,"Version");
-								if(!empty($irpos)){
-									$irpos = strpos($irnxt,":",6);
-									$nxtpver = substr($irnxt,$irpos);
-									break;
-								}
-							}
-						}
-						fclose($eotpa_pfile);
-					}
-				}
+				$nxtpver = emailotpauthn_get_version($nxtpfile);
 		?>
 				<h2 style="color:#006600;">The <big style="text-transform: uppercase;"><?php echo esc_html( $activated ); ?></big> Version: <?php echo esc_html( EMAILOTPAUTHN_PLUGIN_VERSION ); ?> is Active.</h2>
 				<form action="<?php the_permalink(); ?>" method="post">
 					<input type="hidden" name="cmdswitch" value="<?php echo esc_html( $activate ); ?>">
+					<?php wp_nonce_field( 'eotpa_switch_the_version', 'eotpa_switching_plugin_version' ); ?>
 					<label for="msgswitch"><?php esc_html_e("Why do you want to switch ?","email-otp-authenticator"); ?> <small>( <?php esc_html_e("Please help me to improve.","email-otp-authenticator"); ?> )</small></label><br><textarea rows="6" cols="70" name="msgswitch" id="msgswitch" wrap="off" style="vertical-align:top;overflow-x: scroll; overflow-y: scroll;"  onkeyup="this.value = this.value.replace(/[^a-zA-Z0-9_ \-\/,.;:?()\n\r]/s, '')"/></textarea><br><br>
-					<input type="submit" name="submit" value="Activate <?php echo esc_html( $activate . ' Version' . $nxtpver ); ?>">
+					<input type="submit" name="submit" value="Activate <?php echo esc_html( $activate . ' Version ' . $nxtpver ); ?>">
 				</form>
 		<?php }
 		} ?>
 	<br/>
-	<h3><a href="admin.php?page=email-otp-authenticator" style="text-decoration:none;color:#000066;"><?php esc_html_e("Back to Settings","email-otp-authenticator"); ?></a></h3>
+	<h3><a href="admin.php?page=email-otp-authenticator" style="text-decoration:none;color:#000066;"><?php esc_html_e("Return to Settings","email-otp-authenticator"); ?></a></h3>
 	
 </div>

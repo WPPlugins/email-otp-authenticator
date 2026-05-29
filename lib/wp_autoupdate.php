@@ -155,11 +155,13 @@ class WP_AutoUpdate
 				if(is_numeric($iserror)){
 					if($iserror==9) $errmsg = true;
 				}
+				echo '<br><b><big style="color:#990000;">';
 				if($errmsg){
-					echo '<br><b><big style="color:#990000;">'.esc_html__("Error: 09; Please enter the SERIAL KEY and ACTIVATE the plugin.","email-otp-authenticator").'</big><b>';
+					echo esc_html__("Error: 09; Please enter the SERIAL KEY and ACTIVATE the plugin.","email-otp-authenticator");
 				}else{
-					echo '<br><b><big style="color:#990000;">' . $new_data->update_notification . '; '.esc_html__("Please report this error number to the developer immediately.","email-otp-authenticator").'</big> '.esc_html__("Send an email to","email-otp-authenticator").' <a href="mailto:Mr.Chandan.Shrivastava@gmail.com">Mr.Chandan.Shrivastava@gmail.com</a><b>';
+					echo $new_data->update_notification . '; '.esc_html__("Please report this error number to the developer immediately.","email-otp-authenticator");
 				}
+				echo '</big><b>';
 				ob_get_flush();
 			} else {
 				$nodes_parts = explode("~",$new_data->update_notification);
@@ -254,7 +256,7 @@ class WP_AutoUpdate
 			$request = wp_remote_post($this->update_path, $params );
 			
 			// Check if response is valid
-			if ( !is_wp_error( $request ) || wp_remote_retrieve_response_code( $request ) === 200 ) {
+			if ( (!is_wp_error( $request )) && wp_remote_retrieve_response_code( $request ) === 200 ) {
 				if ( $this->cache_allowed ) set_transient( $this->cache_key, $request, DAY_IN_SECONDS );
 				//return @unserialize( $request['body'] );
 				return @json_decode($request['body']); 

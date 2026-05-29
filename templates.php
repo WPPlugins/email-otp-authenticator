@@ -1,12 +1,8 @@
 <?php if ( ! defined( 'ABSPATH' ) ) exit; ?>
 <div class="wrap">
 <?php
-	global $wp_filter;
-	if (isset($wp_filter['admin_notices'])) {
-		unset($wp_filter['admin_notices']);
-	}
 	$logged_in_email = '';
-	if (is_user_logged_in()) {
+	if (current_user_can('manage_options')) {
 		$logged_in_user = wp_get_current_user();
 		$logged_in_email = $logged_in_user->user_email;
 	} else {
@@ -56,6 +52,10 @@
   max-width: 1000px;
   margin: auto;
   font-family: Arial;
+}
+
+.notice{
+ display:none;
 }
 
 h1 {

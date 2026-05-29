@@ -2,19 +2,19 @@
 Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan  
 Tags: Email OTP, OTP login, Passwordless login, WordPress 2FA, Session security, Authentication plugin, WordPress security, Email verification, Login security, Two factor authentication, WordPress login plugin, OTP authentication
-Tested up to: 7.0  
-Stable tag: 6.3.5  
-Requires PHP: 7.3  
+Tested up to: 7.0
+Stable tag: 6.4.1
+Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-An advanced OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
+A lightweight OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
 
 == Description ==
 
-**Email OTP Authenticator** is an Authentication & Security plugin designed to simplify WordPress login while strengthening user protection. It replaces traditional passwords with secure OTP verification and adds advanced session protection for better control over user access.
+**Email OTP Authenticator** is a lightweight authentication plugin for WordPress that combines passwordless login, quick registration, optional 2FA and session protection into one flexible solution.
 
-Built as a modular security system, the plugin operates through three dedicated protection engines while maintaining a fully self-contained architecture without external service dependency.
+Built using independent security layers instead of a monolithic system, the plugin loads only the required components during use to keep runtime execution compact and avoid external service dependency.
 
 == Delivering these key benefits: ==
 * Reduce login friction
@@ -27,11 +27,11 @@ Designed to make WordPress authentication faster, smarter and more secure.
 
 ---
 
-== Core Security Architecture ==
+== Authentication Layers ==
 
-The plugin is engineered around three dedicated security engines:
+The plugin is engineered around three dedicated security Layers:
 
-**Access Engine**
+**Access Layer**
 
 Handles secure user entry through passwordless authentication.
 
@@ -42,7 +42,7 @@ Features:
 * Email authorization
 * Fast Authentication Flow
 
-**Validation Engine**
+**Validation Layer**
 
 Adds identity confirmation and verification controls.
 
@@ -53,7 +53,7 @@ Features:
 * Two-Factor Authentication
 * Login Validity Enforcement
 
-**Security Engine**
+**Security Layer**
 
 Protects active sessions and detects abnormal activity.
 
@@ -66,14 +66,36 @@ Features:
 
 ---
 
+== Lightweight By Design ==
+
+Built to stay lightweight.
+
+Although the complete package includes templates, images and supporting resources for setup and compatibility, the actual authentication runtime remains compact.
+
+* Admin Browser Load: ~97 KB
+* Admin PHP Runtime: ~564 KB
+* **Frontend Browser Load: ~68 KB**
+* **Frontend PHP Runtime: ~274 KB**
+* Templates & visual assets: ~2.1 MB
+* Distribution package (zipped): ~2.3 MB
+* Distribution package (unzipped): ~3.6 MB
+
+Only required components are loaded during use.
+No external APIs, frameworks or unnecessary scripts.
+
+**Plugin runtime execution is highly optimized and fast.**
+**However, overall performance also depends on external factors.**
+
+---
+
 == Key Highlights ==
 
 * **Quick Login & Signup** – Instant, easy, and password-free; Login & signup with OTP.
 * **Built-in Two-Factor Authentication** – Additional identity protection layer.
-* **Verified Access Control** – Verify users without login for access to restricted pages.
-* **Dynamic Session Shield** – Intelligent session protection engine.
+* **Verified Access Control** – Verify visitors without account for access to restricted pages.
+* **Adaptive Session Shield** – Intelligent session protection engine.
 * **Zero External Dependency** – Works without third-party services.
-* **Modern Vanilla JavaScript Engine** – No jQuery dependency.
+* **Modern Vanilla JavaScript** – No jQuery dependency.
 * **Flexible Integration Options** – Add authentication anywhere.
 * **Complete Admin Control** – Fine-tune authentication behavior.
 * **Built-in Interface System** – Attractive ready-to-use templates.
@@ -126,10 +148,10 @@ Run a complete authentication system without relying on any third-party services
 Built using modern development practices:
 
 * Vanilla JavaScript implementation (no jQuery)
-* Optimized settings storage
+* Modular resource loading
 * Secure token validation
-* Lightweight execution flow
-* Improved performance structure
+* Compact runtime execution
+* Optimized performance structure
 
 ---
 
@@ -179,6 +201,11 @@ Works smoothly with popular WordPress tools:
 
 ---
 
+== Basic Mode and Advanced Features ==
+
+Explore the default **basic mode** screenshots below, designed to be simple and beginner-friendly for non-technical admins. For screenshots of advanced integrations, customization, and extended functionality, visit the [Plugin Showcase](https://eotpa.cs7.in/docs/showcase.htm).
+
+---
 
 == Screenshots ==
 
@@ -194,6 +221,11 @@ Works smoothly with popular WordPress tools:
 ---
 
 == Frequently Asked Questions ==
+
+
+= Will this slow down my website? =
+
+No. Only required components are loaded. Most package size comes from templates, images and supporting resources, while actual runtime execution remains compact.
 
 
 = Does it support SMS or WhatsApp OTP? =
@@ -289,361 +321,485 @@ No. The plugin works completely independently without requiring any external aut
 
 == Changelog ==
 
+= 6.4.1 =
+* **Released on:** 29-Apr-2026
+* **Fixed**
+  * Logout trap issue in 2FA enforcement corrected.
+  * Auto-loading issue in 2FA enforcement resolved.
+  * Critical page reload issues in 2FA enforcement resolved.
+  * Global admin_notices removal issue resolved across core files.
+  * Minor issue in importing settings from older versions resolved.
+  * Missing capability checks corrected using manage_options permission.
+* **Added**
+  * New common class file introduced to optimize shared functions.
+  * New advanced feature 'Login Links' added for automated OTP login.
+* **Rectified**
+  * Session lock redirection corrected for POST request scenarios.
+* **Modified**
+  * Removed the "JS Support Code" snippet as it is no longer required.
+* **Improved**
+  * Logbook display improved with pagination support.
+  * Back and logout links UI refined on the 2FA form.
+  * Nonce protection implemented and switch process secured.
+  * Handling of repeated page reloads during 2FA enforcement.
+  * Handling of empty, invalid, and damaged responses enhanced.
+  * Existing settings preserved during licensed version upgrades.
+  * OTP generation replaced with cryptographically secure method.
+  * Some menus, labels, setup texts, Prompts and messages refined.
+  * Developer email error notice removed and update errors improved.
+  * Unnecessary processes prevented during AJAX, API, and Cron calls.
+  * Restricted and managed all known 2FA enforcement bypass scenarios.
+  * Plugin update request validation strengthened in auto-update module.
+  * Dynamic JavaScript loading optimized into modular settings-based files.
+  * Prevented OTP form interaction after the verification process is completed.
+
 = 6.3.5 =
-* Released on: 26-Mar-2026
-* Fixed: Duplicate element ID errors in OTP form resolved in browser.
-* Added: OTP form engaged status displayed via SVG animation.
-* Added: New option 'Enable the Advance Admin' added in settings.
-* Added: Option to remove all data of this plugin on deactivation.
-* Added: Logout option from the 2FA and DSS form added in settings.
-* Added: New option 'Checkout Form Templates' added in Layout panel.
-* Added: New feature 'Dynamic Session Shield' added in 2FA & DSS panel.
-* Added: Advanced settings and pages hidden from general admin dashboard.
-* Added: Legacy version POT file included in plugin for version switching.
-* Rectified: Login process corrected in class files.
-* Rectified: Admin identifier corrected in class files.
-* Rectified: Corrected the import and restore settings process.
-* Rectified: Cursor position in 6 OTP boxes corrected after OTP paste.
-* Modified: Beta option for Vanilla JavaScript removed from settings.
-* Modified: Previous license types discontinued; new ones introduced.
-* Modified: All locked features are marked with lock icons in settings.
-* Modified: Reserved option 'useupgrdfiture' removed from all references.
-* Modified: jQuery removed and Vanilla JavaScript implemented permanently.
-* Improved: 2FA features redesigned and moved to a new panel.
-* Improved: Settings Min–Max validation optimized and shortened.
-* Improved: The old plugin website has been replaced with a new website.
-* Improved: Extreme version lock with P.A. managed separately in settings.
-* Improved: Paid note moved under license key section in integration page.
-* Improved: Legacy version supporting file upgraded to plugin version 6.3.4.
-* Improved: Merging saved settings with default settings improved in class files.
+* **Released on:** 26-Mar-2026
+* **Fixed**
+  * Duplicate element ID errors in OTP form resolved in browser.
+* **Added**
+  * OTP form engaged status displayed via SVG animation.
+  * New option 'Enable the Advance Admin' added in settings.
+  * Option to remove all data of this plugin on deactivation.
+  * Logout option from the 2FA and DSS form added in settings.
+  * New option 'Checkout Form Templates' added in Layout panel.
+  * New feature 'Dynamic Session Shield' added in 2FA & DSS panel.
+  * Advanced settings and pages hidden from general admin dashboard.
+  * Legacy version POT file included in plugin for version switching.
+* **Rectified**
+  * Login process corrected in class files.
+  * Admin identifier corrected in class files.
+  * Corrected the import and restore settings process.
+  * Cursor position in 6 OTP boxes corrected after OTP paste.
+* **Modified**
+  * Beta option for Vanilla JavaScript removed from settings.
+  * Previous license types discontinued; new ones introduced.
+  * All locked features are marked with lock icons in settings.
+  * Reserved option 'useupgrdfiture' removed from all references.
+  * jQuery removed and Vanilla JavaScript implemented permanently.
+* **Improved**
+  * 2FA features redesigned and moved to a new panel.
+  * Settings Min–Max validation optimized and shortened.
+  * The old plugin website has been replaced with a new website.
+  * Extreme version lock with P.A. managed separately in settings.
+  * Paid note moved under license key section in integration page.
+  * Legacy version supporting file upgraded to plugin version 6.3.4.
+  * Merging saved settings with default settings improved in class files.
 
 = 6.3.4 =
-* Released on: 11-Nov-2025
-* Fixed: Several Unicode-related bugs in settings and class files.
-* Rectified: Line background color for better appearance in support code.
-* Modified: Template title HTML code to resolve conflict with admin notice.
-* Improved: Some setting descriptions for better clarity and understanding.
-* Improved: 2FA box type set to auto-popup for a faster and smoother process.
+* **Released on:** 11-Nov-2025
+* **Fixed**
+  * Several Unicode-related bugs in settings and class files.
+* **Rectified**
+  * Line background color for better appearance in support code.
+* **Modified**
+  * Template title HTML code to resolve conflict with admin notice.
+* **Improved**
+  * Some setting descriptions for better clarity and understanding.
+  * 2FA box type set to auto-popup for a faster and smoother process.
 
 = 6.3.3 =
-* Released on: 20-Oct-2025
-* Added: Template notes for successful actions, including cache-clear instructions.
-* Added: Import and export functionality for plugin settings on the Integration page.
-* Rectified: "P.A.*" mark issue corrected in the Ratify Guest tab in QuickServ page.
-* Rectified: Test page generated by the setup wizard optimized for smoother display.
-* Modified: Function name License_Allowed updated for standardization.
-* Modified: Video text and link modified and redirected to the self-hosted page.
-* Modified: "The Exalter Option" renamed to "Exalter Options" in the Integration page.
-* Improved: Added extra protection against direct access on all pages.
-* Improved: Suppressed unnecessary admin notices for cleaner backend pages.
-* Improved: PHP encryption replaced with obfuscation; eval() removed for safety.
-* Improved: Template images, thumbnails, and default data within setup packages.
-* Improved: All submit inputs converted into button tags in client-side scripts.
-* Improved: Setup wizard now auto-installs the demo page instead of runtime loading.
-* Improved: Multiple UI components enhanced to deliver a smoother front-end experience.
+* **Released on:** 20-Oct-2025
+* **Added**
+  * Template notes for successful actions, including cache-clear instructions.
+  * Import and export functionality for plugin settings on the Integration page.
+* **Rectified**
+  * "P.A.*" mark issue corrected in the Ratify Guest tab in QuickServ page.
+  * Test page generated by the setup wizard optimized for smoother display.
+* **Modified**
+  * Function name License_Allowed updated for standardization.
+  * Video text and link modified and redirected to the self-hosted page.
+  * "The Exalter Option" renamed to "Exalter Options" in the Integration page.
+* **Improved**
+  * Added extra protection against direct access on all pages.
+  * Suppressed unnecessary admin notices for cleaner backend pages.
+  * PHP encryption replaced with obfuscation; eval() removed for safety.
+  * Template images, thumbnails, and default data within setup packages.
+  * All submit inputs converted into button tags in client-side scripts.
+  * Setup wizard now auto-installs the demo page instead of runtime loading.
+  * Multiple UI components enhanced to deliver a smoother front-end experience.
 
 = 6.3.2 =
-* Released on: 07-Oct-2025
-* Fixed: 2FA verification initialized from UI before OTP class trigger.
-* Fixed: Load_textdomain_just_in_time notice resolved successfully.
-* Added: Background images with adjustable opacity in both form and backdrop.
-* Added: New facility to choose and apply templates from settings panel.
-* Added: 27 ready-to-use templates for inline and popup display.
-* Added: Client-side developer tools protection for improved security.
-* Added: Option to hide scrollbars in popup templates for clean design.
-* Added: Quickserv submenu introduced for faster access to key options.
-* Added: New control to set notice font color and size in form display.
-* Added: Auto-migration feature from old settings to new configuration.
-* Added: Option to preserve premium settings from false overwriting.
-* Rectified: Internal process in setup wizard rectified in settings module.
-* Rectified: Code to retrieve options optimized for smoother performance.
-* Rectified: OTP validation Ajax nonce and security parameters refined.
-* Rectified: Backdrop alignment and opacity handling corrected in popup.
-* Modified: Simple MD5 password encryption upgraded with hash security.
-* Modified: Dynamic demo file download moved to installation process.
-* Improved: Settings storage combined for faster save and load process.
-* Improved: Default values adjusted to enhance user interface behavior.
-* Improved: 2FA description updated with warning on service downtime.
-* Improved: Popup border aligned with input and button border styling.
-* Improved: Settings panel made lighter and more secure for performance.
-* Improved: Notes section in setup wizard simplified for better clarity.
-* Improved: Contact for feedback and support modified in dashboard area.
+* **Released on:** 07-Oct-2025
+* **Fixed**
+  * 2FA verification initialized from UI before OTP class trigger.
+  * Load_textdomain_just_in_time notice resolved successfully.
+* **Added**
+  * Background images with adjustable opacity in both form and backdrop.
+  * New facility to choose and apply templates from settings panel.
+  * 27 ready-to-use templates for inline and popup display.
+  * Client-side developer tools protection for improved security.
+  * Option to hide scrollbars in popup templates for clean design.
+  * Quickserv submenu introduced for faster access to key options.
+  * New control to set notice font color and size in form display.
+  * Auto-migration feature from old settings to new configuration.
+  * Option to preserve premium settings from false overwriting.
+* **Rectified**
+  * Internal process in setup wizard rectified in settings module.
+  * Code to retrieve options optimized for smoother performance.
+  * OTP validation Ajax nonce and security parameters refined.
+  * Backdrop alignment and opacity handling corrected in popup.
+* **Modified**
+  * Simple MD5 password encryption upgraded with hash security.
+  * Dynamic demo file download moved to installation process.
+* **Improved**
+  * Settings storage combined for faster save and load process.
+  * Default values adjusted to enhance user interface behavior.
+  * 2FA description updated with warning on service downtime.
+  * Popup border aligned with input and button border styling.
+  * Settings panel made lighter and more secure for performance.
+  * Notes section in setup wizard simplified for better clarity.
+  * Contact for feedback and support modified in dashboard area.
 
 = 6.2.4 =
-* Released on: 29-Jul-2025
-* Fixed: An effective bug in the class file for globals has been fixed.
-* Fixed: An user interface bug in Addon service details has been fixed.
-* Added: A major feature as setup wizard has been added in the plugin.
-* Improved: Settings storage feature is replaced with universal storage.
-* Improved: Separate admin url function is replaced with common admin url.
-* Improved: Complete admin panel template has been improved for better look.
-* Rectified: Addon service notes has been rectified in the settings.
-* Rectified: Load demo class file with the same version plugin has been added.
+* **Released on:** 29-Jul-2025
+* **Fixed**
+  * An effective bug in the class file for globals has been fixed.
+  * An user interface bug in Addon service details has been fixed.
+* **Added**
+  * A major feature as setup wizard has been added in the plugin.
+* **Improved**
+  * Settings storage feature is replaced with universal storage.
+  * Separate admin url function is replaced with common admin url.
+  * Complete admin panel template has been improved for better look.
+* **Rectified**
+  * Addon service notes has been rectified in the settings.
+  * Load demo class file with the same version plugin has been added.
 
 = 6.2.3 =
-* Released on: 17-Jul-2025
-* Fixed: Some bugs in form notes and messages has been fixed.
-* Added: Display Short Width Buttons has been added in Layout.
-* Added: Hide Autofill Email Checkbox has been added in Layout.
-* Added: Ability to put customized fonts has been added in Layout.
-* Added: Combine options value has been created to speedup the process.
-* Added: Multilingual phrases has been added in form notes and messages.
-* Improved: Form CSS script has been improved for better look.
-* Improved: 'Remember my email' has been improved to 'Autofill my email'.
-* Modified: Alignment of the 'Remember my email' has been modified.
-* Rectified: Upgrade notes has been rectified in settings.
-* Rectified: Addon service notes has been rectified in settings.
-* Rectified: Sub menu text has been rectified in dashboard menus.
-* Rectified: Clients bottom notes has been removed from settings.
-* Rectified: Some phrases in form notes and messages have been rectified.
+* **Released on:** 17-Jul-2025
+* **Fixed**
+  * Some bugs in form notes and messages has been fixed.
+* **Added**
+  * Display Short Width Buttons has been added in Layout.
+  * Hide Autofill Email Checkbox has been added in Layout.
+  * Ability to put customized fonts has been added in Layout.
+  * Combine options value has been created to speedup the process.
+  * Multilingual phrases has been added in form notes and messages.
+* **Improved**
+  * Form CSS script has been improved for better look.
+  * 'Remember my email' has been improved to 'Autofill my email'.
+* **Modified**
+  * Alignment of the 'Remember my email' has been modified.
+* **Rectified**
+  * Upgrade notes has been rectified in settings.
+  * Addon service notes has been rectified in settings.
+  * Sub menu text has been rectified in dashboard menus.
+  * Clients bottom notes has been removed from settings.
+  * Some phrases in form notes and messages have been rectified.
 
 = 6.2.0 =
-* Released on: 07-Jul-2025
-* Added: Editable form text and notes have been added to the template.
-* Added: Popup box and backdrop blur effect added to the template.
-* Added: OTP form border and color added to the template.
-* Rectified: Popup box z-index supremacy has been rectified in CSS.
-* Rectified: The OTP form checkbox text color has been rectified in CSS.
+* **Released on:** 07-Jul-2025
+* **Added**
+  * Editable form text and notes have been added to the template.
+  * Popup box and backdrop blur effect added to the template.
+  * OTP form border and color added to the template.
+* **Rectified**
+  * Popup box z-index supremacy has been rectified in CSS.
+  * The OTP form checkbox text color has been rectified in CSS.
 
 = 6.1.1 =
-* Released on: 29-Jun-2025
-* Fixed: The mobile menu popup bug has been fixed.
-* Added: Autopopup type for popup box has been added.
-* Added: Show/Hide option for popup box close button has been added.
-* Added: Opecity for all colors has been added in the template.
-* Added: Backdrop color and opacity has been added in the template.
-* Improved: The Protected Roles in the class files has been improved.
+* **Released on:** 29-Jun-2025
+* **Fixed**
+  * The mobile menu popup bug has been fixed.
+* **Added**
+  * Autopopup type for popup box has been added.
+  * Show/Hide option for popup box close button has been added.
+  * Opecity for all colors has been added in the template.
+  * Backdrop color and opacity has been added in the template.
+* **Improved**
+  * The Protected Roles in the class files has been improved.
 
 = 6.0.1 =
-* Released on: 20-May-2025
-* Fixed: The size bug in extreme demo file has been fixed.
-* Fixed: Two code bugs in class file have been fixed.
-* Fixed: A bug in a folder path has been fixed.
-* Rectified: Some integration notes have been rectified.
-* Rectified: Title of the Snippets has been rectified.
-* Improved: The language library file has been improved.
+* **Released on:** 20-May-2025
+* **Fixed**
+  * The size bug in extreme demo file has been fixed.
+  * Two code bugs in class file have been fixed.
+  * A bug in a folder path has been fixed.
+* **Rectified**
+  * Some integration notes have been rectified.
+  * Title of the Snippets has been rectified.
+* **Improved**
+  * The language library file has been improved.
 
 = 6.0.0 =
-* Released on: 11-May-2025
-* Fixed: An update bug in wp_autoupdate.php has been fixed.
-* Fixed: The placement bug in extreme demo file has been fixed.
-* Added: The 2FA features have baeen added.
-* Added: The inline form for OTP has been added.
-* Added: Reset all settings feature has been added.
-* Added: A common external class file has been added.
-* Added: New tab for Layout has been added to Settings.
-* Added: Sharp corner theme has been added to the template.
-* Added: A new Dashboard menu has been created with submenus.
-* Added: Separate pages for integration and shippents have been added.
-* Added: Multiple inline forms, popup links and menus ability has been added.
-* Rectified: The process Log has been rectified.
-* Rectified: The Activity Log page has been rectified.
-* Rectified: The ajax failed response has been rectified.
-* Improved: The switch page has been improved.
-* Improved: Template options have been improved.
-* Improved: The plugin logo and icons have been upgraded.
-* Improved: Wrong attempt limit option has been centralized.
-* Improved: Shortcodes for inline forms and 2FA have been improved.
-* Improved: Verify_User to RWL, Verify_Guest to RWA, Verify_All to RWP.
+* **Released on:** 11-May-2025
+* **Fixed**
+  * An update bug in wp_autoupdate.php has been fixed.
+  * The placement bug in extreme demo file has been fixed.
+* **Added**
+  * The 2FA features have baeen added.
+  * The inline form for OTP has been added.
+  * Reset all settings feature has been added.
+  * A common external class file has been added.
+  * New tab for Layout has been added to Settings.
+  * Sharp corner theme has been added to the template.
+  * A new Dashboard menu has been created with submenus.
+  * Separate pages for integration and shippents have been added.
+  * Multiple inline forms, popup links and menus ability has been added.
+* **Rectified**
+  * The process Log has been rectified.
+  * The Activity Log page has been rectified.
+  * The ajax failed response has been rectified.
+* **Improved**
+  * The switch page has been improved.
+  * Template options have been improved.
+  * The plugin logo and icons have been upgraded.
+  * Wrong attempt limit option has been centralized.
+  * Shortcodes for inline forms and 2FA have been improved.
+  * Verify_User to RWL, Verify_Guest to RWA, Verify_All to RWP.
 
 = 5.3.5 =
-* Released on: 11-April-2025
-* Added: Tutorials videos are added.
-* Rectified: Addon class file connector rectified.
+* **Released on:** 11-April-2025
+* **Added**
+  * Tutorials videos are added.
+* **Rectified**
+  * Addon class file connector rectified.
 
 = 5.2.6 =
-* Released on: 20-March-2025
-* Fixed: Font color bug fixed in popup template.
-* Fixed: Popup headers unusual border bug fixed.
-* Fixed: Popup on back headers toggle bug fixed.
-* Fixed: Plugin twice events trigger bug fixed.
-* Added: Internal process diagnostics system added.
-* Modified: Customize email switch definition modified.
-* Modified: Popup header commands colour modified.
-* Modified: Plugin JS support code modified.
-* Modified: Plugin EventLog design modified.
-* Improved: Send from email address verification improved.
-* Improved: Encrypted variables progress log improved.
+* **Released on:** 20-March-2025
+* **Fixed**
+  * Font color bug fixed in popup template.
+  * Popup headers unusual border bug fixed.
+  * Popup on back headers toggle bug fixed.
+  * Plugin twice events trigger bug fixed.
+* **Added**
+  * Internal process diagnostics system added.
+* **Modified**
+  * Customize email switch definition modified.
+  * Popup header commands colour modified.
+  * Plugin JS support code modified.
+  * Plugin EventLog design modified.
+* **Improved**
+  * Send from email address verification improved.
+  * Encrypted variables progress log improved.
 
 = 5.2.5 =
-* Released on: 17-January-2025
-* Fixed: Cookies expiring error fixed in Addon+ class file.
-* Fixed: Log record reset error fixed in settings file.
-* Fixed: Default value of get option errors fixed in class file.
-* Improved: Login service response improved in Lite class file.
+* **Released on:** 17-January-2025
+* **Fixed**
+  * Cookies expiring error fixed in Addon+ class file.
+  * Log record reset error fixed in settings file.
+  * Default value of get option errors fixed in class file.
+* **Improved**
+  * Login service response improved in Lite class file.
 
 = 5.2.1 =
-* Released on: 08-January-2025
-* Fixed: Many path key errors fixed in settings and class files.
-* Fixed: Many get option errors fixed in settings and class files.
-* Fixed: Auto update details check error fixed in Lite version.
+* **Released on:** 08-January-2025
+* **Fixed**
+  * Many path key errors fixed in settings and class files.
+  * Many get option errors fixed in settings and class files.
+  * Auto update details check error fixed in Lite version.
 
 = 5.2.0 =
-* Released on: 31-December-2024
-* Fixed: A crucial bug fixed in Addon+Prime server class file.
-* Fixed: Addon+Prime file loading bug fixed in Lite version.
-* Fixed: Addon+Prime file reloading bug fixed in upgraded version.
-* Fixed: A bug fixed to show response messages in Lite version.
-* Modified: Addon+Prime feature selection removed from Extreme version.
-* Modified: Addon+Prime class file unloaded from Extreme version.
-* Improved: Checkbox design rectified in plugin settings.
-* Improved: API file is improved to serve Addon+Prime features.
+* **Released on:** 31-December-2024
+* **Fixed**
+  * A crucial bug fixed in Addon+Prime server class file.
+  * Addon+Prime file loading bug fixed in Lite version.
+  * Addon+Prime file reloading bug fixed in upgraded version.
+  * A bug fixed to show response messages in Lite version.
+* **Modified**
+  * Addon+Prime feature selection removed from Extreme version.
+  * Addon+Prime class file unloaded from Extreme version.
+* **Improved**
+  * Checkbox design rectified in plugin settings.
+  * API file is improved to serve Addon+Prime features.
 
 = 5.1.2 =
-* Released on: 22-December-2024
-* Added: Append option added in External CSS.
-* Improved: CSS improved for terms of use and remember email options.
-* Improved: Use external CSS option text and explanation are improved.
+* **Released on:** 22-December-2024
+* **Added**
+  * Append option added in External CSS.
+* **Improved**
+  * CSS improved for terms of use and remember email options.
+  * Use external CSS option text and explanation are improved.
 
 = 5.1.1 =
-* Released on: 20-December-2024
-* Fixed: Bugs fixed in the back support system upgrade.
-* Fixed: Bugs fixed for status codes in Lite version.
-* Fixed: A bug fixed in emailotpauthn_nav_menu_link operation.
-* Added: Addon+Prime features added to Lite version.
-* Added: Addon+Prime API files created to serve in Lite version.
-* Added: OTP attempts log and log file added to review.
-* Added: External CSS script added to manage the complete CSS.
-* Added: An offer added to participate in plugin improvements.
-* Improved: External functions are extended to operate the response messages.
-* Improved: Settings page revised and rearranged for better look.
-* Modified: Modified the response code in the lite version.
+* **Released on:** 20-December-2024
+* **Fixed**
+  * Bugs fixed in the back support system upgrade.
+  * Bugs fixed for status codes in Lite version.
+  * A bug fixed in emailotpauthn_nav_menu_link operation.
+* **Added**
+  * Addon+Prime features added to Lite version.
+  * Addon+Prime API files created to serve in Lite version.
+  * OTP attempts log and log file added to review.
+  * External CSS script added to manage the complete CSS.
+  * An offer added to participate in plugin improvements.
+* **Improved**
+  * External functions are extended to operate the response messages.
+  * Settings page revised and rearranged for better look.
+* **Modified**
+  * Modified the response code in the lite version.
 
 = 5.0.1 =
-* Released on: 22-November-2024
-* Fixed: A bug in the default colors has been fixed.
-* Fixed: Recurring message bug in JavaScript has been fixed.
-* Fixed: Exclude login text from wildcards in token key lock.
-* Fixed: Delayed messaging has been fixed in JavaScript in the Lite version.
-* Added: Added template with some new options.
-* Added: Added new tab as Snippets for support code.
-* Modified: New category created as Automate.
-* Modified: General settings have been modified.
-* Improved: Tabs in the Settings page are separated into blocks.
-* Improved: Six separate boxes have been created for OTP in the authentication popup.
+* **Released on:** 22-November-2024
+* **Fixed**
+  * A bug in the default colors has been fixed.
+  * Recurring message bug in JavaScript has been fixed.
+  * Exclude login text from wildcards in token key lock.
+  * Delayed messaging has been fixed in JavaScript in the Lite version.
+* **Added**
+  * Added template with some new options.
+  * Added new tab as Snippets for support code.
+* **Modified**
+  * New category created as Automate.
+  * General settings have been modified.
+* **Improved**
+  * Tabs in the Settings page are separated into blocks.
+  * Six separate boxes have been created for OTP in the authentication popup.
 
 = 4.8.2 =
-* Released on: 15-November-2024
-* Fixed: Admin unlocked from token key lock.
-* Fixed: Guest and User verification panel activity check.
-* Added: Multi URLs/Pages token key lock with redirected URL.
-* Added: Wildcards in multi URLs entry to lock by token key.
-* Added: Runtime Log and path of process to diagnose issues.
-* Modified: Back support system upgraded to the version 4.7.5
+* **Released on:** 15-November-2024
+* **Fixed**
+  * Admin unlocked from token key lock.
+  * Guest and User verification panel activity check.
+* **Added**
+  * Multi URLs/Pages token key lock with redirected URL.
+  * Wildcards in multi URLs entry to lock by token key.
+  * Runtime Log and path of process to diagnose issues.
+* **Modified**
+  * Back support system upgraded to the version 4.7.5
 
 = 4.7.5 =
-* Released on: 07-November-2024
-* Fixed: Activate/Deactivate sender email notification.
-* Added: Generate username while new user registration.
-* Added: Support code to change the UI content/language.
-* Improved: Instruction message to use the key to upgrade.
+* **Released on:** 07-November-2024
+* **Fixed**
+  * Activate/Deactivate sender email notification.
+* **Added**
+  * Generate username while new user registration.
+  * Support code to change the UI content/language.
+* **Improved**
+  * Instruction message to use the key to upgrade.
 
 = 4.7.3 =
-* Released on: 04-November-2024
-* Fixed: Bug fixed for sending the Registration email.
+* **Released on:** 04-November-2024
+* **Fixed**
+  * Bug fixed for sending the Registration email.
 
 = 4.7.2 =
-* Released on: 19-October-2024
-* Fixed: Sender email address validation error fixed.
+* **Released on:** 19-October-2024
+* **Fixed**
+  * Sender email address validation error fixed.
 
 = 4.7.1 =
-* Released on: 11-October-2024
-* Added: Instructional messages for settings.
-* Added: From email id setup to send OTP mails.
-* Added: From email id validate/invalidate feature.
-* Fixed: Update and error notification from self hosted server.
+* **Released on:** 11-October-2024
+* **Added**
+  * Instructional messages for settings.
+  * From email id setup to send OTP mails.
+  * From email id validate/invalidate feature.
+* **Fixed**
+  * Update and error notification from self hosted server.
 
 = 4.6.6 =
-* Released on: 05-October-2024
-* Added: Help notes in Settings page.
-* Added: Warning message on wrong installation.
-* Improved: Notification about extra use of the plugin.
+* **Released on:** 05-October-2024
+* **Added**
+  * Help notes in Settings page.
+  * Warning message on wrong installation.
+* **Improved**
+  * Notification about extra use of the plugin.
 
 = 4.6.3 =
-* Released on: 24-September-2024
-* Fixed: User verification without login.
-* Fixed: Guest verification without registration.
-* Added: Redirection after verification.
-* Added: Redirected URL Lock with token key.
-* Added: Token key validation and validity period.
-* Added: Divert URL with invalid/expired token key.
-* Improved: Multiple popup with different actions on a page.
-* Improved: Panel activation/deactivation features.
-* Improved: Token key security and features.
-* Upgraded: Update feature with hosting server.
+* **Released on:** 24-September-2024
+* **Fixed**
+  * User verification without login.
+  * Guest verification without registration.
+* **Added**
+  * Redirection after verification.
+  * Redirected URL Lock with token key.
+  * Token key validation and validity period.
+  * Divert URL with invalid/expired token key.
+* **Improved**
+  * Multiple popup with different actions on a page.
+  * Panel activation/deactivation features.
+  * Token key security and features.
+  * Update feature with hosting server.
 
 = 4.5.2 =
-* Released on: 19-August-2024
-* Modified: Settings and enryption process.
-* Improved: Update feature with hosting server.
+* **Released on:** 19-August-2024
+* **Modified**
+  * Settings and enryption process.
+* **Improved**
+  * Update feature with hosting server.
 
 = 4.2.5 =
-* Released on: 12-August-2024
-* Fixed: Some text in captions and details.
-* Fixed: Update bugs with hosting server.
-* Improved: Addon related facilities.
+* **Released on:** 12-August-2024
+* **Fixed**
+  * Some text in captions and details.
+  * Update bugs with hosting server.
+* **Improved**
+  * Addon related facilities.
 
 = 4.2.1 =
-* Released on: 05-August-2024
-* New Features:
-* Registration with Email and OTP only.
-* Email verification of guest users without registration.
-* Verification of registered users without login.
-* Custom body color option for popup box.
-* Re-verification of email for logged in users.
-* Option to block specific email addresses.
-* New email features with blocked and allowed email provider domains.
-
-* Optimizations:
-* Encrypted OTP for server side security.
-* Minimal processing to optimize performance.
-* Cleaner for garbage left in incomplete process.
-* Option to switch the preferred version between previous or latest.
-
-* Modifications:
-* New popup box design and theme.
-* External functions with more features.
-* Settings have been organized into tabs.
+* **Released on:** 05-August-2024
+* **Added**
+  * Registration with Email and OTP only.
+  * Email verification of guest users without registration.
+  * Verification of registered users without login.
+  * Custom body color option for popup box.
+  * Re-verification of email for logged in users.
+  * Option to block specific email addresses.
+  * New email features with blocked and allowed email provider domains.
+* **Modified**
+  * New popup box design and theme.
+  * External functions with more features.
+  * Settings have been organized into tabs.
+* **Improved**
+  * Encrypted OTP for server side security.
+  * Minimal processing to optimize performance.
+  * Cleaner for garbage left in incomplete process.
+  * Option to switch the preferred version between previous or latest.
 
 = 2.8.7 =
-* Released on: 10-May-2024
-* Modified: Plugin auto upgradation system is modified.
+* **Released on:** 10-May-2024
+* **Modified**
+  * Plugin auto upgradation system is modified.
 
 = 2.8.6 =
-* Improved: Plugin auto upgradation system is improved.
+* **Improved**
+  * Plugin auto upgradation system is improved.
 
 = 2.8.4 =
-* Included: Self hosted plugin server included.
+* **Included**
+  * Self hosted plugin server included.
 
 = 2.8.2 =
-* Fixed: Damaged css is re-rectified.
-* Fixed: Jquery file is included.
+* **Fixed**
+  * Damaged css is re-rectified.
+  * Jquery file is included.
 
 = 2.7.8 =
-* Fixed: Damaged css is rectified.
-* Fixed: Pop-up code is rectified.
-* Modified: Pop-up timing is modified.
+* **Fixed**
+  * Damaged css is rectified.
+  * Pop-up code is rectified.
+* **Modified**
+  * Pop-up timing is modified.
 
 = 2.7.6 =
-* Added: Help desk for rating request is added.
-* Fixed: All unnecessary admin notices are removed from settings page.
+* **Added**
+  * Help desk for rating request is added.
+* **Fixed**
+  * All unnecessary admin notices are removed from settings page.
 
 = 2.7.4 =
-* Fixed: The verification title issue in a pop up is rectified.
+* **Fixed**
+  * The verification title issue in a pop up is rectified.
 
 = 2.7.3 =
-* Modified: Plugin extensions are modified.
+* **Modified**
+  * Plugin extensions are modified.
 
 = 2.6.8 =
-* Fixed: Extra whitespace problem with UPDRAFT backup.
+* **Fixed**
+  * Extra whitespace problem with UPDRAFT backup.
 
 = 2.6.4 =
-* Fixed: Inbuilt js script to display the popups.
-* Fixed: Login/verify popups title rectified.
+* **Fixed**
+  * Inbuilt js script to display the popups.
+  * Login/verify popups title rectified.
 
 = 2.4.6 =
-* Fixed: WP email and SMTP setup.
-* Improved: Wording of some insturctions in plugin setup is improved.
+* **Fixed**
+  * WP email and SMTP setup.
+* **Improved**
+  * Wording of some insturctions in plugin setup is improved.
 
 = 2.4.2 =
 * Released on: 02-July-2023
@@ -778,3 +934,4 @@ Send suggestions or issues to:
 == Notes ==
 
 This is the Lite version with advanced features included for exploration.
+Visit the [plugin homepage](https://eotpa.cs7.in/) to discover everything available across editions.
