@@ -2,10 +2,10 @@
 # This file is distributed under the same license as the Email OTP Authenticator package.
 msgid ""
 msgstr ""
-"Project-Id-Version: Email OTP Authenticator 6.4.1\n"
+"Project-Id-Version: Email OTP Authenticator 6.4.4\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/email-otp-"
 "authenticator\n"
-"POT-Creation-Date: 2026-04-21 09:30:41+00:00\n"
+"POT-Creation-Date: 2026-06-03 21:05:48+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -17,7 +17,7 @@ msgstr ""
 msgid "Test Page"
 msgstr ""
 
-#. #-#-#-#-#  email-otp-authenticator.pot (Email OTP Authenticator 6.4.1)  #-#-#-#-#
+#. #-#-#-#-#  email-otp-authenticator.pot (Email OTP Authenticator 6.4.4)  #-#-#-#-#
 #. Plugin Name of the plugin/theme
 #: email-otp-authenticator.php:189 email-otp-authenticator.php:393
 #: email-otp-authenticator.php:394 lib/emailotpauthn-external-vjs-class.php:28
@@ -144,18 +144,6 @@ msgstr ""
 #: email-otp-authenticator.php:450 email-otp-authenticator.php:465
 #: email-otp-authenticator.php:477
 msgid "You do not have sufficient permissions to access this page."
-msgstr ""
-
-#: lib/emailotpauthn-class.php:2
-msgid "Welcome to Security Verification"
-msgstr ""
-
-#: lib/emailotpauthn-class.php:2
-msgid "Protected by Advanced 2FA Protection."
-msgstr ""
-
-#: lib/emailotpauthn-class.php:2
-msgid "Powered by Email OTP Authenticator."
 msgstr ""
 
 #: lib/emailotpauthn-external-vjs-class.php:15 lib/settings.php:2109
@@ -440,6 +428,10 @@ msgstr ""
 msgid "Damaged response received"
 msgstr ""
 
+#: lib/emailotpauthn-external-vjs-class.php:85
+msgid "Session Expired! Enter OTP sent to your email"
+msgstr ""
+
 #: lib/settings.php:235
 msgid "Email OTP Authenticator Settings"
 msgstr ""
@@ -505,7 +497,9 @@ msgid "ENTERPRISE DEMO"
 msgstr ""
 
 #: lib/settings.php:832
-msgid "Unlock all Enterprise features%1$susing this Demo for evaluation."
+msgid ""
+"Unlock all Enterprise features%1$sby activating this option to "
+"use%1$spremium tools without upgrading."
 msgstr ""
 
 #: lib/settings.php:832
@@ -515,9 +509,7 @@ msgid ""
 msgstr ""
 
 #: lib/settings.php:832
-msgid ""
-"Use CORE and premium features without upgrading %1$sto verify compatibility "
-"& performance on your website."
+msgid "Now enjoy both CORE and premium features."
 msgstr ""
 
 #: lib/settings.php:836
@@ -2759,7 +2751,7 @@ msgstr ""
 
 #. Description of the plugin/theme
 msgid ""
-"An advanced OTP-powered plugin for Login, Registration, 2FA Protection and "
+"A lightweight OTP-powered plugin for Login, Registration, 2FA Protection and "
 "Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE."
 msgstr ""
 

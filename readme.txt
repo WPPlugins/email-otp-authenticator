@@ -1,81 +1,43 @@
-=== Email OTP Authenticator – Login, Register, 2FA & Session Lock ===
+=== Email OTP Authenticator – Login, Register & 2FA ===
 Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan  
 Tags: Email OTP, OTP login, Passwordless login, WordPress 2FA, Session security, Authentication plugin, WordPress security, Email verification, Login security, Two factor authentication, WordPress login plugin, OTP authentication
 Tested up to: 7.0
-Stable tag: 6.4.1
+Stable tag: 6.4.4
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A lightweight OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
+A Lightweight OTP Plugin for Login, Registration, 2FA, Email & Session Verification. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
 
 == Description ==
 
-**Email OTP Authenticator** is a lightweight authentication plugin for WordPress that combines passwordless login, quick registration, optional 2FA and session protection into one flexible solution.
-
-Built using independent security layers instead of a monolithic system, the plugin loads only the required components during use to keep runtime execution compact and avoid external service dependency.
-
-== Delivering these key benefits: ==
-* Reduce login friction
-* Increase signup conversions
-* Reduce password reset requests
-* Strengthen multi-layered website security
-* Enhance user trust with secure authentication
-
-Designed to make WordPress authentication faster, smarter and more secure.
+**Email OTP Authenticator** is a lightweight OTP-based authentication plugin for WordPress built for passwordless login and quick registration, with some optional features such as 2FA, Email Verification, and Session Verification.
 
 ---
 
-== Authentication Layers ==
-
-The plugin is engineered around three dedicated security Layers:
-
-**Access Layer**
-
-Handles secure user entry through passwordless authentication.
-
-Features:
+**Main Features:**
 * OTP Login
 * OTP Registration
-* Guest Verification
-* Email authorization
-* Fast Authentication Flow
+* Email Verification
+* Session Verification
+* Two-Step Verification
 
-**Validation Layer**
 
-Adds identity confirmation and verification controls.
-
-Features:
-* New Device detection
-* Auto-popup with UI lock
-* Parallel login validation
-* Two-Factor Authentication
-* Login Validity Enforcement
-
-**Security Layer**
-
-Protects active sessions and detects abnormal activity.
-
-Features:
-* Dynamic Session Shield
-* Session Validity Check
-* Session Inactivity Lock
-* Adaptive 2FA Enforcement
-* Suspicious Activity Guard
+**Zero Dependency:**
+* Lightweight architecture
+* No external APIs required
+* Self-hosted OTP validation
+* Pure Vanilla JS Framework
+* Self - contained operations
 
 ---
 
 == Lightweight By Design ==
 
-Built to stay lightweight.
-
 Although the complete package includes templates, images and supporting resources for setup and compatibility, the actual authentication runtime remains compact.
 
-* Admin Browser Load: ~97 KB
-* Admin PHP Runtime: ~564 KB
 * **Frontend Browser Load: ~68 KB**
-* **Frontend PHP Runtime: ~274 KB**
 * Templates & visual assets: ~2.1 MB
 * Distribution package (zipped): ~2.3 MB
 * Distribution package (unzipped): ~3.6 MB
@@ -88,32 +50,15 @@ No external APIs, frameworks or unnecessary scripts.
 
 ---
 
-== Key Highlights ==
-
-* **Quick Login & Signup** – Instant, easy, and password-free; Login & signup with OTP.
-* **Built-in Two-Factor Authentication** – Additional identity protection layer.
-* **Verified Access Control** – Verify visitors without account for access to restricted pages.
-* **Adaptive Session Shield** – Intelligent session protection engine.
-* **Zero External Dependency** – Works without third-party services.
-* **Modern Vanilla JavaScript** – No jQuery dependency.
-* **Flexible Integration Options** – Add authentication anywhere.
-* **Complete Admin Control** – Fine-tune authentication behavior.
-* **Built-in Interface System** – Attractive ready-to-use templates.
-* **Lightweight & Fast** – Optimized for performance.
-
----
-
 == Flexible Integration Options ==
 
 Add authentication forms anywhere on your website using simple integration methods.
 
-Integration methods include:
-
-* Shortcode integration (auto-popup, popup or inline forms)
-* Menu trigger integration (popup forms)
-* Redirect support for auto-popup & inline form pages
-* Multiple forms on the same page
-* Easy setup without coding complexity
+* Use OTP Forms via Menu
+* Use OTP Forms via Shortcode
+* Works smoothly on pages and posts
+* Support multiple forms on the same page
+* Supports different actions for different forms
 
 ---
 
@@ -128,46 +73,6 @@ Easy-to-apply modern designs that match your website style, with options to cust
 == Complete Admin Control ==
 
 Customize authentication behavior, layout options, security restrictions and verification rules with ease. Admins gain complete control over user access and interaction across the website.
-
----
-
-== Zero External Dependency ==
-
-Run a complete authentication system without relying on any third-party services.
-
-* Full data control
-* Standalone operation
-* No external APIs required
-* Self-hosted OTP processing
-* Reliable authentication flow
-
----
-
-== Modern Architecture ==
-
-Built using modern development practices:
-
-* Vanilla JavaScript implementation (no jQuery)
-* Modular resource loading
-* Secure token validation
-* Compact runtime execution
-* Optimized performance structure
-
----
-
-== Ideal Use Cases ==
-
-This plugin is ideal for:
-
-* Membership websites
-* WooCommerce stores
-* SaaS dashboards
-* Community platforms
-* Agencies managing client websites
-* Developers needing flexible authentication
-* Beginners and small websites needing simple security
-
-Designed to scale from beginner websites to enterprise environments.
 
 ---
 
@@ -321,6 +226,19 @@ No. The plugin works completely independently without requiring any external aut
 
 == Changelog ==
 
+= 6.4.4 =
+* **Released on:** 05 Jun 2026
+* **Fixed**
+  * Fixed an issue in email submission error handling.
+  * Corrected 2FA label font colors to match the selected template.
+* **Modified**
+  * Documentation links updated and aligned with help pages.
+* **Improved**
+  * Optimized compatibility for WooCommerce HPOS.
+  * Enhanced the session expiration message in OTP forms.
+  * Inline OTP forms now auto-scroll to the center of the screen.
+  * Handling of server downtime conditions in the demo class file.
+ 
 = 6.4.1 =
 * **Released on:** 29-Apr-2026
 * **Fixed**

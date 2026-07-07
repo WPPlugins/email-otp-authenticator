@@ -87,7 +87,7 @@ function emailotpauthn_formtexts(){
 		if(isset($formtexts) && !empty($formtexts)){
 			$countsavednoticentxts = count($savednoticentxts);
 			$countformtexts = count($formtexts);
-			if($countsavednoticentxts < count($formtexts)){
+			if($countsavednoticentxts < $countformtexts){
 				if($countsavednoticentxts < 67) {
 					$formtexts[66][2] = $savednoticentxts[64];
 					$savednoticentxts[64] = $formtexts[64][2];

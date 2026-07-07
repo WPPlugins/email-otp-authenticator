@@ -3,9 +3,9 @@
  * Plugin Name: Email OTP Authenticator
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
- * Description: An advanced OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
+ * Description: A lightweight OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
  * Tested up to: 7.0
- * Version: 6.4.1
+ * Version: 6.4.4
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -18,6 +18,7 @@
  * @package email-otp-authenticator
  */
 if ( ! defined( 'ABSPATH' ) ) exit; // Exit if accessed directly
+add_action("before_woocommerce_init",function() {if ( class_exists("\Automattic\WooCommerce\Utilities\FeaturesUtil" ) ) { \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility("custom_order_tables",__FILE__,true); }	});
 $classfile = 'emailotpauthn-class.php';
 if( !class_exists( 'emailotpauthn' ) ) {
 	
