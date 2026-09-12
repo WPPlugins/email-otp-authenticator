@@ -184,7 +184,7 @@ h1 {
 
 
 <div id="eotpatmplBtnContainer">
-  <button class="eotpatmplbtn" onclick="eotpatmplfilterSelection('all')"><?php esc_html_e("All","email-otp-authenticator"); ?></button>
+  <button class="eotpatmplbtn" onclick="eotpatmplfilterSelection('all')" id="eotpatmplbtnall"><?php esc_html_e("All","email-otp-authenticator"); ?></button>
   <button class="eotpatmplbtn" onclick="eotpatmplfilterSelection('sharp')"><?php esc_html_e("Sharp","email-otp-authenticator"); ?></button>
   <button class="eotpatmplbtn" onclick="eotpatmplfilterSelection('curved')"><?php esc_html_e("Curved","email-otp-authenticator"); ?></button>
   <button class="eotpatmplbtn" onclick="eotpatmplfilterSelection('blur')"><?php esc_html_e("Blur","email-otp-authenticator"); ?></button>
@@ -232,7 +232,13 @@ h1 {
   </div>
 </div>
 <script>
-//eotpatmplfilterSelection("all")
+eotpatmpltloadall();
+
+function eotpatmpltloadall(){
+	eotpatmplfilterSelection("all");
+	document.getElementById("eotpatmplbtnall").className += " active";
+}
+
 function eotpatmplfilterSelection(c) {
 	var defaulteotpatmplnote = document.getElementById("defaulteotpatmplnote");
 	var eotpatmplprebtn = document.getElementById("eotpatmplprebtn");
@@ -341,17 +347,17 @@ for (var i = 0; i < eotpatmplbtns.length; i++) {
 }
 
 // Add active class to the current template button (highlight it)
-var eotpatmplaply = document.getElementsByClassName("eotpatmplaply");
-for (var i = 0; i < eotpatmplaply.length; i++) {
-  eotpatmplaply[i].addEventListener("click", function(){
-	var rplctmpl = confirm("<?php esc_html_e("Are you sure to REPLACE the current template.?","email-otp-authenticator"); ?>");
-	if((rplctmpl?1:0)==1){
-		var current = document.getElementsByClassName("eotpatmplaply active");
-		if(current.length > 0) current[0].className = current[0].className.replace(" active", "");
-		this.className += " active";
-		eotpa_applytmpl(this);
-	}
-  });
+var eotpatmplaply = document.getElementsByClassName("eotpatmplaply"); 
+for(var i = 0; i < eotpatmplaply.length; i++){ 
+	eotpatmplaply[i].addEventListener("click", async function(){ 
+		var eotpa_rplctmpl = await emailotpauthn_popup_modal("Replace Template","Are you sure about REPLACING the current template.?","Yes/No","51"); 
+		if(eotpa_rplctmpl === "Yes"){ 
+			var eotpa_current = document.getElementsByClassName("eotpatmplaply active"); 
+			if(eotpa_current.length > 0) eotpa_current[0].className = eotpa_current[0].className.replace(" active",""); 
+			this.className += " active"; 
+			eotpa_applytmpl(this); 
+		} 
+	}); 
 }
 //*
 function eotpa_applytmpl(eotpatmpl_btn){
@@ -388,19 +394,20 @@ function eotpa_applytmpl(eotpatmpl_btn){
 	request.send('action=emailotpauthntmplaply&emailotpauthntmplsecurity=<?php esc_html_e( wp_create_nonce("emailotpauthn_filed_once_tmplval") ); ?>&applyid=' + eotpatmplid.toString());
 }
 function show_eotpatmplapplymsg(eotpatmplmsgval,eotpatmplbtn,eotpatmplmsgtype=0){
-	var defaulteotpatmplnote = document.getElementById("defaulteotpatmplnote");
-	var defaulteotpatmplmsg = document.getElementById('defaulteotpatmplmsg');
+	//var defaulteotpatmplnote = document.getElementById("defaulteotpatmplnote");
+	//var defaulteotpatmplmsg = document.getElementById('defaulteotpatmplmsg');
 	if(eotpatmplmsgtype==0){
-		defaulteotpatmplmsg.style.color = "#880000";
+		//defaulteotpatmplmsg.style.color = "#880000";
+		emailotpauthn_popup_modal("<?php esc_html_e("Template Failed","email-otp-authenticator"); ?>",eotpatmplmsgval,"<?php esc_html_e("OK","email-otp-authenticator"); ?>",71);
 	} else {
-		defaulteotpatmplmsg.style.color = "#006600";
+		//defaulteotpatmplmsg.style.color = "#006600";
 		eotpatmplbtn.innerText = "<?php esc_html_e("Applied","email-otp-authenticator"); ?>";
 		eotpatmplbtn.disabled = true;
+		emailotpauthn_popup_modal("<?php esc_html_e("Template Applied","email-otp-authenticator"); ?>",eotpatmplmsgval,"<?php esc_html_e("OK","email-otp-authenticator"); ?>",61);
 	}
-	defaulteotpatmplmsg.innerText = eotpatmplmsgval;
-	defaulteotpatmplnote.style.display = "block";
-	defaulteotpatmplnote.scrollIntoView({behavior: 'smooth',block: 'center'});
-
+	//defaulteotpatmplmsg.innerText = eotpatmplmsgval;
+	//defaulteotpatmplnote.style.display = "block";
+	//defaulteotpatmplnote.scrollIntoView({behavior: 'smooth',block: 'center'});
 }
 function disable_all_eotpatmplelms(isdisablethem=false){
 	var eotpatmplmain = document.getElementById('eotpatmplmain');
@@ -419,5 +426,6 @@ function closeeotpamodal(){
 	eotpamodal.style.display = "none";
 }
 </script>
+<script src="<?php echo plugin_dir_url(__FILE__); ?>lib/js/emailotpauthn-popup-modal.js"></script>
 
 </div>

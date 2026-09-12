@@ -2,17 +2,17 @@
 Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan  
 Tags: Email OTP, OTP login, Passwordless login, WordPress 2FA, Session security, Authentication plugin, WordPress security, Email verification, Login security, Two factor authentication, WordPress login plugin, OTP authentication
-Tested up to: 7.0
-Stable tag: 6.4.4
+Tested up to: 7.1
+Stable tag: 6.5.0
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A Lightweight OTP Plugin for Login, Registration, 2FA, Email & Session Verification. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
+A Lightweight OTP-based Plugin for Login, Registration, 2FA with Email & Session Verification. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
 
 == Description ==
 
-**Email OTP Authenticator** is a lightweight OTP-based authentication plugin for WordPress built for passwordless login and quick registration, with some optional features such as 2FA, Email Verification, and Session Verification.
+**Email OTP Authenticator** is a lightweight OTP-based authentication plugin for WordPress, designed to deliver OTPs via email for passwordless login and quick registration, along with useful features such as 2FA, Email Verification, and Session Timeout. These features can be configured to suit your needs.
 
 ---
 
@@ -30,6 +30,14 @@ A Lightweight OTP Plugin for Login, Registration, 2FA, Email & Session Verificat
 * Self-hosted OTP validation
 * Pure Vanilla JS Framework
 * Self - contained operations
+
+
+**Admin Friendly:**
+* Templates for Design
+* Presets for Beginners
+* Basic Mode for Skilled
+* Advanced for the Experts
+* Snippets for the Developers
 
 ---
 
@@ -106,20 +114,18 @@ Works smoothly with popular WordPress tools:
 
 ---
 
-== Basic Mode and Advanced Features ==
+[See the plugin intro video (version:5.2.6)](https://youtu.be/uxmdxKb2vTI)
 
-Explore the default **basic mode** screenshots below, designed to be simple and beginner-friendly for non-technical admins. For screenshots of advanced integrations, customization, and extended functionality, visit the [Plugin Showcase](https://eotpa.cs7.in/docs/showcase.htm).
+[youtube http://www.youtube.com/watch?v=uxmdxKb2vTI]
 
 ---
 
 == Screenshots ==
 
-01. Form Templates
-02. Default Template
-03. General & Layout
-04. Login & Register
-05. 2FA & DSS
-06. Email Settings
+01. Default Template
+02. Preset Settings
+03. Setup Wizard
+04. Form Templates
 
 **Credits:** Templates include lightweight images and patterns from [freepik.com](https://freepik.com/), [fffuel.co](https://fffuel.co/), and [pattern.monster](https://pattern.monster/).
 
@@ -225,6 +231,16 @@ No. The plugin works completely independently without requiring any external aut
 ---
 
 == Changelog ==
+= 6.5.0 =
+* **Released on:** 07 Sept 2026
+* **Fixed**
+  * Warnings related to 3 undefined PHP variables in the settings file.
+  * Undefined variable errors in Lite and Business edition class files.
+* **Added**
+  * New major feature, Presets, to the settings for beginners.
+* **Improved**
+  * All messages and prompts in the settings file to use the new modal system.
+  * Wipe data and garbage cleanup limited to once every 24 hours.
 
 = 6.4.4 =
 * **Released on:** 05 Jun 2026
@@ -238,7 +254,7 @@ No. The plugin works completely independently without requiring any external aut
   * Enhanced the session expiration message in OTP forms.
   * Inline OTP forms now auto-scroll to the center of the screen.
   * Handling of server downtime conditions in the demo class file.
- 
+
 = 6.4.1 =
 * **Released on:** 29-Apr-2026
 * **Fixed**
@@ -844,8 +860,7 @@ Initial release.
 == Support ==
 
 Feedback helps improve this plugin.
-Send suggestions or issues to:
-[Mr.Chandan.Shrivastava@gmail.com](mailto:Mr.Chandan.Shrivastava@gmail.com)
+Send suggestions or issues to: [Mr.Chandan.Shrivastava@gmail.com](mailto:Mr.Chandan.Shrivastava@gmail.com)
 
 ---
 

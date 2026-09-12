@@ -261,6 +261,7 @@ if (!class_exists("emailotpauthnFront")) {
 				"extrnltxt_063"=>$extrnlcvrbl[63],
 				"extrnltxt_064"=>$extrnlcvrbl[64],
 				"extrnltxt_066"=>$extrnlcvrbl[66],
+				"extrnltxt_071"=>$extrnlcvrbl[71],
 				"extrnlsection"=>emailotpauthn_license_allowed(true)
 			);
 

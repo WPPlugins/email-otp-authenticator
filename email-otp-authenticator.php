@@ -4,8 +4,8 @@
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: A lightweight OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
- * Tested up to: 7.0
- * Version: 6.4.4
+ * Tested up to: 7.1
+ * Version: 6.5.0
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -43,7 +43,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			add_action('admin_footer', array(&$this, 'emailotpauthn_add_deactivation_query'));
 			//add_action('admin_bar_menu', array(&$this,'toolbar_link_to_emailotpauthn'), 999 );
 			add_action("wp_ajax_emailotpauthntmplaply", [ &$this, "emailotpauthn_tmplaply_action", ] ); // for logged-in users only.
-			add_action("wp_ajax_emailotpauthntpaction", [ &$this, "emailotpauthn_testpage_action", ] ); // for logged-in users only.
+			add_action("wp_ajax_emailotpauthngapaction", [ &$this, "emailotpauthn_generate_additional_page", ] ); // for logged-in users only.
 			add_action("admin_post_emailotpauthnsettings", [ &$this, "emailotpauthn_update_settings", ] );
 			if ( ! defined( 'EMAILOTPAUTHN_PLUGIN_DIR_URL' ) ) define('EMAILOTPAUTHN_PLUGIN_DIR_URL', plugin_dir_url( __FILE__ ));
 		} // END public function __construct
@@ -123,11 +123,11 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			if($is_emailotpauthn_settingsdetls) emailotpauthn_settingsdetails();
 		}
 		/**
-		 * hook to add link under adminmenu bar
+		 * hook to apply the template actions.
 		 */
 		public function emailotpauthn_tmplaply_action()
 		{
-			if (wp_doing_ajax()) { check_ajax_referer("emailotpauthn_filed_once_tmplval", "emailotpauthntmplsecurity"); } // First check the nonce, if it fails the function will break*emailotpauthntpaction&
+			if (wp_doing_ajax()) { check_ajax_referer("emailotpauthn_filed_once_tmplval", "emailotpauthntmplsecurity"); } // First check the nonce, if it fails the function will break*emailotpauthntmplaply&
 			$eotpa_applyid = sanitize_text_field($_POST["applyid"]);
 			if(!isset($eotpa_applyid)) $eotpa_applyid = 0;
 			if(empty($eotpa_applyid)) $eotpa_applyid = 0;
@@ -163,64 +163,103 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			wp_die();
 		}
 		/**
-		 * hook to add link under adminmenu bar
+		 * hook to manage addtional pages.
 		 */
-		public function emailotpauthn_testpage_action()
+		public function emailotpauthn_generate_additional_page()
 		{
-			if (wp_doing_ajax()) { check_ajax_referer("emailotpauthn_filed_once_tpval", "emailotpauthntpsecurity"); } // First check the nonce, if it fails the function will break*emailotpauthntpaction&
+			if (wp_doing_ajax()) { check_ajax_referer("emailotpauthn_filed_once_gapval", "emailotpauthngapsecurity"); } // First check the nonce, if it fails the function will break*emailotpauthngapaction&
 			$eotpa_generate = sanitize_text_field($_POST["generate"]);
 			if(!isset($eotpa_generate)) $eotpa_generate = 0;
 			if(empty($eotpa_generate)) $eotpa_generate = 0;
-			$eotpa_testpage_generated = false;
-			if($eotpa_generate == 1){
-				$eotpa_plugin_version = str_replace('.', '', EMAILOTPAUTHN_PLUGIN_VERSION);
-				$tmpltadon_integration = $this->emailotpauthn_demo_integration("https://eotpa.cs7.in/api_server/emailotpauthn-class-enterprise_demo_" . $eotpa_plugin_version . ".txt");
-				$eotpa_testpage_path = "";
-				$eotpa_testpage_slug = EMAILOTPAUTHN_TESTPAGE_SLUG;
-				$eotpa_testpage = get_page_by_path( $eotpa_testpage_slug );
-				if(isset($eotpa_testpage) && !empty($eotpa_testpage)){
-					$eotpa_testpage_id = $eotpa_testpage->ID;
-					$eotpa_testpage_path = get_permalink($eotpa_testpage_id);
-					if(!isset($eotpa_testpage_path) || empty($eotpa_testpage_path)){
-						$eotpa_testpage_path = "";
-					} else {
-						$eotpa_testpage_generated = true;
+			$eotpa_additional_page_generated = false;
+			$responsstr = json_encode([ "status" => 0, "pageid" => 0, "pagelink" => "", "response" => "Invalid Generate Code.", "integration" => "", ]);
+			if($eotpa_generate > 0){
+				$eotpa_additional_page_path = "";
+				$eotpa_additional_page_slug = "";
+				$eotpa_additional_page_name = "";
+				$eotpa_additional_page_id = 0;
+				$tmpltadon_integration = "";
+				if($eotpa_generate == 1 || $eotpa_generate == 4){
+					$eotpa_additional_page_name = "Test";
+					$eotpa_additional_page_slug = EMAILOTPAUTHN_TESTPAGE_SLUG;
+					if($eotpa_generate == 1){
+						$eotpa_plugin_version = str_replace('.', '', EMAILOTPAUTHN_PLUGIN_VERSION);
+						$tmpltadon_integration = $this->emailotpauthn_demo_integration("https://eotpa.cs7.in/api_server/emailotpauthn-class-enterprise_demo_" . $eotpa_plugin_version . ".txt");
 					}
-				} else {
-					$eotpa_post_content = '<div style="width:700px;"><h2 style="text-align:center;">'.esc_html__("Test Page","email-otp-authenticator").'</h2><p style="text-align:center;font-weight:bold;"><span style="font-size:1.2em;">'.esc_html__("Email OTP Authenticator","email-otp-authenticator").'</span><br><span>'.esc_html__("Effects may not be visible while logged in.","email-otp-authenticator").'</span></p><p style="margin-top:40px;"><strong>'.sprintf(esc_html__("Click on %1\$sThis Link%2\$s to open the OTP popup.","email-otp-authenticator"),'[email_otp_authn title="','"]').'</strong><br>'.esc_html__("This OTP popup is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn title="'.esc_html__("This Link","email-otp-authenticator").'"&#x5d;</code></p><p style="margin-top:40px;"><strong>'.esc_html__("Below is the inline OTP form,","email-otp-authenticator").'</strong><br>'.esc_html__("This inline OTP form is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn type="inline"&#x5d;</code></p><div style="margin-top:40px;width:100%;display:flex;justify-content:center;">[email_otp_authn type="inline"]</div><p style="margin-top:60px;margin-bottom:60px;">'.sprintf(esc_html__("Log in as an admin to access the %1\$sLayout tab%2\$s to customize the template. And, visit the %1\$sIntegration page%2\$s for step-by-step instructions on using the menu or shortcode.","email-otp-authenticator"),'<strong>','</strong>').'</p><p style="text-align:center;font-weight:bold;font-size:1.5em;">'.esc_html__("Thank you for choosing this advanced plugin.","email-otp-authenticator").'</p></div>';
-
-					$eotpa_testpage_id = wp_insert_post(
-						array(
-						'comment_status' => 'close',
-						'ping_status'    => 'close',
-						'post_author'    => 1,
-						'post_title'     => ucwords("EOTPA Test Page"),
-						'post_name'      => EMAILOTPAUTHN_TESTPAGE_SLUG,
-						'post_status'    => 'publish',
-						'post_content'   => $eotpa_post_content,
-						'post_type'      => 'page',
-						'post_parent'    => 0,
-						)
-					);
-					if(is_wp_error($eotpa_testpage_id)) $eotpa_testpage_id = 0;
-					if($eotpa_testpage_id > 0){
-						$eotpa_testpage_path = get_permalink($eotpa_testpage_id);
-						if(!isset($eotpa_testpage_path) || empty($eotpa_testpage_path)){
-							$eotpa_testpage_path = "";
-						} else {
-							$eotpa_testpage_generated = true;
-						}
+				}elseif($eotpa_generate == 2 || $eotpa_generate == 5){
+					$eotpa_additional_page_name = "Login";
+					$eotpa_additional_page_slug = EMAILOTPAUTHN_LOGINPAGE_SLUG;
+				}elseif($eotpa_generate == 3 || $eotpa_generate == 6){
+					$eotpa_additional_page_name = "Register";
+					$eotpa_additional_page_slug = EMAILOTPAUTHN_REGISTERPAGE_SLUG;
+				}
+				$eotpa_additional_page = get_page_by_path( $eotpa_additional_page_slug );
+				if(isset($eotpa_additional_page) && !empty($eotpa_additional_page)){
+					$eotpa_additional_page_id = $eotpa_additional_page->ID;
+					$eotpa_additional_page_path = get_permalink($eotpa_additional_page_id);
+					if(!isset($eotpa_additional_page_path) || empty($eotpa_additional_page_path)){
+						$eotpa_additional_page_path = "";
+					} else {
+						$eotpa_additional_page_generated = true;
 					}
 				}
-			}
-			if($eotpa_testpage_generated){
-				$responsstr = json_encode([ "status" => 1, "pageid" => $eotpa_testpage_id, "pagelink" => $eotpa_testpage_path, "response" => "Successfully generated the test page.", "integration" => $tmpltadon_integration, ]);
-			} else {
-				$responsstr = json_encode([ "status" => 0, "pageid" => 0, "pagelink" => "", "response" => "Unable to generate the test page.", "integration" => $tmpltadon_integration, ]);
+				if($eotpa_generate == 1 || $eotpa_generate == 2 || $eotpa_generate == 3){
+					if($eotpa_additional_page_generated == false){
+						if($eotpa_generate == 1){
+							$eotpa_post_content = '<div style="width:700px;"><h2 style="text-align:center;">'.esc_html__("Test Page","email-otp-authenticator").'</h2><p style="text-align:center;font-weight:bold;"><span style="font-size:1.2em;">'.esc_html__("Email OTP Authenticator","email-otp-authenticator").'</span><br><span>'.esc_html__("Effects may not be visible while logged in.","email-otp-authenticator").'</span></p><p style="margin-top:40px;"><strong>'.sprintf(esc_html__("Click on %1\$sThis Link%2\$s to open the OTP popup.","email-otp-authenticator"),'[email_otp_authn title="','"]').'</strong><br>'.esc_html__("This OTP popup is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn title="'.esc_html__("This Link","email-otp-authenticator").'"&#x5d;</code></p><p style="margin-top:40px;"><strong>'.esc_html__("Below is the inline OTP form,","email-otp-authenticator").'</strong><br>'.esc_html__("This inline OTP form is generated using the shortcode:","email-otp-authenticator").'<br><code>&#x5b;email_otp_authn type="inline"&#x5d;</code></p><div style="margin-top:40px;width:100%;display:flex;justify-content:center;">[email_otp_authn type="inline"]</div><p style="margin-top:60px;margin-bottom:60px;">'.sprintf(esc_html__("Log in as an admin to access the %1\$sLayout tab%2\$s to customize the template. And, visit the %1\$sIntegration page%2\$s for step-by-step instructions on using the menu or shortcode.","email-otp-authenticator"),'<strong>','</strong>').'</p><p style="text-align:center;font-weight:bold;font-size:1.5em;">'.esc_html__("Thank you for choosing this advanced plugin.","email-otp-authenticator").'</p></div>';
+						}elseif($eotpa_generate == 2){
+							$eotpa_post_content = '<div style="width:700px;margin-top:50px;"><div style="margin-top:40px;width:100%;display:flex;justify-content:center;"  id="eotpa-default-page-form">[email_otp_authn type="inline" header_submit="Login with OTP" header_verify="Login with OTP"]</div><div id="eotpa-default-page-message" style="display:none;text-align:center;font-size:30px;font-weight:bold;">'. esc_html__("You are already logged in. No action required.","email-otp-authenticator") .'</div></div>';
+						}elseif($eotpa_generate == 3){
+							$eotpa_post_content = '<div style="width:700px;margin-top:50px;"><div style="margin-top:40px;width:100%;display:flex;justify-content:center;"  id="eotpa-default-page-form">[email_otp_authn type="inline" header_submit="Sign Up with OTP" header_verify="Sign Up with OTP" action="register"]</div><div id="eotpa-default-page-message" style="display:none;text-align:center;font-size:30px;font-weight:bold;">'. esc_html__("You are already logged in. No action required.","email-otp-authenticator") .'</div></div>';
+						}
+						if($eotpa_generate == 2 || $eotpa_generate == 3){
+							$eotpa_post_content .= '<script>function emailotpauthn_hide_default_page(){if(document.body.classList.contains("logged-in")){var eotpa_default_form=document.getElementById("eotpa-default-page-form");var eotpa_default_message=document.getElementById("eotpa-default-page-message");if(eotpa_default_form)eotpa_default_form.style.display="none";if(eotpa_default_message)eotpa_default_message.style.display="block";}}emailotpauthn_hide_default_page();</script>';
+						}
+
+						$eotpa_additional_page_id = wp_insert_post(
+							array(
+							'comment_status' => 'close',
+							'ping_status'    => 'close',
+							'post_author'    => 1,
+							'post_title'     => ucwords("EOTPA ". $eotpa_additional_page_name ." Page"),
+							'post_name'      => $eotpa_additional_page_slug,
+							'post_status'    => 'publish',
+							'post_content'   => $eotpa_post_content,
+							'post_type'      => 'page',
+							'post_parent'    => 0,
+							)
+						);
+						if(is_wp_error($eotpa_additional_page_id)) $eotpa_additional_page_id = 0;
+						if($eotpa_additional_page_id > 0){
+							$eotpa_additional_page_path = get_permalink($eotpa_additional_page_id);
+							if(!isset($eotpa_additional_page_path) || empty($eotpa_additional_page_path)){
+								$eotpa_additional_page_path = "";
+							} else {
+								$eotpa_additional_page_generated = true;
+							}
+						}
+					}
+					if($eotpa_additional_page_generated){
+						$responsstr = json_encode([ "status" => 1, "pageid" => $eotpa_additional_page_id, "pagelink" => $eotpa_additional_page_path, "response" => "Successfully generated the ". strtolower($eotpa_additional_page_name) ." page.", "integration" => $tmpltadon_integration, ]);
+					} else {
+						$responsstr = json_encode([ "status" => 0, "pageid" => 0, "pagelink" => "", "response" => "Unable to generate the ". strtolower($eotpa_additional_page_name) ." page.", "integration" => $tmpltadon_integration, ]);
+					}
+				} else {
+					$eotpa_additional_page_deleted = false;
+					if($eotpa_additional_page_generated){
+						$eotpa_additional_page_deleted = wp_delete_post( $eotpa_additional_page_id, true );
+					}
+					if(empty($eotpa_additional_page_deleted)){
+						$responsstr = json_encode([ "status" => 0, "pageid" => 0, "pagelink" => "", "response" => "Unable to delete the ". strtolower($eotpa_additional_page_name) ." page.", "integration" => $tmpltadon_integration, ]);
+					} else {
+						$responsstr = json_encode([ "status" => 1, "pageid" => $eotpa_additional_page_id, "pagelink" => $eotpa_additional_page_path, "response" => "Successfully deleted the ". strtolower($eotpa_additional_page_name) ." page.", "integration" => $tmpltadon_integration, ]);
+					}
+				}
 			}
 			echo $responsstr;
 			wp_die();
 		}
+
 		public function toolbar_link_to_emailotpauthn( $wp_admin_bar ) {
 			
 			$user = wp_get_current_user();
@@ -344,6 +383,8 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			define('EMAILOTPAUTHN_PLUGIN_UPDATEURI', $plugin_data['UpdateURI']);
 			define('EMAILOTPAUTHN_PLUGIN_BASENAME', plugin_basename( __FILE__ ));
 			define('EMAILOTPAUTHN_TESTPAGE_SLUG', "testpage-email-otp-authenticator");
+			define('EMAILOTPAUTHN_LOGINPAGE_SLUG', "login-email-otp-authenticator");
+			define('EMAILOTPAUTHN_REGISTERPAGE_SLUG', "register-email-otp-authenticator");
 			if(strcasecmp($licensekey,"Not_Required")!=0){
 				require(sprintf("%s/lib/copytype.php", EMAILOTPAUTHN_PLUGIN_DIR));
 				if($isBusinessCopy) {
@@ -388,19 +429,24 @@ if( !class_exists( 'emailotpauthn' ) ) {
 		public function emailotpauthn_add_menu()
 		{
 			global $eotpasettings;
+			$enblbasicadmin = 1;
 			$enbladvncadmin = 1;
 			if(!isset($eotpasettings) || count($eotpasettings) < 5) emailotpauthn_settingsdetails();
+			$enblbasicadmin = $eotpasettings["emailotpauthn_enblbasicadmin"];
 			$enbladvncadmin = $eotpasettings["emailotpauthn_enbladvncadmin"];
+			$eotpapluginslug = 'email-otp-authenticator';
+			if($enblbasicadmin==0) $eotpapluginslug .= '-hidden';
             add_menu_page(__('Email OTP Authenticator', 'email-otp-authenticator'), __('Email OTP Router', 'email-otp-authenticator'), 'manage_options', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'), plugins_url('imgs/webicon.svg', __FILE__));
-            add_submenu_page('email-otp-authenticator', __('Email OTP Authenticator', 'email-otp-authenticator'), __('Settings', 'email-otp-authenticator'), 'administrator', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),0);
-			if($enbladvncadmin) add_submenu_page('email-otp-authenticator', __('Quickserv Email OTP Authenticator', 'email-otp-authenticator'), __('Quickserv', 'email-otp-authenticator'), 'administrator', 'quickserv-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),1);
-			add_submenu_page('email-otp-authenticator', __('Templates Email OTP Authenticator', 'email-otp-authenticator'), __('<span style="letter-spacing:0.02em;">Templates</span>', 'email-otp-authenticator'), 'administrator', 'templates-email-otp-authenticator', array(&$this, 'templates_email_otp_authn'),2);
-			add_submenu_page('email-otp-authenticator', __('Integrate Email OTP Authenticator', 'email-otp-authenticator'), __('Integration', 'email-otp-authenticator'), 'administrator', 'integrate-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),3);
-			if($enbladvncadmin) add_submenu_page('email-otp-authenticator', __('Log Email OTP Authenticator', 'email-otp-authenticator'), __('Activity Log', 'email-otp-authenticator'), 'administrator','log-email-otp-authenticator', array(&$this, 'log_email_otp_authn'),4);
-			if($enbladvncadmin) add_submenu_page('email-otp-authenticator', __('Snippets of Email OTP Authenticator', 'email-otp-authenticator'), __('Add Snippet', 'email-otp-authenticator'), 'administrator', 'snippets-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),5);
-			add_submenu_page('email-otp-authenticator', __('Setup Email OTP Authenticator', 'email-otp-authenticator'), __('Setup Wizard', 'email-otp-authenticator'), 'administrator', 'setupwizard-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),6);
-			add_submenu_page('email-otp-authenticator', __('Switch Email OTP Authenticator', 'email-otp-authenticator'), __('Switch Version', 'email-otp-authenticator'), 'administrator','switch-email-otp-authenticator', array(&$this, 'switch_email_otp_authn'),7);
-			add_submenu_page('email-otp-authenticator', __('Upgrade Email OTP Authenticator', 'email-otp-authenticator'), __('<button onclick="window.open(\'https://eotpa.cs7.in/\', \'_blank\').focus();return false;" style="all:unset;text-decoration:none;color:#00ddff;letter-spacing:0.02em;">Plugin Website</button>', 'email-otp-authenticator'), 'administrator', '#');
+			add_submenu_page( $eotpapluginslug , __('Presets Email OTP Authenticator', 'email-otp-authenticator'), __('Presets', 'email-otp-authenticator'), 'administrator', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),0);
+            add_submenu_page( $eotpapluginslug , __('Settings Email OTP Authenticator', 'email-otp-authenticator'), __('Settings', 'email-otp-authenticator'), 'administrator', 'settings-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),1);
+			if($enbladvncadmin) add_submenu_page( $eotpapluginslug , __('Quickserv Email OTP Authenticator', 'email-otp-authenticator'), __('Quickserv', 'email-otp-authenticator'), 'administrator', 'quickserv-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),2);
+			add_submenu_page( $eotpapluginslug , __('Templates Email OTP Authenticator', 'email-otp-authenticator'), __('<span style="letter-spacing:0.02em;">Templates</span>', 'email-otp-authenticator'), 'administrator', 'templates-email-otp-authenticator', array(&$this, 'templates_email_otp_authn'),3);
+			add_submenu_page( $eotpapluginslug , __('Integrate Email OTP Authenticator', 'email-otp-authenticator'), __('Integration', 'email-otp-authenticator'), 'administrator', 'integrate-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),4);
+			if($enbladvncadmin) add_submenu_page( $eotpapluginslug , __('Log Email OTP Authenticator', 'email-otp-authenticator'), __('Activity Log', 'email-otp-authenticator'), 'administrator','log-email-otp-authenticator', array(&$this, 'log_email_otp_authn'),5);
+			if($enbladvncadmin) add_submenu_page( $eotpapluginslug , __('Snippets of Email OTP Authenticator', 'email-otp-authenticator'), __('Add Snippet', 'email-otp-authenticator'), 'administrator', 'snippets-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),6);
+			add_submenu_page( $eotpapluginslug , __('Setup Email OTP Authenticator', 'email-otp-authenticator'), __('Setup Wizard', 'email-otp-authenticator'), 'administrator', 'setupwizard-email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'),7);
+			add_submenu_page( $eotpapluginslug , __('Switch Email OTP Authenticator', 'email-otp-authenticator'), __('Switch Version', 'email-otp-authenticator'), 'administrator','switch-email-otp-authenticator', array(&$this, 'switch_email_otp_authn'),8);
+			add_submenu_page( $eotpapluginslug , __('Upgrade Email OTP Authenticator', 'email-otp-authenticator'), __('<button onclick="window.open(\'https://eotpa.cs7.in/\', \'_blank\').focus();return false;" style="all:unset;text-decoration:none;color:#00ddff;letter-spacing:0.02em;">Plugin Website</button>', 'email-otp-authenticator'), 'administrator', '#');
 			
 			//add_options_page('Email OTP Authn Settings', 'Email OTP Authn', 'manage_options', 'email-otp-authenticator', array(&$this, 'emailotpauthn_settings_page'));
 			//add_menu_page('Upgrage Email OTP Authn', 'Upgrage', 'administrator','upgrade-email-otp-authenticator', array(&$this, 'upgrade_email_otp_authn'));
@@ -408,7 +454,7 @@ if( !class_exists( 'emailotpauthn' ) ) {
 			// Register the pages with a slug.
 			// Remove the menus after slug registration.
 			//remove_menu_page('switch-email-otp-authenticator');
-			//remove_menu_page('log-email-otp-authenticator');
+			//remove_submenu_page('email-otp-authenticator','log-email-otp-authenticator');
 		} // END public function add_menu()
 
 		/**
