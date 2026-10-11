@@ -3,7 +3,7 @@ Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan  
 Tags: Email OTP, OTP login, Passwordless login, WordPress 2FA, Session security, Authentication plugin, WordPress security, Email verification, Login security, Two factor authentication, WordPress login plugin, OTP authentication
 Tested up to: 7.1
-Stable tag: 6.5.0
+Stable tag: 6.6.0
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -19,9 +19,9 @@ A Lightweight OTP-based Plugin for Login, Registration, 2FA with Email & Session
 **Main Features:**
 * OTP Login
 * OTP Registration
-* Email Verification
 * Session Verification
 * Two-Step Verification
+* Form and User Approval
 
 
 **Zero Dependency:**
@@ -231,6 +231,35 @@ No. The plugin works completely independently without requiring any external aut
 ---
 
 == Changelog ==
+
+= 6.6.0 =
+* **Released on:** 11 Oct 2026
+* **Fixed**
+  * Corrected the user identification process during digital fingerprint updates.
+  * Corrected the administrator session expiration behavior after an idle timeout.
+  * Resolved style and layout conflicts for number-type inputs on the settings page.
+* **Added**
+  * Integrated the OTP Expiry validity feature into the Lite edition.
+  * Introduced the Form Approval feature requiring OTP verification before form submission.
+* **Rectified**
+  * Protected all secure internal functions from being accessed by external PHP files.
+  * Corrected settings to properly enable the enterprise demo within the Business edition.
+  * Capped the validity limit at 2880 minutes and the retry limit at a maximum of 25 attempts.
+* **Modified**
+  * Renamed the main top toggle labels with clear and supportive details.
+  * Reorganized admin menus and replaced the term "Ratify" with "Approved" for clarity.
+* **Improved**
+  * Extended AJAX handling to manage HTML responses from conflicting plugins.
+  * Enhanced the Demo Preset handling process and layout in the settings file.
+  * Added clear explanations inside the disable notes under Presets for beginners.
+  * Extended existing frontend functionality to the WordPress admin and login pages.
+  * Optimized the plugin update check system using active and rollback version caching.
+  * Enhanced internal text in multilingual for custom OTP emails across all class files.
+  * Upgraded the rollback version from 6.3.4 to 6.5.0 to toggle smoothly between versions.
+  * Optimized garbage cleaner execution to run once every 24 hours to prevent frequent runs.
+  * Added a prefix to all PHP and JS function names to avoid conflicts with third-party assets.
+  * Integrated 9 new response codes inside the core class file for better logging and monitoring.
+
 = 6.5.0 =
 * **Released on:** 07 Sept 2026
 * **Fixed**

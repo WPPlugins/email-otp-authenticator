@@ -144,7 +144,7 @@ if ($otplogedpostid > 0){
         echo '</div>';
         echo '</div>';
 
-        function sort_btn($label, $col, $sort, $order, $search, $page)
+        function emailotpauthn_sort_btn($label, $col, $sort, $order, $search, $page)
         {
             $neworder = 'asc';
             if ($sort == $col && $order == 'asc') $neworder = 'desc';
@@ -161,22 +161,22 @@ if ($otplogedpostid > 0){
         echo '<table>';
         echo '<thead><tr>';
         echo '<th>';
-        sort_btn('Time', 'time', $sort, $order, $search, $page);
+        emailotpauthn_sort_btn('Time', 'time', $sort, $order, $search, $page);
         echo '</th>';
         echo '<th>';
-        sort_btn('Action', 'action', $sort, $order, $search, $page);
+        emailotpauthn_sort_btn('Action', 'action', $sort, $order, $search, $page);
         echo '</th>';
         echo '<th>';
-        sort_btn('R.Code', 'rcode', $sort, $order, $search, $page);
+        emailotpauthn_sort_btn('R.Code', 'rcode', $sort, $order, $search, $page);
         echo '</th>';
         echo '<th>';
-        sort_btn('Status', 'status', $sort, $order, $search, $page);
+        emailotpauthn_sort_btn('Status', 'status', $sort, $order, $search, $page);
         echo '</th>';
         echo '<th>';
-        sort_btn('Email', 'email', $sort, $order, $search, $page);
+        emailotpauthn_sort_btn('Email', 'email', $sort, $order, $search, $page);
         echo '</th>';
         echo '<th>';
-        sort_btn('Response', 'response', $sort, $order, $search, $page);
+        emailotpauthn_sort_btn('Response', 'response', $sort, $order, $search, $page);
         echo '</th>';
         echo '</tr></thead><tbody>';
 

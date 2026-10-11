@@ -19,16 +19,20 @@ if (!class_exists("emailotpauthnFront")) {
         {
             // Is enable settings from admin
 			if (emailotpauthn_is_ajaxapicron_call(1)) return;
-            $isEnable = get_fix_option("emailotpauthn_enable",0);
+            $isEnable = emailotpauthn_get_fix_option("emailotpauthn_enable",0);
             if (!$isEnable) return;
             //front-end hooks action
 			global $eotpasettings;
 			if(!isset($eotpasettings) || count($eotpasettings) < 5) emailotpauthn_settingsdetails();
-			add_action("clear_auth_cookie", "emailotpauthn_actions_on_logout");
-			add_action("wp_logout", "emailotpauthn_actions_on_logout");
-            add_action("wp_footer", [&$this, "emailotpauthn_popup_html"]);
+			add_action("clear_auth_cookie", [&$this, "emailotpauthn_actions_on_logout"]);
+			add_action("wp_logout", [&$this, "emailotpauthn_actions_on_logout"]);
+			add_action("wp_footer", [&$this, "emailotpauthn_popup_html"]);
+			add_action("admin_footer", [&$this, "emailotpauthn_popup_html"]);
+			add_action("login_footer", [&$this, "emailotpauthn_popup_html"]);
             add_action("wp_ajax_nopriv_emailotpauthnaction", [ &$this, "emailotpauthn_login_action", ]); // for logged-out users only.
-            add_action("wp_enqueue_scripts", [ &$this, "emailotpauthn_enqueue_scripts_hooks", ],9999);
+			add_action("wp_enqueue_scripts", [&$this, "emailotpauthn_enqueue_scripts_hooks"],9999);
+			add_action("admin_enqueue_scripts", [&$this, "emailotpauthn_enqueue_scripts_hooks"],9999);
+			add_action("login_enqueue_scripts", [&$this, "emailotpauthn_enqueue_scripts_hooks"],9999);
             add_shortcode("email_otp_authn", [&$this, "email_otp_authn_func"]);
         } // END public function __construct
 
@@ -83,10 +87,10 @@ if (!class_exists("emailotpauthnFront")) {
 			$allowloginlinks = $eotpasettings["emailotpauthn_allowloginlinks"];
 
 			if(!boolval($isoneinputbox))
-				wp_enqueue_script( "emailotpauthn-boxscript", EMAILOTPAUTHN_PLUGIN_DIR_URL . '/lib/js/emailotpauthn-boxscript.js', array(), '3.0.0');
+				wp_enqueue_script( "emailotpauthn-boxscript", EMAILOTPAUTHN_PLUGIN_DIR_URL . '/lib/js/emailotpauthn-boxscript.js', array(), '3.5.0');
 			if(boolval($allowloginlinks))
-				wp_enqueue_script( "emailotpauthn-loginlink", EMAILOTPAUTHN_PLUGIN_DIR_URL . '/lib/js/emailotpauthn-loginlink.js', array(), '3.0.0');
-			wp_enqueue_script( "emailotpauthn-jvascript", EMAILOTPAUTHN_PLUGIN_DIR_URL . '/lib/js/emailotpauthn-class.js', array(), '3.0.0');
+				wp_enqueue_script( "emailotpauthn-loginlink", EMAILOTPAUTHN_PLUGIN_DIR_URL . '/lib/js/emailotpauthn-loginlink.js', array(), '3.5.0');
+			wp_enqueue_script( "emailotpauthn-jvascript", EMAILOTPAUTHN_PLUGIN_DIR_URL . '/lib/js/emailotpauthn-class.js', array(), '3.5.0');
 
 			$setextrnlvars = array(
 				"isoneinputbox"=>$isoneinputbox,
@@ -197,7 +201,7 @@ if (!class_exists("emailotpauthnFront")) {
 				);
 			$emailotpauthncss = emailotpauthn_popup_extrnl_css($setextrnlvars);
 
-			$dfltextrnalcss = get_fix_option('emailotpauthn_dfltextrnalcss',"");
+			$dfltextrnalcss = emailotpauthn_get_fix_option('emailotpauthn_dfltextrnalcss',"");
 			$dfltextrnalcss = hex2bin($dfltextrnalcss);
 			if(empty($dfltextrnalcss)){
 				$dfltextrnalcss = $emailotpauthncss;
@@ -235,7 +239,7 @@ if (!class_exists("emailotpauthnFront")) {
 
 			$isoneinputbox = $eotpasettings["isoneinputbox"];
 
-            $enableLogin = get_fix_option("emailotpauthn_enable",0);
+            $enableLogin = emailotpauthn_get_fix_option("emailotpauthn_enable",0);
 			$rdrct2faurlout = '#';
 			$formtype = "popup";
 			if(is_array($SortCodeVars)) $formtype = "inline";
@@ -266,7 +270,7 @@ if (!class_exists("emailotpauthnFront")) {
 			);
 
 			$emailotpauthhtml = emailotpauthn_popup_extrnl_html($setextrnlvars);
-			//logging_data($emailotpauthhtml);
+			//emailotpauthn_logging_data($emailotpauthhtml);
 
 			if(is_array($SortCodeVars)) return $emailotpauthhtml; else echo $emailotpauthhtml;
 
@@ -275,7 +279,7 @@ if (!class_exists("emailotpauthnFront")) {
          * Send OTP Email on User Email
          *
          * */
-        public function emailotpauthn_send_otp($from_email, $useremail, $otp)
+        private function emailotpauthn_send_otp($from_email, $useremail, $otp)
         {
 			global $extrnlcvrbl;
             // send OTP over email
@@ -358,14 +362,14 @@ if (!class_exists("emailotpauthnFront")) {
 				$useremail = sanitize_email($_POST["email"]);
 			} else {
 				$responsestr = json_encode([ "status" => 0, "message" => $extrnlcvrbl[15], "response" => $extrnlcvrbl[15], ]);
-				call_emailotpauthn_external_function(0,$responsestr,"");
+				$this->call_emailotpauthn_external_function(0,$responsestr,"");
 			}
 			$ispre_autotriggered = get_transient("_eotpa_form_autotriggered_" . $useremail);
 			if(empty($ispre_autotriggered)) $ispre_autotriggered = false;
 			if($is_autotriggered && $email_otp == 0) {
 				if($ispre_autotriggered){
 					$responsestr = json_encode([ "status" => 0, "rspnum" => 37, "message" => $extrnlcvrbl[67], "response" => $extrnlcvrbl[67], ]);
-					call_emailotpauthn_external_function(0,$responsestr,$useremail);
+					$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
 				} else {
 					set_transient( "_eotpa_form_autotriggered_" . $useremail, 1, 60 );
 				}
@@ -374,37 +378,38 @@ if (!class_exists("emailotpauthnFront")) {
 			$ilogination = $eotpasettings["emailotpauthn_logination"];
 			if ($ilogination == 0){
 				$responsestr = json_encode([ "status" => 0, "rspnum" => 33, "message" => $extrnlcvrbl[18], "response" => $extrnlcvrbl[18], ]);
-				call_emailotpauthn_external_function(0,$responsestr,$useremail);
+				$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
 			}
-            // check zplus security
+           // check zplus security
             if ($emailotpauthnzplussecurity != "") {
                 $responsestr = json_encode([
 					"status" => 0,
 					"message" => $extrnlcvrbl[21],
 					"response" => $extrnlcvrbl[22],
 					]);
-                call_emailotpauthn_external_function(0,$responsestr,$useremail);
+                $this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
             }
             // check is request for generate otp or submit otp
+ 			$crnt_time = wp_date("H:i:s d-M-Y");
             if ($email_otp == 0) {
                 // required fields
                 if (empty($useremail)) {
                     $responsestr = json_encode([ "status" => 0, "message" => $extrnlcvrbl[23], "response" => $extrnlcvrbl[24], ]);
-                    call_emailotpauthn_external_function(0,$responsestr,$useremail);
+                    $this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
                 }
 
 				$isactvfrmmail = $eotpasettings["emailotpauthn_isactvfrmmail"];
 				$sendfromcmail = $eotpasettings["emailotpauthn_sendfromcmail"];
 				if($isactvfrmmail == 0 || empty($sendfromcmail)){
                     $responsestr = json_encode([ "status" => 0, "rspnum" => 34, "message" => $extrnlcvrbl[25], "response" => $extrnlcvrbl[25], ]);
-					call_emailotpauthn_external_function(0,$responsestr,$useremail);
+					$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
 				}
 
                 //check user already registered or not
                 $user_id = email_exists($useremail);
                 if (!$user_id && false == email_exists($useremail)) {
                     $responsestr = json_encode([ "status" => 0, "message" => "User does not exist.", "response" => "User does not exist", ]);
-                    call_emailotpauthn_external_function(0,$responsestr,$useremail);
+                    $this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
                 } else {
                     //check type of login request
                     // send otp on email address
@@ -413,6 +418,7 @@ if (!class_exists("emailotpauthnFront")) {
 					if ($otpmail) {
 						$encrypted_otp = password_hash($newotp, PASSWORD_DEFAULT);
 						update_user_meta($user_id, "emilotpauthn", $encrypted_otp);
+						update_user_meta($user_id, "emilotplsttim", strtotime($crnt_time));
 						update_user_meta($user_id, "emilotpatmpt", 0);
                         $json_arg["response"] = "Success";
                         $json_arg["message"] = $extrnlcvrbl[34];
@@ -425,7 +431,7 @@ if (!class_exists("emailotpauthnFront")) {
                         $json_arg["sendotp"] = 0;
                     }
                     $responsestr = json_encode($json_arg);
-                    call_emailotpauthn_external_function($json_arg["status"],$responsestr,$useremail);
+                    $this->call_emailotpauthn_external_function($json_arg["status"],$responsestr,$useremail);
                 }
             } else {
                 // check otp valid or not				
@@ -433,10 +439,24 @@ if (!class_exists("emailotpauthnFront")) {
 				if(! $user_id) wp_die();
 				$emilotpatmpt = get_user_meta($user_id, "emilotpatmpt", true);
 				if (!is_numeric($emilotpatmpt)) $emilotpatmpt = 0;
+				$emilotplsttim = get_user_meta($user_id, "emilotplsttim", true);
+				if(intval($emilotplsttim) < 1006){
+					$emilotplsttim = strtotime($crnt_time);
+				}
+				$validfor = $eotpasettings["emailotpauthn_validfor"];
+				if ($validfor < 1 || $validfor > 2880) $validfor = 2880;
+				$minutdiff = round( (strtotime($crnt_time) - $emilotplsttim) / 60, 1 );
+				if ($minutdiff > $validfor) {
+					$responsestr = json_encode([ "status" => 0, "rspnum" => 11, "message" => $extrnlcvrbl[40], "response" => $extrnlcvrbl[40], "sendotp" => 0, ]);
+					delete_user_meta($user_id, "emilotpauthn");
+					delete_user_meta($user_id, "emilotplsttim");
+					delete_user_meta($user_id, "emilotpatmpt");
+					$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
+				}
 				$db_otp = get_user_meta($user_id, "emilotpauthn", true);
 				if(empty($db_otp)){
 					$responsestr = json_encode([ "status" => 0, "message" => $extrnlcvrbl[35], "response" => $extrnlcvrbl[35], "sendotp" => 0, ]);
-					call_emailotpauthn_external_function(0,$responsestr,$useremail);
+					$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
 				}
 				$is_otp_verified = (password_verify($email_otp, $db_otp) && $validateotp != 0);
 				if ($is_otp_verified && $emilotpatmpt < 999) {
@@ -462,8 +482,9 @@ if (!class_exists("emailotpauthnFront")) {
 							//update_user_meta($user_id, "emilotpauthn", ""); // reset otp
 							//update_user_meta($user_id, "emilotpatmpt", 0);
 							delete_user_meta($user_id, "emilotpauthn");
+							delete_user_meta($user_id, "emilotplsttim");
 							delete_user_meta($user_id, "emilotpatmpt");
-							call_emailotpauthn_external_function(1,$responsestr,$useremail);
+							$this->call_emailotpauthn_external_function(1,$responsestr,$useremail);
 						}
 					}
 					$url = ""; //(isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on" ? "https" : "http") . "://$_SERVER[HTTP_HOST]";
@@ -474,17 +495,16 @@ if (!class_exists("emailotpauthnFront")) {
 						"sendotp" => 0,
 						"redirect" => $url,
 					]);
-					call_emailotpauthn_external_function(1,$responsestr,$useremail);
+					$this->call_emailotpauthn_external_function(1,$responsestr,$useremail);
 				} else {
 					if($emilotpatmpt < 999) {
 						$emilotpatmpt++;
 						$loginatmptlimit = $eotpasettings["emailotpauthn_rtryatmptlimit"];
-						if ($loginatmptlimit > 0) {
-							if ($emilotpatmpt >= $loginatmptlimit) {
-								$emilotpatmpt = -1;
-							} else {
-								update_user_meta( $user_id, "emilotpatmpt", $emilotpatmpt );
-							}
+						if ($loginatmptlimit < 1 || $loginatmptlimit > 25) $loginatmptlimit = 25;
+						if ($emilotpatmpt >= $loginatmptlimit) {
+							$emilotpatmpt = -1;
+						} else {
+							update_user_meta( $user_id, "emilotpatmpt", $emilotpatmpt );
 						}
 					} else {
 						$emilotpatmpt = -2;
@@ -495,8 +515,9 @@ if (!class_exists("emailotpauthnFront")) {
 						//update_user_meta($user_id, "emilotpauthn", "");
 						//update_user_meta($user_id, "emilotpatmpt", 0);
 						delete_user_meta($user_id, "emilotpauthn");
+						delete_user_meta($user_id, "emilotplsttim");
 						delete_user_meta($user_id, "emilotpatmpt");
-						call_emailotpauthn_external_function(0,$responsestr,$useremail);
+						$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
 					} else {
 						$responsestr = json_encode([
 							"status" => 0,
@@ -504,35 +525,54 @@ if (!class_exists("emailotpauthnFront")) {
 							"response" => $extrnlcvrbl[55],
 							"sendotp" => 0,
 						]);
-						call_emailotpauthn_external_function(0,$responsestr,$useremail);
+						$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
 					}
 				}
             }
         }
+
+		private function call_emailotpauthn_external_function($respstatus,$responsstr,$useremail=''){
+			$email_otp = 0;
+			if(isset($_POST["email_otp"])) $email_otp = sanitize_text_field($_POST["email_otp"]);
+			if(!empty($email_otp) && !empty($useremail)) eotpa_remove_autotriggered($usermail);
+			eotpa_echoOTPresponse($responsstr);
+			if($respstatus==0) $useremail='';
+			do_action('emailotpauthn_external_php_function',$respstatus,$useremail);
+			/*
+				// Use this funtion in your theme function.php file to hook any programe with successful/failure OTP authentication attempt.
+				// Beware, this function will not be running on a different thread.
+				// OTP authentication attempt will be finished after the completion of this function.
+				// $respstatus = 0 for failure attempt and 1 for successful attempt.
+				function emailotpauthn_external_php_function($respstatus) { ....... }
+			*/
+			wp_die();
+		}
+
+		public function emailotpauthn_actions_on_logout(){
+			if(current_filter()!=="wp_logout" && current_filter()!=="clear_auth_cookie") return;
+			$this->eotpa_actions_on_logout();
+		}
+
+		private function eotpa_actions_on_logout(){
+			$loggingoutuserid = get_current_user_id();
+			if (!$loggingoutuserid && !empty($_COOKIE[LOGGED_IN_COOKIE])) {
+				$loggingoutuserid = wp_validate_auth_cookie($_COOKIE[LOGGED_IN_COOKIE], 'logged_in');
+			}
+			if(!empty($loggingoutuserid)){
+				$ExistingLogoutUser = get_user_by("id", $loggingoutuserid);
+				if(!empty($ExistingLogoutUser)) $ExistingLogoutUser = $ExistingLogoutUser->user_email;
+				if(!empty($ExistingLogoutUser)) eotpa_remove_autotriggered($ExistingLogoutUser,0);
+			}
+		}
+
     }
 }
+
+require_once("emailotpauthn-common-class.php");
 
 function emailotpauthn_license_allowed($getnum=false){
 	//"Lite";"Business";"Enterprise","Enterprise_Demo";
 	if($getnum)	return 1; else return "Lite";
-}
-require_once("emailotpauthn-common-class.php");
-
-function call_emailotpauthn_external_function($respstatus,$responsstr,$useremail=''){
-	$email_otp = 0;
-	if(isset($_POST["email_otp"])) $email_otp = sanitize_text_field($_POST["email_otp"]);
-	if(!empty($email_otp) && !empty($useremail)) eotpa_remove_autotriggered($usermail);
-	eotpa_echoOTPresponse($responsstr);
-	if($respstatus==0) $useremail='';
-	do_action('emailotpauthn_external_php_function',$respstatus,$useremail);
-	/*
-		// Use this funtion in your theme function.php file to hook any programe with successful/failure OTP authentication attempt.
-		// Beware, this function will not be running on a different thread.
-		// OTP authentication attempt will be finished after the completion of this function.
-		// $respstatus = 0 for failure attempt and 1 for successful attempt.
-		function emailotpauthn_external_php_function($respstatus) { ....... }
-	*/
-	wp_die();
 }
 function eotpa_echoOTPresponse($eotparesponse){
 	ob_start();
@@ -541,18 +581,6 @@ function eotpa_echoOTPresponse($eotparesponse){
 	$eotparesponseout = ob_get_clean();
 	echo $eotparesponseout;
 	flush();
-}
-
-function emailotpauthn_actions_on_logout(){
-	$loggingoutuserid = get_current_user_id();
-    if (!$loggingoutuserid && !empty($_COOKIE[LOGGED_IN_COOKIE])) {
-        $loggingoutuserid = wp_validate_auth_cookie($_COOKIE[LOGGED_IN_COOKIE], 'logged_in');
-    }
-	if(!empty($loggingoutuserid)){
-		$ExistingLogoutUser = get_user_by("id", $loggingoutuserid);
-		if(!empty($ExistingLogoutUser)) $ExistingLogoutUser = $ExistingLogoutUser->user_email;
-		if(!empty($ExistingLogoutUser)) eotpa_remove_autotriggered($ExistingLogoutUser,0);
-	}
 }
 
 //init class

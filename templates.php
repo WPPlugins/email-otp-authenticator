@@ -19,7 +19,7 @@
 	}
 
 	//delete_option("emailotpauthn_templatesdata");
-	$templatesdata = get_fix_option('emailotpauthn_templatesdata','not_initiated');
+	$templatesdata = emailotpauthn_get_fix_option('emailotpauthn_templatesdata','not_initiated');
 	$dfltemplatedata = "";
 	if(strcasecmp($templatesdata,"not_initiated")==0){
 		//$dflttemplatepath = esc_url(plugins_url( 'lib/default_template_data.txt', __FILE__ ));
@@ -208,7 +208,7 @@ h1 {
 			echo '<div id="defaulteotpatmplnote" style="text-align:center;margin-top:25px;"><h2 id="defaulteotpatmplmsg">'. esc_html__("Select A Category","email-otp-authenticator") . '</h2></div>';
 			foreach ($templatesdata as $templatedata) {
 				$thumbimage = str_ireplace("eotpatmpltimgs", $thumbpath, $templatedata['imagepath']);
-				echo '<div class="eotpatmplcolumn" data-eotpatmplid="'.($templatedata['id']+0).'" data-eotpacategories="'.implode(' ', $templatedata['categories']).'"><div class="eotpatmplcontent"><h4 class="eotpatmpltitle">'.$templatedata['id'].' : '.$templatedata['name'].'</h4><img onclick="openeotpamodal(\''.$thumbimage.'\')" src="'.$thumbimage.'" alt="'.$templatedata['name'].'" style="width:100%;display:block;cursor:pointer;"><button class="eotpatmplaply '.((($templatedata['isapplied']+0)==1)?'active':'').'" onclick="">'. esc_html__("Apply","email-otp-authenticator") . '</button></div></div>';
+				echo '<div class="eotpatmplcolumn" data-eotpatmplid="'.($templatedata['id']+0).'" data-eotpacategories="'.implode(' ', $templatedata['categories']).'"><div class="eotpatmplcontent"><h4 class="eotpatmpltitle">'.$templatedata['id'].' : '.$templatedata['name'].'</h4><img onclick="emailotpauthn_openeotpamodal(\''.$thumbimage.'\')" src="'.$thumbimage.'" alt="'.$templatedata['name'].'" style="width:100%;display:block;cursor:pointer;"><button class="eotpatmplaply '.((($templatedata['isapplied']+0)==1)?'active':'').'" onclick="">'. esc_html__("Apply","email-otp-authenticator") . '</button></div></div>';
 			}
 		} else {
 			echo '<div id="defaulteotpatmplnote" style="text-align:center;margin-top:25px;"><h2 id="defaulteotpatmplmsg">'. esc_html__("The database does not contain any template data.","email-otp-authenticator") . '</h2></div>';
@@ -226,7 +226,7 @@ h1 {
 <div><?php printf( esc_html__("%1\$sCredits:%2\$s Templates include lightweight images and patterns from %4\$sfreepik.com%3\$s, %5\$sfffuel.co%3\$s, and %6\$spattern.monster%3\$s.","email-otp-authenticator"),'<b>','</b>','</a>','<a href="https://freepik.com/" target="_blank" style="text-decoration:none;color:#000066;">','<a href="https://fffuel.co/" target="_blank" style="text-decoration:none;color:#000066;">','<a href="https://pattern.monster/" target="_blank" style="text-decoration:none;color:#000066;">'); ?></div>
 <!-- END MAIN -->
 </div>
-<div id="eotpamodal" style="display:none;cursor:pointer;" onclick="closeeotpamodal()">
+<div id="eotpamodal" style="display:none;cursor:pointer;" onclick="emailotpauthn_closeeotpamodal()">
   <div class="modal__window">
       <img id="tmpltimg"></img>
   </div>
@@ -415,13 +415,13 @@ function disable_all_eotpatmplelms(isdisablethem=false){
 	eotpatmplchildren.forEach(element => {element.disabled = isdisablethem;});
 }
 //*/
-function openeotpamodal(imgurl){
+function emailotpauthn_openeotpamodal(imgurl){
 	var eotpamodal = document.getElementById("eotpamodal");
 	var tmpltimg = document.getElementById("tmpltimg");
 	tmpltimg.src = imgurl;
 	eotpamodal.style.display = "flex";
 }
-function closeeotpamodal(){
+function emailotpauthn_closeeotpamodal(){
 	var eotpamodal = document.getElementById("eotpamodal");
 	eotpamodal.style.display = "none";
 }

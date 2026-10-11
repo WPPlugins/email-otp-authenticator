@@ -160,6 +160,8 @@ function emailotpauthn_get_version($pluginfile){
 						if($respns) $respns = emailotpauthn_filedir_validation(sprintf("%s/languages/email-otp-authenticator.pot", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot_" . $currentplugin . "", $dir_file),sprintf("%s/languages/email-otp-authenticator.pot_" . $nextplugin . "", $dir_file));
 						// check readme.txt files
 						if($respns) $respns = emailotpauthn_filedir_validation(sprintf("%s/readme.txt", $dir_file),sprintf("%s/readme.txt_" . $currentplugin . "", $dir_file),sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file));
+						// check templates.php files
+						if($respns) $respns = emailotpauthn_filedir_validation(sprintf("%s/templates.php", $dir_file),sprintf("%s/templates.php_" . $currentplugin . "", $dir_file),sprintf("%s/templates.php_" . $nextplugin . "", $dir_file));
 						// Check email-otp-authenticator.php files
 						if($respns) $respns = emailotpauthn_filedir_validation(sprintf("%s/email-otp-authenticator.php", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file));
 
@@ -182,11 +184,17 @@ function emailotpauthn_get_version($pluginfile){
 							$respns = rename(sprintf("%s/readme.txt_" . $nextplugin . "", $dir_file),sprintf("%s/readme.txt", $dir_file));
 							if($respns) { $respstr .= 'F'; $respns = false; }
 						
+							// Exchange templates.php file
+							$respns = rename(sprintf("%s/templates.php", $dir_file),sprintf("%s/templates.php_" . $currentplugin . "", $dir_file));
+							if($respns) { $respstr .= 'G'; $respns = false; }
+							$respns = rename(sprintf("%s/templates.php_" . $nextplugin . "", $dir_file),sprintf("%s/templates.php", $dir_file));
+							if($respns) { $respstr .= 'H'; $respns = false; }
+						
 							// Exchange email-otp-authenticator.php file
 							$respns = rename(sprintf("%s/email-otp-authenticator.php", $dir_file),sprintf("%s/email-otp-authenticator.php_" . $currentplugin . "", $dir_file));
-							if($respns) { $respstr .= 'G'; $respns = false; }
+							if($respns) { $respstr .= 'I'; $respns = false; }
 							$respns = rename(sprintf("%s/email-otp-authenticator.php_" . $nextplugin . "", $dir_file),sprintf("%s/email-otp-authenticator.php", $dir_file));
-							if($respns) { $respstr .= 'H'; $respns = false; }
+							if($respns) { $respstr .= 'J'; $respns = false; }
 							
 							if($nextplugin == 'old') emailotpauthn_reset_v634_settings(); else emailotpauthn_reset_v635_settings();
 							

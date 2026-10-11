@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 	//wp_cache_delete( 'plugins', 'plugins' );
 */
 
-class WP_AutoUpdate 
+class emailotpauthn_WP_AutoUpdate 
 {
 	/**
 	 * The plugin current version
@@ -100,27 +100,27 @@ class WP_AutoUpdate
 			return $transient;
 		}
 
+
 		// Get the remote version
 		$remote_version = $this->getRemote('version');
-		
-		if ( empty($remote_version->new_version) || empty($remote_version->slug) ){
-			return $transient;
-		} elseif($remote_version->slug !== $this->slug) {
-			return $transient;
-		}
+
+		if(empty($remote_version->new_version) || empty($remote_version->slug)) return $transient;
+		if($remote_version->slug !== $this->slug) return $transient;
+		if(!empty($remote_version->update_notification) && strcasecmp(substr($remote_version->update_notification,0,6),"Error:")==0) return $transient;
+		if(empty($remote_version->package)) return $transient;
 
 		// If a newer version is available, add the update
-		if ( version_compare( $this->current_version, $remote_version->new_version, '<' ) ) {
+		if(version_compare($this->current_version,$remote_version->new_version,'<')){
 			$obj = new stdClass();
 			$obj->slug = $this->slug;
 			$obj->new_version = $remote_version->new_version;
-			//$obj->url = $remote_version->url;
 			$obj->plugin = $this->plugin_basename;
 			$obj->package = $remote_version->package;
-			$obj->tested = $remote_version->tested;
-			$obj->update_notification = $remote_version->update_notification;
+			$obj->tested = isset($remote_version->tested) ? $remote_version->tested : '';
+			$obj->update_notification = isset($remote_version->update_notification) ? $remote_version->update_notification : '';
 			$transient->response[$this->plugin_basename] = $obj;
 		}
+
 		return $transient;
 	}
 
@@ -296,13 +296,13 @@ class WP_AutoUpdate
 			define('EMAILOTPAUTHN_PLUGIN_BASENAME', plugin_basename( __FILE__ ));
 			require(sprintf("%s/lib/copytype.php", dirname(__FILE__)));
 			if($isProCopy) {
-				require_once(sprintf("%s/lib/wp_autoupdate.php", dirname(__FILE__)));
+				require_once(sprintf("%s/lib/emailotpauthn_wp_autoupdate.php", dirname(__FILE__)));
 				$license_user = get_bloginfo("admin_email");
 				$license_key = 'NotRequired';
 				$plugin_remote_path = EMAILOTPAUTHN_PLUGIN_UPDATEURI;
 				if(substr($plugin_remote_path,-1) !== '/') $plugin_remote_path.= '/';
 				$plugin_remote_path = $plugin_remote_path . 'update.php';
-				new WP_AutoUpdate ( EMAILOTPAUTHN_PLUGIN_VERSION, $plugin_remote_path, EMAILOTPAUTHN_PLUGIN_BASENAME, $license_user, $license_key );
+				new emailotpauthn_WP_AutoUpdate ( EMAILOTPAUTHN_PLUGIN_VERSION, $plugin_remote_path, EMAILOTPAUTHN_PLUGIN_BASENAME, $license_user, $license_key );
 			}
 		} // END public static function activate
 
