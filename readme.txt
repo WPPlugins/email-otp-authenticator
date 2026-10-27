@@ -3,7 +3,7 @@ Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan  
 Tags: Email OTP, OTP login, Passwordless login, WordPress 2FA, Session security, Authentication plugin, WordPress security, Email verification, Login security, Two factor authentication, WordPress login plugin, OTP authentication
 Tested up to: 7.1
-Stable tag: 6.6.0
+Stable tag: 6.6.1
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -232,6 +232,22 @@ No. The plugin works completely independently without requiring any external aut
 
 == Changelog ==
 
+= 6.6.1 =
+* **Released on:** 25 Oct 2026
+* **Fixed**
+  * The read-only property of email field in the Form Approval Back has been corrected.
+* **Rectified**
+  * Redirection on 2FA failure no longer affects the normal logout process.
+  * The backdrop color value in the settings page layout has been enhanced.
+  * The multilingual property of messages in the Demo class file has been corrected.
+  * The Form Approval redirect URL label, descriptions, and notes have been corrected.
+* **Modified**
+  * The process log can no longer be generated through the UI.
+  * The log activation switch now turns off automatically after 15 minutes.
+* **Improved**
+  * The default email template now displays the validation period in minutes.
+  * The settings save process now prevents different pages from affecting each other.
+  
 = 6.6.0 =
 * **Released on:** 11 Oct 2026
 * **Fixed**
@@ -769,6 +785,24 @@ No. The plugin works completely independently without requiring any external aut
 * Initial Release.
 
 == Upgrade Notice ==
+
+= 6.6.1 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 6.6.0 =
+Important rectifications made in this version. Upgrade immediately.
+
+= 6.5.0 =
+Genuine modifications made in this version. Upgrade if required.
+
+= 6.4.1 =
+Major rectifications made in this version. Upgrade if required.
+
+= 6.3.5 =
+Important rectifications made in this version. Upgrade immediately.
+
+= 6.3.4 =
+Genuine modifications made in this version. Upgrade if required.
 
 = 6.3.3 =
 Genuine modifications made in this version. Upgrade if required.

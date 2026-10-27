@@ -87,6 +87,7 @@ function emailotpauthn_formtexts(){
 		if(isset($formtexts) && !empty($formtexts)){
 			$countsavednoticentxts = count($savednoticentxts);
 			$countformtexts = count($formtexts);
+			$update_emailotpauthn_formnoticentxt = false;
 			if($countsavednoticentxts < $countformtexts){
 				if($countsavednoticentxts < 67) {
 					$formtexts[66][2] = $savednoticentxts[64];
@@ -97,6 +98,14 @@ function emailotpauthn_formtexts(){
 				for ($formtxtlen = $countsavednoticentxts; $formtxtlen < $countformtexts; $formtxtlen++) {
 					$savednoticentxts[$formtxtlen] = $formtexts[$formtxtlen][2];
 				}
+				$update_emailotpauthn_formnoticentxt = true;
+			}
+			if($formtexts[11][2] == "Your new OTP is "){
+				$formtexts[11][2] = "Your new OTP {{XXXX}} is valid for {{XX}} minutes.";
+				$savednoticentxts[11] = $formtexts[11][2];
+				$update_emailotpauthn_formnoticentxt = true;
+			}
+			if($update_emailotpauthn_formnoticentxt){
 				$formnoticentxt = trim(implode("#-ntbreak-#",$savednoticentxts),"#-ntbreak-#");
 				update_option("emailotpauthn_formnoticentxt", bin2hex($formnoticentxt));
 				goto setformnoticentxt;

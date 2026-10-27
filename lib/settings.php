@@ -665,7 +665,7 @@ details > p {
 	if($emailbody == "") $emailbody = bin2hex('<table width="100%" cellpadding="0" cellspacing="0" align="center" bgcolor="f5f5f5"><tr><td>
 <table width="650" align="center"><tr><td>
 <p class="font_18 pd_lft_25">'.esc_html__("We have received a one time password request.","email-otp-authenticator").'</p>
-<p class="font_17">'.esc_html__("Your new OTP is","email-otp-authenticator").' <strong>{{otp_code}}</strong></p>
+<p class="font_17">'.esc_html__("Your new OTP ","email-otp-authenticator").' <strong>{{otp_code}}</strong>'.esc_html__(" is valid for ","email-otp-authenticator").'{{valid_for}}'.esc_html__(" minutes.","email-otp-authenticator").'</p>
 <p class="font_17">'.esc_html__("Website:","email-otp-authenticator").' {{site_url}}</p>
 </td></tr></table>
 <table  width="100%" height="40" bgcolor="c5c5c5"  align="center" cellpadding="0" cellspacing="0"><tr><td valign="top" align="center">
@@ -745,6 +745,11 @@ details > p {
 			document.getElementById('submit').click();
 			return true;
 		}
+		function emailotpauthn_protectpreservedsettings_helper(eotpaoptions,settingseotpadata){
+			const eotpaseting = <?php echo json_encode($eotpasettings); ?>;
+			eotpaoptions.forEach(eotpaoptn => {settingseotpadata[eotpaoptn] = eotpaseting[eotpaoptn];});
+			return settingseotpadata;
+		}
 		function emailotpauthn_protectpreservedsettings(iseotpaoption,settingeotpadata){
 			const iseotpademo = <?php echo $enterprisedemo; ?>;
 			const isnotextrem = <?php echo ($showenterprisedemo?1:0); ?>;
@@ -763,70 +768,17 @@ details > p {
 						document.getElementById('id_emailotpauthn_mdfdextrnalcss').remove(); //BUSINESS
 					}
 				}else{
-					const eotpaseting = <?php echo json_encode($eotpasettings); ?>;
 					if(licensetype < 2){
-						settingeotpadata["emailotpauthn_authentication"] = eotpaseting["emailotpauthn_authentication"]; //BUSINESS
-						settingeotpadata["emailotpauthn_askuseremail"] = eotpaseting["emailotpauthn_askuseremail"]; //BUSINESS
-						settingeotpadata["emailotpauthn_wrongotplogout"] = eotpaseting["emailotpauthn_wrongotplogout"]; //BUSINESS
-						settingeotpadata["emailotpauthn_customization"] = eotpaseting["emailotpauthn_customization"]; //BUSINESS
-						settingeotpadata["emailotpauthn_firelimit"] = eotpaseting["emailotpauthn_firelimit"]; //BUSINESS
-						settingeotpadata["emailotpauthn_duralimit"] = eotpaseting["emailotpauthn_duralimit"]; //BUSINESS
-						//settingeotpadata["emailotpauthn_validfor"] = eotpaseting["emailotpauthn_validfor"]; //BUSINESS
-						settingeotpadata["emailotpauthn_redirect_out"] = eotpaseting["emailotpauthn_redirect_out"]; //BUSINESS
+						const eotpaoptions = ["emailotpauthn_authentication","emailotpauthn_askuseremail","emailotpauthn_wrongotplogout","emailotpauthn_customization","emailotpauthn_firelimit","emailotpauthn_duralimit","emailotpauthn_redirect_out"];
+						settingeotpadata = emailotpauthn_protectpreservedsettings_helper(eotpaoptions,settingeotpadata); //BUSINESS
 					}
 					if(licensetype < 3){
-						settingeotpadata["emailotpauthn_is_externalcss"] = eotpaseting["emailotpauthn_is_externalcss"]; //BUSINESS
-						settingeotpadata["emailotpauthn_mmbrvrfynrdrct"] = eotpaseting["emailotpauthn_mmbrvrfynrdrct"]; //BUSINESS
-						settingeotpadata["emailotpauthn_mmbristokenkey"] = eotpaseting["emailotpauthn_mmbristokenkey"]; //BUSINESS
-						settingeotpadata["emailotpauthn_generateotplog"] = eotpaseting["emailotpauthn_generateotplog"]; //BUSINESS
-						settingeotpadata["emailotpauthn_rgstrauthnticn"] = eotpaseting["emailotpauthn_rgstrauthnticn"]; //BUSINESS
-						settingeotpadata["emailotpauthn_regtrdusername"] = eotpaseting["emailotpauthn_regtrdusername"]; //BUSINESS
-						settingeotpadata["emailotpauthn_rgstrshowterms"] = eotpaseting["emailotpauthn_rgstrshowterms"]; //BUSINESS
-						settingeotpadata["emailotpauthn_rgstrthnlogdin"] = eotpaseting["emailotpauthn_rgstrthnlogdin"]; //BUSINESS
-						settingeotpadata["emailotpauthn_rgstrthnredrct"] = eotpaseting["emailotpauthn_rgstrthnredrct"]; //BUSINESS
-						settingeotpadata["emailotpauthn_isblockemails"] = eotpaseting["emailotpauthn_isblockemails"]; //BUSINESS
-						settingeotpadata["emailotpauthn_isallowemails"] = eotpaseting["emailotpauthn_isallowemails"]; //BUSINESS
-						settingeotpadata["emailotpauthn_isblockmailid"] = eotpaseting["emailotpauthn_isblockmailid"]; //BUSINESS
-						settingeotpadata["emailotpauthn_addexternalcss"] = eotpaseting["emailotpauthn_addexternalcss"]; //BUSINESS
-						settingeotpadata["emailotpauthn_cleanaftrdays"] = eotpaseting["emailotpauthn_cleanaftrdays"]; //BUSINESS
-						settingeotpadata["emailotpauthn_useexternalcss"] = eotpaseting["emailotpauthn_useexternalcss"]; //BUSINESS
-						settingeotpadata["emailotpauthn_rgstrdefltrole"] = eotpaseting["emailotpauthn_rgstrdefltrole"]; //BUSINESS
-						settingeotpadata["emailotpauthn_rgstrtermouurl"] = eotpaseting["emailotpauthn_rgstrtermouurl"]; //BUSINESS
-						settingeotpadata["emailotpauthn_rgstrredrcturl"] = eotpaseting["emailotpauthn_rgstrredrcturl"]; //BUSINESS
+						const eotpaoptions = ["emailotpauthn_is_externalcss","emailotpauthn_mmbrvrfynrdrct","emailotpauthn_mmbristokenkey","emailotpauthn_generateotplog","emailotpauthn_rgstrauthnticn","emailotpauthn_regtrdusername","emailotpauthn_rgstrshowterms","emailotpauthn_rgstrthnlogdin","emailotpauthn_rgstrthnredrct","emailotpauthn_isblockemails","emailotpauthn_isallowemails","emailotpauthn_isblockmailid","emailotpauthn_addexternalcss","emailotpauthn_cleanaftrdays","emailotpauthn_useexternalcss","emailotpauthn_rgstrdefltrole","emailotpauthn_rgstrtermouurl","emailotpauthn_rgstrredrcturl"];
+						settingeotpadata = emailotpauthn_protectpreservedsettings_helper(eotpaoptions,settingeotpadata); //BUSINESS
 					}
 					if(licensetype < 4){
-						settingeotpadata["emailotpauthn_redirectfor2fa"] = eotpaseting["emailotpauthn_redirectfor2fa"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_the2fatoadmins"] = eotpaseting["emailotpauthn_the2fatoadmins"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_redirect2faurl"] = eotpaseting["emailotpauthn_redirect2faurl"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_rdrct2faurlout"] = eotpaseting["emailotpauthn_rdrct2faurlout"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_2fa_sessions"] = eotpaseting["emailotpauthn_2fa_sessions"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_2fa_time_out"] = eotpaseting["emailotpauthn_2fa_time_out"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_2fa_on_login"] = eotpaseting["emailotpauthn_2fa_on_login"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_2fa_on_regtr"] = eotpaseting["emailotpauthn_2fa_on_regtr"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_2fa_on_oldsn"] = eotpaseting["emailotpauthn_2fa_on_oldsn"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_2fa_on_newsn"] = eotpaseting["emailotpauthn_2fa_on_newsn"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_isformapproval"] = eotpaseting["emailotpauthn_isformapproval"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_isaplyfatoadmn"] = eotpaseting["emailotpauthn_isaplyfatoadmn"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_formaprovlurls"] = eotpaseting["emailotpauthn_formaprovlurls"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_frmaprvrjcturl"] = eotpaseting["emailotpauthn_frmaprvrjcturl"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_faheadersubmit"] = eotpaseting["emailotpauthn_faheadersubmit"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_fabuttonsubmit"] = eotpaseting["emailotpauthn_fabuttonsubmit"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_faheaderverify"] = eotpaseting["emailotpauthn_faheaderverify"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_fabuttonverify"] = eotpaseting["emailotpauthn_fabuttonverify"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_guestauthnticn"] = eotpaseting["emailotpauthn_guestauthnticn"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_gustvrfynrdrct"] = eotpaseting["emailotpauthn_gustvrfynrdrct"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_gustistokenkey"] = eotpaseting["emailotpauthn_gustistokenkey"]; //ENTERPRISE
-						//settingeotpadata["emailotpauthn_isontokenaddon"] = eotpaseting["emailotpauthn_isontokenaddon"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_excldlogdinusr"] = eotpaseting["emailotpauthn_excldlogdinusr"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_excldlogdinmbr"] = eotpaseting["emailotpauthn_excldlogdinmbr"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_tokenvlidfrmbr"] = eotpaseting["emailotpauthn_tokenvlidfrmbr"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_tokenvlidfrgst"] = eotpaseting["emailotpauthn_tokenvlidfrgst"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_mmbrvrfrdcturl"] = eotpaseting["emailotpauthn_mmbrvrfrdcturl"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_mmbrofrdcturls"] = eotpaseting["emailotpauthn_mmbrofrdcturls"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_mmbrrjtrdcturl"] = eotpaseting["emailotpauthn_mmbrrjtrdcturl"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_gustvrfrdcturl"] = eotpaseting["emailotpauthn_gustvrfrdcturl"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_gustofrdcturls"] = eotpaseting["emailotpauthn_gustofrdcturls"]; //ENTERPRISE
-						settingeotpadata["emailotpauthn_gustrjtrdcturl"] = eotpaseting["emailotpauthn_gustrjtrdcturl"]; //ENTERPRISE
+						const eotpaoptions = ["emailotpauthn_redirectfor2fa","emailotpauthn_the2fatoadmins","emailotpauthn_redirect2faurl","emailotpauthn_rdrct2faurlout","emailotpauthn_2fa_sessions","emailotpauthn_2fa_time_out","emailotpauthn_2fa_on_login","emailotpauthn_2fa_on_regtr","emailotpauthn_2fa_on_oldsn","emailotpauthn_2fa_on_newsn","emailotpauthn_isformapproval","emailotpauthn_isaplyfatoadmn","emailotpauthn_formaprovlurls","emailotpauthn_frmaprvrjcturl","emailotpauthn_faheadersubmit","emailotpauthn_fabuttonsubmit","emailotpauthn_faheaderverify","emailotpauthn_fabuttonverify","emailotpauthn_guestauthnticn","emailotpauthn_gustvrfynrdrct","emailotpauthn_gustistokenkey","emailotpauthn_excldlogdinusr","emailotpauthn_excldlogdinmbr","emailotpauthn_tokenvlidfrmbr","emailotpauthn_tokenvlidfrgst","emailotpauthn_mmbrvrfrdcturl","emailotpauthn_mmbrofrdcturls","emailotpauthn_mmbrrjtrdcturl","emailotpauthn_gustvrfrdcturl","emailotpauthn_gustofrdcturls","emailotpauthn_gustrjtrdcturl"];
+						settingeotpadata = emailotpauthn_protectpreservedsettings_helper(eotpaoptions,settingeotpadata); //ENTERPRISE
 					}
 				}
 			}
@@ -2703,7 +2655,7 @@ details > p {
 									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Border","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;&ensp;&ensp;&ensp;<?php esc_html_e("Color:","email-otp-authenticator"); ?>&nbsp;<input name="emailotpauthn_frmbrdrcolr" id="emailotpauthn_frmbrdrcolr" type="color" value="<?php echo esc_js( $frmbrdrcolr ); ?>" style="block-size:25px;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;<?php esc_html_e("Width:","email-otp-authenticator"); ?>&nbsp;<input name="emailotpauthn_frmbrdrwdth" id="emailotpauthn_frmbrdrwdth" type="number" min="00" max="50" step="1" value="<?php echo esc_js( $frmbrdrwdth ); ?>" class="fontbox" style="position:absolute;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;px</td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the form border color and width of the authentication dialog box.","email-otp-authenticator"); ?><br><?php esc_html_e("Put width 0 to remove the border, and max 50 px.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top" class="eotpa_advance_user_settings">
-									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Backdrop","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;<?php esc_html_e("Color:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackcolor" type="color" value="" onchange="emailotpauthn_updatebgcolor()" onkeyup="emailotpauthn_updatebgcolor()" style="block-size:25px;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;&ensp;&ensp;<?php esc_html_e("Opacity:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackOpacity" type="number" min="00" max="100" step="1" value="" class="fontbox" onchange="emailotpauthn_updatebgcolor()" onkeyup="emailotpauthn_updatebgcolor()" style="position:absolute;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%<input type="hidden" value="<?php echo esc_js( $poppbgcolor ); ?>" name="emailotpauthn_poppbgcolor" id="emailotpauthn_poppbgcolor" /></td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the back layer color and opacity of the popup authentication dialog box.","email-otp-authenticator"); ?></td>
+									<td width="40%" style="padding-left:17px;font-weight:600;margin:0px;font-family:inherit;color:#000000;"><?php esc_html_e("Backdrop","email-otp-authenticator"); ?>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;<?php esc_html_e("Color:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackcolor" type="color" value="#000000" onchange="emailotpauthn_updatebgcolor()" onkeyup="emailotpauthn_updatebgcolor()" style="block-size:25px;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&ensp;&ensp;&ensp;&ensp;<?php esc_html_e("Opacity:","email-otp-authenticator"); ?>&nbsp;<input id="eotpapopbackOpacity" type="number" min="00" max="100" step="1" value="" class="fontbox" onchange="emailotpauthn_updatebgcolor()" onkeyup="emailotpauthn_updatebgcolor()" style="position:absolute;"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;%<input type="hidden" value="<?php echo esc_js( $poppbgcolor ); ?>" name="emailotpauthn_poppbgcolor" id="emailotpauthn_poppbgcolor" /></td><td width="60%" style="padding-left:7px;"><?php esc_html_e("Set the back layer color and opacity of the popup authentication dialog box.","email-otp-authenticator"); ?></td>
 								</tr>
 								<tr valign="top" class="eotpa_advance_user_settings">
 									<?php $popuphorzalign = emailotpauthn_get_horiz_align($popuphorzalign); ?>
@@ -2764,6 +2716,7 @@ details > p {
 									</td>
 								</tr>
 								<tr valign="top" class="eotpa_advance_user_settings"><td width="100%" colspan="2" style="padding: 10px 40px 30px 20px;">
+									<input type="hidden" value="<?php echo esc_attr($eotpa_spage); ?>" name="emailotpauthn_spage" id="emailotpauthn_spage">
 									<input type="hidden" value="<?php echo esc_js( $settingsdetls ); ?>" name="emailotpauthn_settingsdetls" id="emailotpauthn_settingsdetls" />
 									<input type="hidden" value="<?php echo esc_js( $formnoticentxt ); ?>" name="emailotpauthn_formnoticentxt" id="emailotpauthn_formnoticentxt" />
 									<input type="hidden" value="<?php echo esc_js( $isactvfrmmail ); ?>" name="emailotpauthn_isactvfrmmail" id="emailotpauthn_isactvfrmmail"/>
@@ -2998,7 +2951,7 @@ details > p {
 											<th width="40%"><div class="checkbox-wrapper-2"><input class="ikxBAC" type="checkbox" value="1" name="emailotpauthn_isaplyfatoadmn" id="emailotpauthn_isaplyfatoadmn" <?php checked(( ! $isEnterpriseCopy ) ? 0 : $eotpasettings["emailotpauthn_isaplyfatoadmn"],1); ?> /> <label for="emailotpauthn_isaplyfatoadmn"><?php esc_html_e("Apply to Administrators","email-otp-authenticator"); ?></label></div></th><td width="60%"><?php esc_html_e("Enable this option to apply Form Approval to administrators as well.","email-otp-authenticator"); ?><br><b><?php esc_html_e("Beware :","email-otp-authenticator"); ?></b> <?php esc_html_e("Enabling this option may prevent website admins from submitting forms.","email-otp-authenticator"); ?></td>
 										</tr>
 										<tr valign="top">
-											<th width="40%"><label for="emailotpauthn_frmaprvrjcturl"><?php printf( esc_html__("URL to Divert %1\$s after Expiry %2\$s","email-otp-authenticator"),"<small>","</small>"); ?></label><br/><input type="text" value="<?php echo (empty($frmaprvrjcturl) ? "" : esc_url( $frmaprvrjcturl )); ?>" name="emailotpauthn_frmaprvrjcturl" id="emailotpauthn_frmaprvrjcturl"  size="40"/></th><td width="60%"><?php esc_html_e("Enter the URL to redirect users when the form approval expires on a non-AJAX form.","email-otp-authenticator"); ?><br><?php esc_html_e("Leave blank to display the error message instead. Don't put any of the above Locked URLs here.","email-otp-authenticator"); ?></td>
+											<th width="40%"><label for="emailotpauthn_frmaprvrjcturl"><?php printf( esc_html__("URL to Divert %1\$s after Rejection %2\$s","email-otp-authenticator"),"<small>","</small>"); ?></label><br/><input type="text" value="<?php echo (empty($frmaprvrjcturl) ? "" : esc_url( $frmaprvrjcturl )); ?>" name="emailotpauthn_frmaprvrjcturl" id="emailotpauthn_frmaprvrjcturl"  size="40"/></th><td width="60%"><?php esc_html_e("Enter the URL to redirect users when the form approval rejected on a non-AJAX form.","email-otp-authenticator"); ?><br><?php esc_html_e("Leave blank to display the error message instead. Don't put any of the above Locked URLs here.","email-otp-authenticator"); ?></td>
 										</tr>
 										<tr valign="top">
 											<th width="40%"><label for="emailotpauthn_faheadersubmit"><?php esc_html_e("Email PopUp Box Title","email-otp-authenticator"); ?></label><br/><input type="text" value="<?php echo (empty($faheadersubmit) ? "" : esc_html( $faheadersubmit )); ?>" name="emailotpauthn_faheadersubmit" id="emailotpauthn_faheadersubmit"  size="40"/></th><td width="60%"><?php esc_html_e("Enter the title for the email pop-up form.","email-otp-authenticator"); ?><br><?php esc_html_e("Max: 30 characters. Leave blank for default: 'OTP Verification'.","email-otp-authenticator"); ?></td>
@@ -3016,11 +2969,12 @@ details > p {
 											<td colspan="2"><hr style="height:2px;border-width:0;color:#449988;background-color:#449988;margin-bottom:20px;margin-right:10px;">
 											<div style="margin-left:20px;margin-right:20px;"><div style="margin-bottom:10px; text-align:justify; line-height: 1.5;">
 												<p style="margin-bottom: 5px;">
-													<b><?php esc_html_e("⚠️ Caution:", "email-otp-authenticator"); ?></b>
+													<b><?php esc_html_e("⚠️ Notes:", "email-otp-authenticator"); ?></b>
 												</p>
 												<ul style="margin: 0; padding-left: 20px; list-style-type: disc;">
 													<li><b><?php esc_html_e("Logged-in users:", "email-otp-authenticator"); ?></b> <?php esc_html_e("Profile emails are locked.", "email-otp-authenticator"); ?></li>
 													<li><b><?php esc_html_e("Logged-out users:", "email-otp-authenticator"); ?></b> <?php esc_html_e("Emails are unlocked, but the first valid guest form email (if available) will auto-fill and submit.", "email-otp-authenticator"); ?></li>
+													<li><b><?php esc_html_e("Rejection Redirect:", "email-otp-authenticator"); ?></b> <?php esc_html_e("The rejection URL will be used when Form Approval is rejected for any reason instead of returning an error.", "email-otp-authenticator"); ?></li>
 													<li><b><?php esc_html_e("Security Note:", "email-otp-authenticator"); ?></b> <?php printf(esc_html__("Advanced tampering may alter the email in the guest OTP form. To ensure secure authentication, please use %1\$sthe 2FA feature%2\$s of this plugin.","email-otp-authenticator"),"<b>","</b>");?></li>
 												</ul>
 											</div></div>

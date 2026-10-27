@@ -61,6 +61,10 @@ function eotpa_col_index($col)
 		border:1px solid #ddd;
 		font-size:12px;
 	}
+	
+	td a{
+		text-decoration:none;
+	}
 
 	.pagination{
 		margin-top:10px;
@@ -86,6 +90,45 @@ function eotpa_col_index($col)
 		padding:0;
 		font-size:12px;
 	}
+	
+	.eotpa-rcode-section{width:98%;margin:30px auto;font-family:inherit;color:#263445}
+	.eotpa-rcode-heading{margin:0 0 8px;font-size:24px;font-weight:700}
+	.eotpa-rcode-intro{margin:0 0 18px;color:#5c6777;font-size:14px;line-height:1.6}
+	.eotpa-rcode-wrap{width:100%;overflow-x:auto;border:1px solid #dbe2ea;border-radius:10px;background:#fff;box-shadow:0 3px 12px rgba(20,40,70,.06)}
+	.eotpa-rcode-table{width:100%;min-width:620px;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.55}
+	.eotpa-rcode-table thead th{position:sticky;top:0;padding:13px 15px;background:#263b53;color:#fff;text-align:left;font-size:12px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;z-index:1}
+	.eotpa-rcode-table tbody td{padding:12px 15px;border-bottom:1px solid #e9edf2;vertical-align:top}
+	.eotpa-rcode-table tbody tr:last-child td{border-bottom:0}
+	.eotpa-rcode-table tbody tr:hover{filter:brightness(.975)}
+	.eotpa-rcode-table tbody tr:target{outline:3px solid #f0a526;outline-offset:-3px;scroll-margin-top:20px}
+	.eotpa-rcode-table .eotpa-rcode-number{width:95px;white-space:nowrap;font-weight:700}
+	.eotpa-rcode-table .eotpa-rcode-number a{display:inline-block;padding:4px 8px;border:1px solid #d8e1ed;border-radius:5px;background:#fff;color:#245da8;text-decoration:none;font-family:monospace;font-size:13px}
+	.eotpa-rcode-table .eotpa-rcode-number a:hover{background:#245da8;color:#fff;border-color:#245da8}
+	.eotpa-rcode-table .eotpa-rcode-category{width:190px;font-weight:600}
+	.eotpa-rcode-tag{display:inline-block;padding:4px 8px;border-radius:5px;font-size:11px;line-height:1.4;font-weight:700;white-space:nowrap}
+	.eotpa-rcode-security{background:#ffebeb;color:#a52323}
+	.eotpa-rcode-failure{background:#fff0df;color:#99500b}
+	.eotpa-rcode-success{background:#e5f7eb;color:#176c3b}
+	.eotpa-rcode-limit{background:#fff6d8;color:#866000}
+	.eotpa-rcode-validation{background:#e8f1ff;color:#24549a}
+	.eotpa-rcode-lifecycle{background:#f0eaff;color:#6841a5}
+	.eotpa-rcode-config{background:#e2f5f7;color:#126772}
+	.eotpa-rcode-rare{background:#ffe8f1;color:#9c2856}
+	.eotpa-rcode-table tbody tr.eotpa-row-security{background:#fff8f8}
+	.eotpa-rcode-table tbody tr.eotpa-row-failure{background:#fffaf4}
+	.eotpa-rcode-table tbody tr.eotpa-row-success{background:#f5fcf7}
+	.eotpa-rcode-table tbody tr.eotpa-row-limit{background:#fffdf3}
+	.eotpa-rcode-table tbody tr.eotpa-row-validation{background:#f7faff}
+	.eotpa-rcode-table tbody tr.eotpa-row-lifecycle{background:#faf8ff}
+	.eotpa-rcode-table tbody tr.eotpa-row-config{background:#f4fbfc}
+	.eotpa-rcode-table tbody tr.eotpa-row-rare{background:#fff7fa}
+	.eotpa-rcode-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+	@media(max-width:600px){
+	.eotpa-rcode-heading{font-size:21px}
+	.eotpa-rcode-table{font-size:12px}
+	.eotpa-rcode-table thead th,.eotpa-rcode-table tbody td{padding:10px}
+	}
+	
 </style>
 
 <?php
@@ -184,7 +227,8 @@ if ($otplogedpostid > 0){
             echo '<tr>';
             echo '<td>' . esc_html($r[0]) . '</td>';
             echo '<td>' . esc_html($r[1]) . '</td>';
-            echo '<td align="center">' . esc_html($r[2]) . '</td>';
+			$eotpa_rcode = is_numeric($r[2]) ? (int) $r[2] : 0;
+			echo '<td align="center"><a href="#rcode-' . esc_attr(sprintf('%03d', $eotpa_rcode)) . '">' . esc_attr(sprintf('%03d', $eotpa_rcode)) . '</a></td>';
             echo '<td align="center">' . esc_html($r[3]) . '</td>';
             echo '<td>' . esc_html($r[4]) . '</td>';
             echo '<td>' . esc_html($r[5]) . '</td>';
@@ -222,3 +266,258 @@ if ($otplogedpostid > 0){
 }
 
 ?>
+<br><br><hr>
+<section class="eotpa-rcode-section" id="eotpa-response-code-details">
+<h2 class="eotpa-rcode-heading">Response Code Details</h2>
+<p class="eotpa-rcode-intro">Use this reference to identify the meaning of each R.Code recorded in the OTP Activity Log. Click an R.Code in the log to jump to its corresponding definition.</p>
+
+<div class="eotpa-rcode-legend">
+<span class="eotpa-rcode-tag eotpa-rcode-security">Security</span>
+<span class="eotpa-rcode-tag eotpa-rcode-failure">System Failure</span>
+<span class="eotpa-rcode-tag eotpa-rcode-success">Success</span>
+<span class="eotpa-rcode-tag eotpa-rcode-limit">Limits &amp; Retry</span>
+<span class="eotpa-rcode-tag eotpa-rcode-validation">Validation</span>
+<span class="eotpa-rcode-tag eotpa-rcode-lifecycle">OTP Lifecycle</span>
+<span class="eotpa-rcode-tag eotpa-rcode-config">Configuration</span>
+<span class="eotpa-rcode-tag eotpa-rcode-rare">Rare Condition</span>
+</div>
+
+<div class="eotpa-rcode-wrap">
+<table class="eotpa-rcode-table">
+<thead>
+<tr>
+<th>R.Code</th>
+<th>Category</th>
+<th>Details / Remarks</th>
+</tr>
+</thead>
+<tbody>
+<tr id="rcode-001" class="eotpa-row-security">
+<td class="eotpa-rcode-number"><a href="#rcode-001">001</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-security">Security</span></td>
+<td>Reverse engineering attempt detected in the OTP form (Reg flag).</td>
+</tr>
+<tr id="rcode-002" class="eotpa-row-security">
+<td class="eotpa-rcode-number"><a href="#rcode-002">002</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-security">Security</span></td>
+<td>The email field is missing or blank during OTP submission, possibly due to a conflict, bug, or reverse engineering attempt.</td>
+</tr>
+<tr id="rcode-003" class="eotpa-row-failure">
+<td class="eotpa-rcode-number"><a href="#rcode-003">003</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-failure">Database Failure</span></td>
+<td>Failed to insert the WordPress OTP post for an unregistered email due to a database or code issue.</td>
+</tr>
+<tr id="rcode-004" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-004">004</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Identity Matching</span></td>
+<td>The entered email is already registered but does not match the current logged-in user's email.</td>
+</tr>
+<tr id="rcode-005" class="eotpa-row-limit">
+<td class="eotpa-rcode-number"><a href="#rcode-005">005</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-limit">Rate Limit</span></td>
+<td>A new OTP request is blocked because the configured time window is zero or the request limit has been exceeded.</td>
+</tr>
+<tr id="rcode-006" class="eotpa-row-failure">
+<td class="eotpa-rcode-number"><a href="#rcode-006">006</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-failure">Email Failure</span></td>
+<td>The system failed to send the OTP email to the user.</td>
+</tr>
+<tr id="rcode-007" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-007">007</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">Success</span></td>
+<td>The OTP email was sent successfully to the user.</td>
+</tr>
+<tr id="rcode-008" class="eotpa-row-limit">
+<td class="eotpa-rcode-number"><a href="#rcode-008">008</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-limit">Attempt Limit</span></td>
+<td>Maximum OTP attempts reached for a logged-in user; redirection follows the configured settings.</td>
+</tr>
+<tr id="rcode-009" class="eotpa-row-limit">
+<td class="eotpa-rcode-number"><a href="#rcode-009">009</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-limit">Attempt Limit</span></td>
+<td>Maximum OTP attempts reached for a logged-in user; no redirection occurred, as configured.</td>
+</tr>
+<tr id="rcode-010" class="eotpa-row-limit">
+<td class="eotpa-rcode-number"><a href="#rcode-010">010</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-limit">Attempt Limit</span></td>
+<td>Maximum OTP attempts reached for a visitor or logged-out user; no redirection was applied.</td>
+</tr>
+<tr id="rcode-011" class="eotpa-row-lifecycle">
+<td class="eotpa-rcode-number"><a href="#rcode-011">011</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-lifecycle">OTP Lifecycle</span></td>
+<td>The used OTP expired and was deleted.</td>
+</tr>
+<tr id="rcode-012" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-012">012</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">Success</span></td>
+<td>OTP verification succeeded for validation without login or signup.</td>
+</tr>
+<tr id="rcode-013" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-013">013</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">Success</span></td>
+<td>OTP verification succeeded for login.</td>
+</tr>
+<tr id="rcode-014" class="eotpa-row-rare">
+<td class="eotpa-rcode-number"><a href="#rcode-014">014</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-rare">Rare Condition</span></td>
+<td>OTP verification succeeded, but the process failed due to a configuration issue or bug.</td>
+</tr>
+<tr id="rcode-015" class="eotpa-row-rare">
+<td class="eotpa-rcode-number"><a href="#rcode-015">015</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-rare">Rare Condition</span></td>
+<td>OTP verification failed, but the process also encountered a configuration issue or bug.</td>
+</tr>
+<tr id="rcode-016" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-016">016</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Action Validation</span></td>
+<td>An incorrect form action was detected for a logged-in user.</td>
+</tr>
+<tr id="rcode-017" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-017">017</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Action Validation</span></td>
+<td>The email already exists, and the requested form action is not permitted for existing users.</td>
+</tr>
+<tr id="rcode-018" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-018">018</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Action Validation</span></td>
+<td>The email does not exist, and the requested form action is not permitted for non-existing users.</td>
+</tr>
+<tr id="rcode-019" class="eotpa-row-lifecycle">
+<td class="eotpa-rcode-number"><a href="#rcode-019">019</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-lifecycle">OTP Availability</span></td>
+<td>The OTP for the visitor's email does not exist or has been deleted.</td>
+</tr>
+<tr id="rcode-020" class="eotpa-row-security">
+<td class="eotpa-rcode-number"><a href="#rcode-020">020</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-security">Security</span></td>
+<td>The email exists but does not match the logged-in user's email; a reverse engineering attempt is suspected (Reg flag).</td>
+</tr>
+<tr id="rcode-021" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-021">021</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">Registration Success</span></td>
+<td>OTP verification succeeded and a new user account was created.</td>
+</tr>
+<tr id="rcode-022" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-022">022</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Email Validation</span></td>
+<td>The supplied email address has an invalid format.</td>
+</tr>
+<tr id="rcode-023" class="eotpa-row-failure">
+<td class="eotpa-rcode-number"><a href="#rcode-023">023</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-failure">Registration Failure</span></td>
+<td>Failed to create a WordPress user during registration due to a database or code issue.</td>
+</tr>
+<tr id="rcode-024" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-024">024</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Email Restriction</span></td>
+<td>The email domain is blocked by configuration.</td>
+</tr>
+<tr id="rcode-025" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-025">025</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Email Restriction</span></td>
+<td>The email domain is not included in the allowed list.</td>
+</tr>
+<tr id="rcode-026" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-026">026</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Email Restriction</span></td>
+<td>The email address is blocked by configuration.</td>
+</tr>
+<tr id="rcode-027" class="eotpa-row-security">
+<td class="eotpa-rcode-number"><a href="#rcode-027">027</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-security">Security</span></td>
+<td>Client-side JavaScript bypass detected: an email was submitted without accepting the terms. A reverse engineering attempt is suspected.</td>
+</tr>
+<tr id="rcode-028" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-028">028</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Identity Matching</span></td>
+<td>The entered email does not exist and does not match the logged-in user's email.</td>
+</tr>
+<tr id="rcode-029" class="eotpa-row-lifecycle">
+<td class="eotpa-rcode-number"><a href="#rcode-029">029</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-lifecycle">OTP Availability</span></td>
+<td>The OTP is unavailable or has been deleted for an existing or non-existing user.</td>
+</tr>
+<tr id="rcode-030" class="eotpa-row-failure">
+<td class="eotpa-rcode-number"><a href="#rcode-030">030</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-failure">Database Failure</span></td>
+<td>Failed to insert the OTP post for validation without registration due to a database or code issue.</td>
+</tr>
+<tr id="rcode-031" class="eotpa-row-validation">
+<td class="eotpa-rcode-number"><a href="#rcode-031">031</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-validation">Action Validation</span></td>
+<td>An incorrect form action was detected for a logged-out user.</td>
+</tr>
+<tr id="rcode-032" class="eotpa-row-config">
+<td class="eotpa-rcode-number"><a href="#rcode-032">032</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-config">Service Status</span></td>
+<td>The service is not enabled for a logged-in user; the panel may be inactive or unconfigured.</td>
+</tr>
+<tr id="rcode-033" class="eotpa-row-config">
+<td class="eotpa-rcode-number"><a href="#rcode-033">033</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-config">Service Status</span></td>
+<td>The service is not enabled for a logged-out user; the panel may be inactive or unconfigured.</td>
+</tr>
+<tr id="rcode-034" class="eotpa-row-config">
+<td class="eotpa-rcode-number"><a href="#rcode-034">034</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-config">Configuration</span></td>
+<td>The sender email address is invalid, blank, or inactive.</td>
+</tr>
+<tr id="rcode-035" class="eotpa-row-config">
+<td class="eotpa-rcode-number"><a href="#rcode-035">035</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-config">Timeout</span></td>
+<td>The OTP form timed out because the submission process took too long.</td>
+</tr>
+<tr id="rcode-036" class="eotpa-row-limit">
+<td class="eotpa-rcode-number"><a href="#rcode-036">036</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-limit">2FA Attempt Limit</span></td>
+<td>Maximum OTP attempts were reached during 2FA enforcement.</td>
+</tr>
+<tr id="rcode-037" class="eotpa-row-limit">
+<td class="eotpa-rcode-number"><a href="#rcode-037">037</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-limit">Request Throttling</span></td>
+<td>An auto-triggered OTP request for the same email was stopped for one minute to prevent repeated requests, such as those caused by a page reload.</td>
+</tr>
+<tr id="rcode-038" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-038">038</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">2FA Login Success</span></td>
+<td>2FA login completed successfully for <code>verify_user</code>.</td>
+</tr>
+<tr id="rcode-039" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-039">039</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">2FA Login Success</span></td>
+<td>2FA login completed successfully for <code>verify_guest</code>.</td>
+</tr>
+<tr id="rcode-040" class="eotpa-row-failure">
+<td class="eotpa-rcode-number"><a href="#rcode-040">040</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-failure">Approval Failure</span></td>
+<td>Failed to insert the approval form post for <code>Guest_User_OTP_Details</code>.</td>
+</tr>
+<tr id="rcode-041" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-041">041</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">Approval Success</span></td>
+<td>Guest approval completed successfully.</td>
+</tr>
+<tr id="rcode-042" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-042">042</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">Approval Success</span></td>
+<td>Form approval completed successfully for a logged-in user.</td>
+</tr>
+<tr id="rcode-043" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-043">043</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">Approval Success</span></td>
+<td>Form approval completed successfully for a guest.</td>
+</tr>
+<tr id="rcode-044" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-044">044</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">2FA Registration Success</span></td>
+<td>2FA registration completed successfully for <code>verify_user</code>.</td>
+</tr>
+<tr id="rcode-045" class="eotpa-row-success">
+<td class="eotpa-rcode-number"><a href="#rcode-045">045</a></td>
+<td class="eotpa-rcode-category"><span class="eotpa-rcode-tag eotpa-rcode-success">2FA Registration Success</span></td>
+<td>2FA registration completed successfully for <code>verify_guest</code>.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>

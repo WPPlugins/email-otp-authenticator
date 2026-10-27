@@ -283,6 +283,16 @@ if (!class_exists("emailotpauthnFront")) {
         {
 			global $extrnlcvrbl;
             // send OTP over email
+			$duralimit = $eotpasettings["emailotpauthn_duralimit"];
+			if($duralimit < 1) $duralimit = 1440;
+			$newotpline = "";
+			if (strpos($extrnlcvrbl[11], "{{XXXX}}") === false){
+				// this line of code is required to manage the old version settings before version 6.6.0.
+				$newotpline = $extrnlcvrbl[11].'<strong>' . $otp . '</strong>';
+			} else {
+				$newotpline = str_ireplace("{{XXXX}}", "<strong>" . $otp . "</strong>", $extrnlcvrbl[11]);
+				$newotpline = str_ireplace("{{XX}}", $duralimit, $newotpline);
+			}
 			$otp_subject = $extrnlcvrbl[9] . get_bloginfo("name");
             $otp_message = '<table width="100%" cellpadding="0" cellspacing="0" align="center" bgcolor="f5f5f5">
 								 <tr>
@@ -291,7 +301,7 @@ if (!class_exists("emailotpauthnFront")) {
 											<tr>
 												<td>
 													<p class="font_18 pd_lft_25">'.$extrnlcvrbl[10].'</p>
-													<p class="font_17">'.$extrnlcvrbl[11].'<strong>' . $otp . '</strong></p>
+													<p class="font_17">'.$newotpline.'</p>
 													<p class="font_17">'.$extrnlcvrbl[12] . home_url() . '</p>
 												</td>
 											</tr>

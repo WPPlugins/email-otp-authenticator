@@ -5,7 +5,7 @@
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: A lightweight OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
  * Tested up to: 7.1
- * Version: 6.6.0
+ * Version: 6.6.1
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -77,7 +77,52 @@ if( !class_exists( 'emailotpauthn' ) ) {
 						}
 					}
 				}
-				if($is_save_eotpa_settings) $this->emailotpauthn_postdata_update($_POST);
+
+				if($is_save_eotpa_settings) {
+					//(0:presets; 1:integration; 2:snippets; 3:setupwizard; 4:approval; 5:settings;)
+					$eotpa_pagekeys = array(0=>array("settings"=>array('emailotpauthn_enterprisedemo','emailotpauthn_enblbasicadmin','emailotpauthn_firelimit','emailotpauthn_duralimit','emailotpauthn_rtryatmptlimit','emailotpauthn_validfor','emailotpauthn_logination','emailotpauthn_rgstrauthnticn','emailotpauthn_generateotplog','emailotpauthn_cleanaftrdays','emailotpauthn_2fa_on_login','emailotpauthn_the2fatoadmins','emailotpauthn_2fa_on_oldsn','emailotpauthn_2fa_sessions','emailotpauthn_2fa_time_out','emailotpauthn_redirectfor2fa','emailotpauthn_rgstrthnlogdin','emailotpauthn_rgstrdefltrole'),"post"=>array("emailotpauthn_enterprisedemo")),1=>array("settings"=>array("emailotpauthn_gnrtprocesslog","emailotpauthn_licensekey"),"post"=>array("emailotpauthn_enable")),2=>array("settings"=>array("emailotpauthn_addexternalcss","emailotpauthn_useexternalcss","emailotpauthn_is_externalcss"),"post"=>array("emailotpauthn_dfltextrnalcss","emailotpauthn_mdfdextrnalcss","emailotpauthn_enable")),3=>array("settings"=>array("setupwizardstep"),"post"=>array()),4=>array("settings"=>array("emailotpauthn_isformapproval","emailotpauthn_isaplyfatoadmn","emailotpauthn_formaprovlurls","emailotpauthn_frmaprvrjcturl","emailotpauthn_faheadersubmit","emailotpauthn_fabuttonsubmit","emailotpauthn_faheaderverify","emailotpauthn_fabuttonverify","emailotpauthn_authentication","emailotpauthn_askuseremail","emailotpauthn_wrongotplogout","emailotpauthn_redirect_out","emailotpauthn_mmbrvrfynrdrct","emailotpauthn_mmbrvrfrdcturl","emailotpauthn_mmbrofrdcturls","emailotpauthn_mmbristokenkey","emailotpauthn_mmbrrjtrdcturl","emailotpauthn_excldlogdinmbr","emailotpauthn_tokenvlidfrmbr","emailotpauthn_guestauthnticn","emailotpauthn_gustvrfynrdrct","emailotpauthn_gustistokenkey","emailotpauthn_excldlogdinusr","emailotpauthn_tokenvlidfrgst","emailotpauthn_gustvrfrdcturl","emailotpauthn_gustofrdcturls","emailotpauthn_gustrjtrdcturl"),"post"=>array("emailotpauthn_enable","emailotpauthn_enterprisedemo")),5=>array("settings"=>array("emailotpauthn_frmbrdrcolr","emailotpauthn_bodybgcolor","emailotpauthn_bodyxtstyle","emailotpauthn_butnxtstyle","emailotpauthn_buttoncolor","emailotpauthn_headercolor","emailotpauthn_hedrxtstyle","emailotpauthn_inptbxcolor","emailotpauthn_inptxtstyle","emailotpauthn_isactvfrmmail","emailotpauthn_otplogedpostid","emailotpauthn_poppbgcolor","emailotpauthn_resetdefaults","emailotpauthn_sendfromcmail","emailotpauthn_cleanaftrtime","emailotpauthn_cleanaftrdays","emailotpauthn_duralimit","emailotpauthn_firelimit","emailotpauthn_frmbrdrwdth","emailotpauthn_poppboxblur","emailotpauthn_popupbgblur","emailotpauthn_rtryatmptlimit","emailotpauthn_validfor","emailotpauthn_2fa_time_out","emailotpauthn_2fa_sessions","emailotpauthn_rdrct2faurlout","emailotpauthn_redirect_url","emailotpauthn_redirect2faurl","emailotpauthn_rgstrredrcturl","emailotpauthn_rgstrtermouurl","emailotpauthn_sendfromemail","setupwizardstep","emailotpauthn_poppboximeg","emailotpauthn_poppopcimeg","emailotpauthn_backdrpimeg","emailotpauthn_bkdrpopcimg","emailotpauthn_popupboxmargin","emailotpauthn_frmnoticclr","emailotpauthn_frmnoticsiz","iscornrstyl","isshortbuttons","hideautofileml","hidescrollbars","isoneinputbox","swichtolgoutbtn","emailotpauthn_2fa_on_login","emailotpauthn_2fa_on_regtr","emailotpauthn_2fa_on_oldsn","emailotpauthn_2fa_on_newsn","emailotpauthn_enbladvncadmin","emailotpauthn_customization","emailotpauthn_emailsettings","emailotpauthn_generateotplog","emailotpauthn_isallowemails","emailotpauthn_isblockemails","emailotpauthn_isblockmailid","emailotpauthn_logination","emailotpauthn_redirectaftrlogin","emailotpauthn_allowloginlinks","emailotpauthn_redirectfor2fa","emailotpauthn_regtrdusername","emailotpauthn_rgstrauthnticn","emailotpauthn_rgstrshowterms","emailotpauthn_rgstrthnlogdin","emailotpauthn_rgstrthnredrct","emailotpauthn_the2fatoadmins","emailotpauthn_popuphorzalign","emailotpauthn_rgstrdefltrole"),"post"=>array("emailotpauthn_email_subject","emailotpauthn_email_body","emailotpauthn_blockedemails","emailotpauthn_allowedemails","emailotpauthn_blockedmailid","emailotpauthn_formnoticentxt","emailotpauthn_enable","emailotpauthn_enterprisedemo")));
+
+					global $eotpasettings;
+					if(!isset($eotpasettings) || count($eotpasettings) < 5) emailotpauthn_settingsdetails();
+					if(isset($_POST["emailotpauthn_settingsdetls"]) && is_string($_POST["emailotpauthn_settingsdetls"])) {
+						$eotpa_settingsdetls = hex2bin(sanitize_text_field($_POST["emailotpauthn_settingsdetls"]));
+						if($eotpa_settingsdetls !== false) {
+							$eotpa_settingsdetls = json_decode($eotpa_settingsdetls, true);
+							if(is_array($eotpa_settingsdetls)) {
+								$eotpa_post_spage = isset($_POST['emailotpauthn_spage']) ? (int) $_POST['emailotpauthn_spage'] : -1;
+								if($eotpa_post_spage == 3) $eotpa_post_spage = 5;
+								$eotpa_current_pagekeys = isset($eotpa_pagekeys[$eotpa_post_spage]['settings']) && is_array($eotpa_pagekeys[$eotpa_post_spage]['settings']) ? $eotpa_pagekeys[$eotpa_post_spage]['settings'] : array();
+
+								foreach($eotpa_settingsdetls as $eotpa_key => $eotpa_value) {
+									if(!in_array($eotpa_key, $eotpa_current_pagekeys, true)) {
+										if(array_key_exists($eotpa_key, $eotpasettings)) {
+											$eotpa_settingsdetls[$eotpa_key] = $eotpasettings[$eotpa_key];
+										} else {
+											unset($eotpa_settingsdetls[$eotpa_key]);
+										}
+									}
+								}
+
+								$eotpa_settingsdetls = wp_json_encode($eotpa_settingsdetls);
+								$_POST["emailotpauthn_settingsdetls"] = bin2hex($eotpa_settingsdetls);
+								
+								$eotpa_current_postkeys = isset($eotpa_pagekeys[$eotpa_post_spage]['post']) && is_array($eotpa_pagekeys[$eotpa_post_spage]['post']) ? $eotpa_pagekeys[$eotpa_post_spage]['post'] : array();
+
+								$eotpa_allextrakeys = array("emailotpauthn_enable","emailotpauthn_enterprisedemo","emailotpauthn_email_subject","emailotpauthn_email_body","emailotpauthn_blockedemails","emailotpauthn_allowedemails","emailotpauthn_blockedmailid","emailotpauthn_dfltextrnalcss","emailotpauthn_mdfdextrnalcss","emailotpauthn_formnoticentxt");
+
+								foreach($eotpa_allextrakeys as $eotpa_key) {
+									if(!in_array($eotpa_key, $eotpa_current_postkeys, true) && isset($_POST[$eotpa_key])) {
+										unset($_POST[$eotpa_key]);
+									}
+								}
+								
+							}
+						}
+					}
+					$this->emailotpauthn_postdata_update($_POST);
+				}
+
+				//if($is_save_eotpa_settings) $this->emailotpauthn_postdata_update($_POST);
 			} else {
 				if ( isset($_POST["emailotpauthn_email_body"]) ) {
 					$enterprisedemo = sanitize_text_field( $_POST["emailotpauthn_email_body"] );
