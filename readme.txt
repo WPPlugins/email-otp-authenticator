@@ -2,8 +2,8 @@
 Plugin Name: Email OTP Authenticator
 Contributors: ilvchandan  
 Tags: Email OTP, OTP login, Passwordless login, WordPress 2FA, Session security, Authentication plugin, WordPress security, Email verification, Login security, Two factor authentication, WordPress login plugin, OTP authentication
-Tested up to: 7.1
-Stable tag: 6.6.1
+Tested up to: 7.2
+Stable tag: 6.7.0
 Requires PHP: 7.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
@@ -33,10 +33,10 @@ A Lightweight OTP-based Plugin for Login, Registration, 2FA with Email & Session
 
 
 **Admin Friendly:**
-* Templates for Design
+* Video-Guided Panels
 * Presets for Beginners
-* Basic Mode for Skilled
-* Advanced for the Experts
+* Basic Panels for Skilled
+* Advance Mode for Experts
 * Snippets for the Developers
 
 ---
@@ -114,9 +114,9 @@ Works smoothly with popular WordPress tools:
 
 ---
 
-[See the plugin intro video (version:5.2.6)](https://youtu.be/uxmdxKb2vTI)
+[See the plugin intro video](https://youtu.be/12JYan6SADg)
 
-[youtube http://www.youtube.com/watch?v=uxmdxKb2vTI]
+[youtube http://www.youtube.com/watch?v=12JYan6SADg]
 
 ---
 
@@ -231,6 +231,35 @@ No. The plugin works completely independently without requiring any external aut
 ---
 
 == Changelog ==
+
+= 6.7.0 =
+* **Released on:** 31 Dec 2026
+* **Fixed**
+  * Resolved an encoding issue in the Login Link JavaScript.
+  * Resolved a token conflict between user and guest approvals.
+  * Resolved a critical bug in the new separate settings save feature.
+  * Removed duplicate logout processing from 2FA and Session Protection.
+  * Addressed a longstanding minor issue in wildcard handling within settings.
+  * Hide the Back button for 10 seconds after OTP submission to prevent accidental clicks.
+  * Resolved compatibility issues when using Inline and Popup forms together on the same page.
+* **Added**
+  * Included video tutorial links for each operation on the Settings page.
+  * Included response Code Details in the Activity Log to explain plugin responses.
+* **Rectified**
+  * Polished the text across the Settings dashboard.
+  * Replaced wc_logout_url with the plugin’s own logout URL and process.
+  * Corrected response codes on the Activity Log page and in the documentation.
+  * Updated code in several class files to ensure accurate responses are returned to the UI.
+* **Modified**
+  * Updated the labels of main toggle switches across the settings panels.
+* **Improved**
+  * Enhanced the approval support code.
+  * Enhanced the logout process for advanced features.
+  * Enhanced numeric validation and input handling in settings.
+  * Enhanced OTP form visibility when the form is outside the viewport.
+  * Enhanced activity log preservation during settings reset and import.
+  * Enhanced Enterprise and Demo code to prevent malicious obfuscation.
+  * Introduced 3 new response codes to expand response mapping coverage.
 
 = 6.6.1 =
 * **Released on:** 25 Oct 2026

@@ -341,8 +341,11 @@ if (!class_exists("emailotpauthnFront")) {
             //global $wpdb;
             // check security
             //if (wp_doing_ajax()) { check_ajax_referer("emailotpauthn_filed_once_val", "emailotpauthnsecurity"); } // First check the nonce, if it fails the function will break
-			$is_nonce_verified = check_ajax_referer("emailotpauthn_filed_once_val", "emailotpauthnsecurity");
-			if($is_nonce_verified === false) wp_die();
+			$is_nonce_verified = check_ajax_referer("emailotpauthn_filed_once_val", "emailotpauthnsecurity", false);
+			if($is_nonce_verified === false){
+				$responsestr = json_encode([ "status" => 0, "message" => $extrnlcvrbl[23], "response" => $extrnlcvrbl[23], ]);
+				$this->call_emailotpauthn_external_function(0,$responsestr,"");
+			}
 
 			global $extrnlcvrbl,$eotpasettings;
 			if(empty($extrnlcvrbl)) emailotpauthn_formtexts();
@@ -367,10 +370,8 @@ if (!class_exists("emailotpauthnFront")) {
             $email_otp = sanitize_text_field($_POST["email_otp"]);
 			if(!isset($email_otp)) $email_otp = 0;
 			if(empty($email_otp)) $email_otp = 0;
-			$useremail = "";
-			if(is_email( $_POST["email"] )){
-				$useremail = sanitize_email($_POST["email"]);
-			} else {
+			$useremail = isset($_POST["email"]) ? is_email(sanitize_email(wp_unslash($_POST["email"]))) : false;
+            if($useremail == false){
 				$responsestr = json_encode([ "status" => 0, "message" => $extrnlcvrbl[15], "response" => $extrnlcvrbl[15], ]);
 				$this->call_emailotpauthn_external_function(0,$responsestr,"");
 			}
@@ -402,12 +403,6 @@ if (!class_exists("emailotpauthnFront")) {
             // check is request for generate otp or submit otp
  			$crnt_time = wp_date("H:i:s d-M-Y");
             if ($email_otp == 0) {
-                // required fields
-                if (empty($useremail)) {
-                    $responsestr = json_encode([ "status" => 0, "message" => $extrnlcvrbl[23], "response" => $extrnlcvrbl[24], ]);
-                    $this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
-                }
-
 				$isactvfrmmail = $eotpasettings["emailotpauthn_isactvfrmmail"];
 				$sendfromcmail = $eotpasettings["emailotpauthn_sendfromcmail"];
 				if($isactvfrmmail == 0 || empty($sendfromcmail)){
@@ -446,7 +441,13 @@ if (!class_exists("emailotpauthnFront")) {
             } else {
                 // check otp valid or not				
                 $user_id = email_exists($useremail);
-				if(! $user_id) wp_die();
+				if($user_id == false) {
+					$responsestr = json_encode([ "status" => 0, "rspnum" => 47, "message" => $extrnlcvrbl[20], "response" => $extrnlcvrbl[20], "sendotp" => 0, ]);
+					delete_user_meta($user_id, "emilotpauthn");
+					delete_user_meta($user_id, "emilotplsttim");
+					delete_user_meta($user_id, "emilotpatmpt");
+					$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
+				}
 				$emilotpatmpt = get_user_meta($user_id, "emilotpatmpt", true);
 				if (!is_numeric($emilotpatmpt)) $emilotpatmpt = 0;
 				$emilotplsttim = get_user_meta($user_id, "emilotplsttim", true);
@@ -473,7 +474,20 @@ if (!class_exists("emailotpauthnFront")) {
 					$logination = $eotpasettings["emailotpauthn_logination"];
 					if($logination) {
 						$user = get_user_by("email", $useremail);
-						if ( is_wp_error( $user ) ) wp_die();
+						if ( $user == false ) {
+							$url = "";
+							$responsestr = json_encode([
+								"status" => 0,
+								"message" => $extrnlcvrbl[52],
+								"response" => $extrnlcvrbl[53],
+								"sendotp" => 0,
+								"redirect" => $url,
+							]);
+							delete_user_meta($user_id, "emilotpauthn");
+							delete_user_meta($user_id, "emilotplsttim");
+							delete_user_meta($user_id, "emilotpatmpt");
+							$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
+						}
 						wp_clear_auth_cookie();
 						wp_set_current_user($user_id, $user->user_login);
 						wp_set_auth_cookie($user_id);
@@ -499,13 +513,16 @@ if (!class_exists("emailotpauthnFront")) {
 					}
 					$url = ""; //(isset($_SERVER["HTTPS"]) && $_SERVER["HTTPS"] === "on" ? "https" : "http") . "://$_SERVER[HTTP_HOST]";
 					$responsestr = json_encode([
-						"status" => 1,
-						"message" => "Not Logged In",
-						"response" => "OTP Matched but not logged in",
+						"status" => 0,
+						"message" => $extrnlcvrbl[52],
+						"response" => $extrnlcvrbl[53],
 						"sendotp" => 0,
 						"redirect" => $url,
 					]);
-					$this->call_emailotpauthn_external_function(1,$responsestr,$useremail);
+					delete_user_meta($user_id, "emilotpauthn");
+					delete_user_meta($user_id, "emilotplsttim");
+					delete_user_meta($user_id, "emilotpatmpt");
+					$this->call_emailotpauthn_external_function(0,$responsestr,$useremail);
 				} else {
 					if($emilotpatmpt < 999) {
 						$emilotpatmpt++;

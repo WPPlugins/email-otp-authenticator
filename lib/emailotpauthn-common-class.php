@@ -409,6 +409,24 @@ function emailotpauthn_isascii(string $eotpastr) {
     return (!ctype_xdigit($eotpastr));
 }
 
+function emailotpauthn_logout_url( $logout_url = '' ) {
+    if ( empty( $logout_url ) ) $logout_url = home_url();
+	return add_query_arg( array('eotpa_logout_url' => $logout_url, '_wpnonce' => wp_create_nonce( 'eotpa_logout_action' ), ), home_url( '/' ) );
+}
+
+function emailotpauthn_handle_logout() {
+    if ( ! empty( $_GET['eotpa_logout_url'] ) ) {
+		if ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'eotpa_logout_action' ) ) {
+            if ( is_user_logged_in() ) wp_logout();
+            $eotpa_logout_url = esc_url_raw( wp_unslash( $_GET['eotpa_logout_url'] ) );
+            wp_safe_redirect( $eotpa_logout_url ? $eotpa_logout_url : home_url() );
+            exit;
+        } else {
+            wp_die( 'Security check failed. Please try again.' );
+        }
+    }
+}
+
 function emailotpauthn_get_fix_option($optnval,$dflt){
 	$notexist = "not-exists";
 	$sival = get_option($optnval,$notexist);

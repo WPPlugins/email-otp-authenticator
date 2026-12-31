@@ -4,8 +4,8 @@
  * Plugin URI: https://eotpa.cs7.in/
  *Update URI: https://wordpress.org/plugins/email-otp-authenticator/
  * Description: A lightweight OTP-powered plugin for Login, Registration, 2FA Protection and Dynamic Session Security. It is FAST, FRIENDLY, SMART, SMOOTH & SECURE.
- * Tested up to: 7.1
- * Version: 6.6.1
+ * Tested up to: 7.2
+ * Version: 6.7.0
  * Author: cs7.in
  * Author URI: https://profiles.wordpress.org/ilvchandan/
  * Text Domain: email-otp-authenticator
@@ -142,7 +142,18 @@ if( !class_exists( 'emailotpauthn' ) ) {
 								$eotpaimportsetarray = json_decode($eotpaimportset,true);
 								unset($eotpaimportsetarray["emailotpauthn_isdemofilplcd"]);
 								unset($eotpaimportsetarray["emailotpauthn_enterprisedemo"]);
-								$this->emailotpauthn_postdata_update($eotpaimportsetarray);								
+
+								if(isset($eotpaimportsetarray["emailotpauthn_settingsdetls"])) {
+									$eotpa_settingsdetls = json_decode($eotpaimportsetarray["emailotpauthn_settingsdetls"], true);
+									if(is_array($eotpa_settingsdetls)) {
+										global $eotpasettings;
+										if(!isset($eotpasettings) || count($eotpasettings) < 5) emailotpauthn_settingsdetails();
+										$eotpa_settingsdetls["emailotpauthn_otplogedpostid"] = $eotpasettings["emailotpauthn_otplogedpostid"];
+										$eotpa_settingsdetls = wp_json_encode($eotpa_settingsdetls);
+										$eotpaimportsetarray["emailotpauthn_settingsdetls"] = $eotpa_settingsdetls;
+									}
+								}
+								$this->emailotpauthn_postdata_update($eotpaimportsetarray);
 							}
 						}
 					}
